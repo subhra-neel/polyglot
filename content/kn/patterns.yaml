@@ -1,4 +1,4 @@
-# Kannada · Level 1 · Sentence lab patterns
+# Kannada · Sentence lab patterns (Levels 1–5)
 #
 # A pattern is a sentence frame with one open slot and a choice of endings.
 # Every combination a learner can build is grammatical by construction: the
@@ -11,6 +11,22 @@
 #   Penn              ccat.sas.upenn.edu/plc/kannada/lesson2.html (language + gottu),
 #                     lesson3.html (X ellide?, illide, illi illa)
 #   Goethe            goethe-verlag.com/book2/EN/ENKN (nanage gottilla)
+#   SWALPA-verbs      swalpa.pages.dev/05_verbs_and_grammar (nānu … hōgtīni)
+#   Penn-places       ccat.sas.upenn.edu/plc/kannada/lesson3.html (manege: the -ge "to")
+#   Brainscape        brainscape.com/flashcards/make-sentences-with-want-and-don-t-want-16349761
+#                     (nānu office ge hōgabēku)
+#   Sublearn-past     sublearn.com/learn/kn/grammar/simple-past-conjugation (hōgalilla)
+#   Hogu-blog         learnkannadawithme.blogspot.com/2013/08/past-tense-with-root-verb-hogu-go.html
+#                     (maisūrige hōgidde)
+#   Penn-likes        ccat.sas.upenn.edu/plc/kannada/lesson5.html (nanage … ishTa / ishTa illa)
+#   Multibhashi-health multibhashi.com/blogs/kannada-communication-medical-professionals-bangalore
+#                     (nanage jvara ide, nanage talenōvu ide)
+#   Preply-medical    preply.com/en/blog/kannada-medical-terminology (hoTTe nōvu)
+#   SWALPA-social     also: kelsa mugithu, meeting mugithu, nanage kelsa ide
+#   SWALPA-slang      swalpa.pages.dev/07_slang (sakkath agithu, bombaat)
+#   Manual-18         Zydenbos, A Manual of Modern Kannada, Lesson 18 (conditional -dre)
+#
+# Each pattern has a level: the level of the unit that teaches its frame.
 
 language: kn
 
@@ -29,6 +45,16 @@ words:
   - { id: toilet, roman: TāyleT, script: ಟಾಯ್ಲೆಟ್, gloss: "toilet (English word, used as is)", sources: [Penn] }
   - { id: house, roman: mane, script: ಮನೆ, gloss: "house, home", sources: [SWALPA-logistics] }
   - { id: rent, roman: bāDige, script: ಬಾಡಿಗೆ, gloss: "rent", sources: [SWALPA-logistics] }
+  - { id: to-home, roman: manege, script: ಮನೆಗೆ, gloss: "to home (mane + -ge, to)", sources: [Penn-places] }
+  - { id: to-office, roman: āfīsige, script: ಆಫೀಸಿಗೆ, gloss: "to the office (English word + -ge)", sources: [Brainscape] }
+  - { id: to-mysuru, roman: maisūrige, script: ಮೈಸೂರಿಗೆ, gloss: "to Mysuru", sources: [Hogu-blog] }
+  - { id: milk, roman: hālu, script: ಹಾಲು, gloss: "milk", sources: [Penn-likes] }
+  - { id: fever, roman: jvara, script: ಜ್ವರ, gloss: "fever", sources: [Multibhashi-health] }
+  - { id: headache, roman: talenōvu, script: ತಲೆನೋವು, gloss: "headache (tale, head + nōvu, pain)", sources: [Multibhashi-health] }
+  - { id: stomach-ache, roman: hoTTe nōvu, script: ಹೊಟ್ಟೆ ನೋವು, gloss: "stomach ache (hoTTe, stomach + nōvu, pain)", sources: [Preply-medical] }
+  - { id: work, roman: kelsa, script: ಕೆಲ್ಸ, gloss: "work (spoken form of kelasa)", sources: [SWALPA-social] }
+  - { id: meeting, roman: mīTing, script: ಮೀಟಿಂಗ್, gloss: "meeting (English word, used as is)", sources: [SWALPA-social] }
+  - { id: movie, roman: mūvi, script: ಮೂವಿ, gloss: "movie (English word, used as is)", sources: [SWALPA-slang] }
 
 patterns:
   - id: want
@@ -138,3 +164,107 @@ patterns:
       - { word: water, english: the water }
       - { word: menu, english: the menu }
       - { word: house, english: the house }
+
+  - id: going
+    level: 2
+    title: I'm going to … / I have to go … / I didn't go …
+    template: "nānu {word} {ending}"
+    template_script: "ನಾನು {word} {ending}"
+    explanation: >-
+      The place takes -ge, "to": mane (home) becomes manege (to home). Then the
+      verb changes its ending: hōgtīni (I'm going), hōgabēku (I have to go),
+      hōgalilla (I didn't go). The place word never changes, only the ending.
+    note: In quick speech hōgabēku often sounds like hōgbēku.
+    sources: [SWALPA-verbs, Penn-places, Brainscape, Sublearn-past]
+    endings:
+      - { id: statement, label: I'm going, roman: hōgtīni, script: ಹೋಗ್ತೀನಿ, english: "I'm going {word}" }
+      - { id: must, label: Have to go, roman: hōgabēku, script: ಹೋಗಬೇಕು, english: "I have to go {word}" }
+      - { id: negative, label: Didn't go, roman: hōgalilla, script: ಹೋಗಲಿಲ್ಲ, english: "I didn't go {word}" }
+    words:
+      - { word: to-home, english: home }
+      - { word: to-office, english: to the office }
+      - { word: to-mysuru, english: to Mysuru }
+
+  - id: like
+    level: 2
+    title: I like … / I don't like …
+    template: "nanage {word} {ending}"
+    template_script: "ನನಗೆ {word} {ending}"
+    explanation: >-
+      Same shape as "I want": "to me, coffee is liked". nanage first, the
+      thing next, ishTa last. Add illa after ishTa to say you don't like it.
+    sources: [Penn-likes]
+    endings:
+      - { id: statement, label: Like, roman: ishTa, script: ಇಷ್ಟ, english: "I like {word}" }
+      - { id: negative, label: Don't like, roman: ishTa illa, script: ಇಷ್ಟ ಇಲ್ಲ, english: "I don't like {word}" }
+    words:
+      - { word: coffee, english: coffee }
+      - { word: tea, english: tea }
+      - { word: milk, english: milk }
+
+  - id: i-have-a-pain
+    level: 3
+    title: I have a fever / a headache … / I don't
+    template: "nanage {word} {ending}"
+    template_script: "ನನಗೆ {word} {ending}"
+    explanation: >-
+      Illness happens "to you": nanage jvara ide is "to me, fever is there".
+      Swap ide for illa to say you don't have it, which a pharmacist will ask.
+    sources: [Multibhashi-health, Preply-medical, SWALPA-logistics]
+    endings:
+      - { id: statement, label: I have, roman: ide, script: ಇದೆ, english: "I have {word}" }
+      - { id: negative, label: I don't have, roman: illa, script: ಇಲ್ಲ, english: "I don't have {word}" }
+    words:
+      - { word: fever, english: a fever }
+      - { word: headache, english: a headache }
+      - { word: stomach-ache, english: a stomach ache }
+      - { word: work, english: work (to do) }
+
+  - id: is-over
+    level: 4
+    title: The … is over
+    template: "{word} {ending}"
+    template_script: "{word} {ending}"
+    explanation: >-
+      mugītu is "got finished", the spoken form of mugiyitu. Put any event or
+      task in front of it.
+    sources: [SWALPA-social]
+    endings:
+      - { id: statement, label: Is over, roman: mugītu, script: ಮುಗೀತು, english: "{word} is over" }
+    words:
+      - { word: meeting, english: The meeting }
+      - { word: work, english: Work }
+      - { word: meal, english: The meal }
+
+  - id: if-there-is
+    level: 4
+    title: If there's …, please give
+    template: "{word} {ending}"
+    template_script: "{word} {ending}"
+    explanation: >-
+      idre is "if (it) is there", the -dre "if" form of ide. Follow it with a
+      request: idre koDi, "if there is, please give". A polite way to ask
+      without assuming they have it.
+    sources: [Manual-18, SWALPA-logistics, SWALPA-survival]
+    endings:
+      - { id: statement, label: "If there is, please give", roman: idre koDi, script: ಇದ್ರೆ ಕೊಡಿ, english: "If there's {word}, please give me some" }
+    words:
+      - { word: water, english: water }
+      - { word: coffee, english: coffee }
+      - { word: tea, english: tea }
+
+  - id: was-great
+    level: 5
+    title: The … was fantastic
+    template: "{word} {ending}"
+    template_script: "{word} {ending}"
+    explanation: >-
+      sakkat and bombāT are Bengaluru's "fantastic". āgittu is "was". Swap the
+      noun to praise a film, a meal or anything else.
+    sources: [SWALPA-slang]
+    endings:
+      - { id: statement, label: Fantastic, roman: sakkat āgittu, script: ಸಕ್ಕತ್ ಆಗಿತ್ತು, english: "{word} was fantastic" }
+      - { id: superb, label: Superb, roman: bombāT āgittu, script: ಬೊಂಬಾಟ್ ಆಗಿತ್ತು, english: "{word} was superb" }
+    words:
+      - { word: movie, english: The movie }
+      - { word: meal, english: The food }

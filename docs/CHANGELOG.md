@@ -3,6 +3,40 @@
 The full plan lives in the Claude doc "Polyglot — Phase 1 architecture and
 Kannada MVP plan". This file records what has actually been built and tested.
 
+## 2026-11-28 — Finishing the Kannada app: library, placement, faster Home, more lab patterns
+
+### Built
+- Sentence library (`/sentences`, from Practice): every published sentence,
+  searchable by English or loose spelling (long marks and capitals ignored,
+  so "uta ayta" finds ūTa āytā), or Kannada script; filter by level; Play
+  and Slow; a link to each sentence's lesson.
+- Placement check (`/placement`, linked from the Start card for new
+  learners): three "which is the Kannada?" questions per level, Levels 1–4,
+  easiest first; stops at the first level with fewer than 2 of 3 right and
+  recommends it (all passed → Level 5). "Start at Level N" saves it as the
+  learner's level (also the tutor's level), and Home's Up next card then
+  suggests the first unfinished lesson from that level. Every lesson stays
+  open.
+- Home loads the whole path in one database call (`get_path`) instead of
+  about 30. Falls back to the old calls if the migration hasn't been run.
+- Sentence lab: 6 new patterns across Levels 2–5 (going / have to go /
+  didn't go; like; I have a fever or headache; … is over; if there's …,
+  please give; … was fantastic), now 12 patterns and 81 sentences, grouped
+  by level. Patterns may now have any ending names and a level.
+- Level 4 and 5 descriptions on the path now match what those levels teach.
+- Revision's back links pointed at the old Today screen; now Practice.
+
+### Database
+- `0006_path_and_library.sql`: `get_path`, `get_sentence_library`,
+  `set_start_level`. Read-only apart from the learner's own enrollment
+  level; signed-in users only; drafts stay hidden.
+
+### Tested
+- 165 unit tests (14 new: placement, library search, up next, and the three
+  database functions, including that get_path matches get_unit exactly).
+- Smoke test 54 steps (library, leveled lab, a full placement run that
+  lands on Level 3 and changes Home's suggestion).
+
 ## 2026-11-28 — Level 5 begins; Level 3 deepened
 
 ### Built

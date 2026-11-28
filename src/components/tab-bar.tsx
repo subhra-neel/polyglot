@@ -35,7 +35,7 @@ const TABS: Tab[] = [
   {
     href: "/practice",
     label: "Practice",
-    also: ["/review", "/build"],
+    also: ["/review", "/build", "/sentences"],
     icon: (
       <Icon>
         <path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6" />
@@ -68,7 +68,8 @@ const TABS: Tab[] = [
 const under = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
 /** Lessons and unit checks take the whole screen, like a focused task. */
-export const isFocusScreen = (pathname: string) => /^\/learn\/[^/]+\/[^/]+$/.test(pathname);
+export const isFocusScreen = (pathname: string) =>
+  /^\/learn\/[^/]+\/[^/]+$/.test(pathname) || pathname === "/placement";
 
 /**
  * Four tabs: the path (Home), Practice, the Tutor and Me.

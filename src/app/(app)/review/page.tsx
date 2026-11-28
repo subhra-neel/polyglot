@@ -54,8 +54,8 @@ async function Session() {
 export default function ReviewPage() {
   return (
     <>
-      <Link href="/today" className="text-sm font-medium text-accent">
-        ‹ Today
+      <Link href="/practice" className="text-sm font-medium text-accent">
+        ‹ Practice
       </Link>
       <h1 className="mt-4 text-3xl font-semibold tracking-tight">Revise</h1>
       <div className="mt-6">

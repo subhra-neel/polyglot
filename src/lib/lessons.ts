@@ -65,6 +65,48 @@ async function rpc<T>(name: string, args: Record<string, unknown>): Promise<T> {
   return data as T;
 }
 
+/**
+ * Like rpc(), but returns null when the database doesn't have the function
+ * yet (a migration not run), so callers can fall back to older functions.
+ */
+async function rpcIfPresent<T>(name: string, args: Record<string, unknown>): Promise<T | null> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) throw new ContentUnavailableError("Supabase is not connected.");
+  const { data, error } = await supabase.rpc(name, args);
+  if (error) {
+    if (error.code === "PGRST202" || /could not find the function|does not exist/i.test(error.message)) return null;
+    throw new ContentUnavailableError(error.message);
+  }
+  return data as T;
+}
+
+export type PathLevelData = {
+  level: number;
+  units: { slug: string; title: string; position: number; lessons: LessonSummary[] }[];
+};
+
+/** The whole path in one call (0006). Null if the database predates it. */
+export const getPath = () =>
+  rpcIfPresent<{ start_level: number; levels: PathLevelData[] }>("get_path", { p_language: LANGUAGE });
+
+export type LibrarySentence = {
+  id: string;
+  roman: string;
+  script: string | null;
+  meaning: string;
+  formality: "neutral" | "respectful" | "casual";
+  register: "neutral" | "colloquial" | "formal";
+  level: number;
+  unit_slug: string;
+  unit_title: string;
+  lesson_slug: string;
+  lesson_title: string;
+};
+
+/** Every published sentence with where it's taught (0006). Null if missing. */
+export const getSentenceLibrary = () =>
+  rpcIfPresent<LibrarySentence[]>("get_sentence_library", { p_language: LANGUAGE });
+
 export const getUnits = (level = 1) => rpc<UnitSummary[]>("get_units", { p_language: LANGUAGE, p_level: level });
 
 export const getUnit = (unitSlug: string) =>
