@@ -184,6 +184,7 @@ describe("loaded into the database", () => {
       ["eating-out", 2],
       ["health", 2],
       ["home-problems", 2],
+      ["chores-and-salon", 2],
     ]);
   });
 
