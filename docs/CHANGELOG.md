@@ -3,6 +3,32 @@
 The full plan lives in the Claude doc "Polyglot — Phase 1 architecture and
 Kannada MVP plan". This file records what has actually been built and tested.
 
+## 2026-11-28 — Level 5 begins; Level 3 deepened
+
+### Built
+- Level 5 · Unit 1, Bengaluru street talk (9 sentences): ēn guru, ēn
+  samāchāra?; ūTa āytā guru?; nanna shishya avnu; meTrō hatra Drāp koDi;
+  sakkat / bombāT; Dabba sarvīs; kirik; sīn illa. Rude slang ("off aago",
+  "full tight") left out on purpose.
+- Level 3 · Unit 7, Chores, haircuts, tailoring (9 sentences): kasa hāki,
+  kasa guDisi, pātre toLeyiri, baTTe ogeyiri, bāgilu tegeyiri, kūdlu jāsti
+  ide, chikkadāgi māDi, gaDDa tegeyiri, aLate tagoLLi.
+- Tutor scene (Level 5): "Bumping into an old friend" (Kiran, slang-heavy,
+  at a darshini).
+
+### Sources
+- SWALPA 07 (slang), 10 (household and logistics), 01 (polite -i/-iri).
+
+### Not done, and why
+- Reported speech ("he said he'd come"), "I think", "maybe", phone calls,
+  storytelling and idioms: the Heidelberg manual now blocks automated
+  reading, KannadaMaadi's dialogues need a link from the owner, and the
+  other sources found were too thin. Level 5 stays at one unit until a
+  source is available.
+
+### Owner step
+- Run `supabase/content.sql` again in Supabase.
+
 ## 2026-11-22 — Level 4: work, joining ideas, deliveries, sorting it out
 
 ### Built
