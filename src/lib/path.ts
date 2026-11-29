@@ -1,7 +1,8 @@
 import "server-only";
 import scenes from "@/content/kn-scenes.json";
-import { getUnit, getUnits, type LessonSummary } from "@/lib/lessons";
+import { getPath, getUnit, getUnits, type LessonSummary, type PathLevelData } from "@/lib/lessons";
 import { getProgress, type Progress } from "@/lib/progress";
+import { pickUpNext, type UpNext } from "@/lib/up-next";
 
 /**
  * The course as one path: every level's units in order, each with its
@@ -12,8 +13,8 @@ export const LEVELS: Record<number, { title: string; canDo: string }> = {
   1: { title: "Absolute beginner", canDo: "Greet, introduce yourself, ask for things, ask where and how much." },
   2: { title: "Basic communication", canDo: "Describe your day, family and plans; talk about yesterday." },
   3: { title: "Conversational", canDo: "Shop, bargain, order food, explain a problem, see a pharmacist." },
-  4: { title: "Intermediate", canDo: "Handle work, phone calls, complaints and a clinic visit; give opinions." },
-  5: { title: "Advanced", canDo: "Converse spontaneously, joke, disagree politely, follow films and news." },
+  4: { title: "Intermediate", canDo: "Talk at work, join ideas with but, because and if, deal with deliveries and complaints." },
+  5: { title: "Advanced", canDo: "Talk like a local: Bengaluru street talk, praise and complaints with slang." },
 };
 
 export type PathScene = { slug: string; title: string };
@@ -26,7 +27,7 @@ export type PathUnit = {
   scenes: PathScene[];
 };
 export type PathLevel = { level: number; title: string; canDo: string; units: PathUnit[] };
-export type LearningPath = { levels: PathLevel[]; progress: Progress };
+export type LearningPath = { levels: PathLevel[]; progress: Progress; startLevel: number; upNext: UpNext | null };
 
 type SceneInfo = { slug: string; title: string; min_level: number; uses_units: string[] };
 
@@ -46,28 +47,37 @@ export function placeScenes(unitOrder: string[], list: SceneInfo[]): Map<string,
   return at;
 }
 
-export async function getLearningPath(): Promise<LearningPath> {
-  const [progress, ...byLevel] = await Promise.all([getProgress(), ...[1, 2, 3, 4, 5].map((l) => getUnits(l))]);
+/** The older way: one call per level, then one per unit. */
+async function getPathByUnit(): Promise<PathLevelData[]> {
+  const byLevel = await Promise.all([1, 2, 3, 4, 5].map((l) => getUnits(l)));
   const withLessons = byLevel.map((units, i) => ({ level: i + 1, units: units.filter((u) => u.lesson_count > 0) }));
   const details = await Promise.all(withLessons.flatMap((l) => l.units.map((u) => getUnit(u.slug))));
   const lessonsBySlug = new Map(details.filter(Boolean).map((u) => [u!.slug, u!.lessons]));
+  return withLessons.map(({ level, units }) => ({
+    level,
+    units: units.map((u) => ({ slug: u.slug, title: u.title, position: u.position, lessons: lessonsBySlug.get(u.slug) ?? [] })),
+  }));
+}
 
-  const order = withLessons.flatMap((l) => l.units.map((u) => u.slug));
+export async function getLearningPath(): Promise<LearningPath> {
+  const [progress, fast] = await Promise.all([getProgress(), getPath()]);
+  const data = (fast?.levels ?? (await getPathByUnit())).filter((l) => LEVELS[l.level] && l.units.length);
+  const startLevel = fast?.start_level ?? 1;
+
+  const order = data.flatMap((l) => l.units.map((u) => u.slug));
   const sceneAt = placeScenes(order, scenes as SceneInfo[]);
 
-  const levels = withLessons
-    .filter((l) => l.units.length)
-    .map(({ level, units }) => ({
+  const levels = data.map(({ level, units }) => ({
+    level,
+    ...LEVELS[level],
+    units: units.map((u) => ({
+      slug: u.slug,
+      title: u.title,
+      position: u.position,
       level,
-      ...LEVELS[level],
-      units: units.map((u) => ({
-        slug: u.slug,
-        title: u.title,
-        position: u.position,
-        level,
-        lessons: lessonsBySlug.get(u.slug) ?? [],
-        scenes: sceneAt.get(u.slug) ?? [],
-      })),
-    }));
-  return { levels, progress };
+      lessons: u.lessons,
+      scenes: sceneAt.get(u.slug) ?? [],
+    })),
+  }));
+  return { levels, progress, startLevel, upNext: pickUpNext(levels, startLevel) };
 }

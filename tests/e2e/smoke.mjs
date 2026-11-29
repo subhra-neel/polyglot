@@ -368,6 +368,28 @@ async function configured() {
     await assertFitsScreen("practice");
     step("Practice counts the seven reviews and offers the started unit's check");
 
+    // Sentence library: every sentence, searchable.
+    await page.getByRole("link", { name: /Sentence library/ }).click();
+    await page.waitForURL("**/sentences");
+    await page.getByRole("heading", { name: "Sentence library" }).waitFor();
+    const libraryTotal = Number((await page.getByText(/^\d+ sentences$/).textContent()).match(/^(\d+)/)[1]);
+    const published = (await mock.db.query("select count(*)::int as n from public.sentences where validation_status <> 'draft' and lesson_id is not null")).rows[0].n;
+    assert.equal(libraryTotal, published, "the library lists every published sentence");
+    await page.getByLabel("Search sentences").fill("water");
+    await page.getByText(new RegExp(`^\\d+ of ${libraryTotal} sentences$`)).waitFor();
+    await page.getByText("nīru koDi", { exact: true }).waitFor();
+    await page.getByLabel("Search sentences").fill("uta ayta guru");
+    await page.getByText("ūTa āytā guru?", { exact: true }).waitFor();
+    await page.getByLabel("Search sentences").fill("");
+    await page.getByRole("group", { name: "Filter by level" }).getByRole("button", { name: "Level 5" }).click();
+    await page.getByText("ēn guru, ēn samāchāra?", { exact: true }).waitFor();
+    assert.equal(await page.getByText("nīru koDi", { exact: true }).count(), 0);
+    await assertFitsScreen("library");
+    await shot("16-library");
+    await page.getByRole("link", { name: "Talking like a local ›" }).first().click();
+    await page.waitForURL("**/learn/bengaluru-slang/talking-like-a-local/sentences");
+    step("the sentence library lists every sentence, finds them by English or loose spelling, filters by level, and links to the lesson");
+
     await page.goto("/me");
     await page.getByText("sentences learning").waitFor();
     await page.getByText("86%").waitFor();
@@ -387,6 +409,8 @@ async function configured() {
 
     // Sentence lab.
     await page.goto("/build");
+    await page.getByRole("heading", { name: "Level 5 · Advanced" }).waitFor();
+    assert.equal(await page.getByRole("main").getByRole("link").count(), 12, "12 patterns across five levels");
     await page.getByRole("link", { name: /I want … \/ I don't want …/ }).click();
     await page.waitForURL("**/build/want");
     const lab = page.getByRole("region", { name: "Build a sentence" }).filter({ visible: true });
@@ -648,6 +672,40 @@ async function configured() {
     await page.waitForURL(/\/talk\/c\/[0-9a-f-]{36}$/);
     assert.match(mock.chatRequests.at(-1).messages[0].content, /wrong_case_ending \(1 times\)/);
     step("the next conversation remembers the learner's mistake");
+
+    // Placement check: right through Levels 1 and 2, wrong at Level 3.
+    const byMeaning = new Map();
+    for (const r of (await mock.db.query("select text_roman, meaning_en from public.sentences")).rows) {
+      byMeaning.set(r.meaning_en, [...(byMeaning.get(r.meaning_en) ?? []), r.text_roman]);
+    }
+    await page.goto("/learn");
+    await page.goto("/placement");
+    assert.equal(await page.getByRole("navigation", { name: "Main" }).count(), 0, "no tab bar during placement");
+    await page.getByRole("heading", { name: "Find where to start" }).waitFor();
+    await page.getByRole("button", { name: "Start" }).click();
+    for (let guard = 0; guard < 12; guard++) {
+      if (await page.getByRole("region", { name: "Placement result" }).isVisible()) break;
+      const label = await page.getByText(/^Placement · Level \d · \d of 3$/).textContent();
+      const level = Number(label.match(/Level (\d)/)[1]);
+      const meaning = (await page.getByText(/^“.*”$/).first().textContent()).replace(/[“”]/g, "");
+      const romans = byMeaning.get(meaning) ?? [];
+      const options = await page.locator("main ul button").allTextContents();
+      const pick = level <= 2 ? options.find((o) => romans.includes(o)) : options.find((o) => !romans.includes(o));
+      await page.locator("main ul button", { hasText: pick }).first().click();
+      await page.getByRole("button", { name: "Check" }).click();
+      await page.getByText(/^(✓ Nice!|Not quite)$/).waitFor();
+      await page.getByRole("button", { name: "Continue" }).click();
+    }
+    await page.getByText("Level 3", { exact: true }).waitFor();
+    await page.getByText("6 of 9 right.", { exact: false }).waitFor();
+    await shot("23-placement");
+    await page.getByRole("button", { name: "Start at Level 3" }).click();
+    await page.waitForURL("**/learn");
+    const upNext = page.getByRole("region", { name: "Up next" });
+    await upNext.getByText("Big, new, hot, tasty: describing things · Level 3").waitFor();
+    const enrolled = await mock.db.query("select level_number from public.enrollments");
+    assert.deepEqual(enrolled.rows.map((r) => r.level_number), [3]);
+    step("the placement check stops at the first level that's too hard, saves Level 3, and Home suggests Level 3 next");
 
     await page.goto("/me");
     await page.getByRole("button", { name: "Sign out" }).click();

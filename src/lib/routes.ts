@@ -1,5 +1,5 @@
 /** Routes that need a signed-in learner: everything behind the tabs (/today now redirects home). */
-export const APP_ROUTES = ["/today", "/learn", "/practice", "/review", "/talk", "/build", "/me"] as const;
+export const APP_ROUTES = ["/today", "/learn", "/practice", "/review", "/talk", "/build", "/sentences", "/placement", "/me"] as const;
 
 export const SIGN_IN_ROUTE = "/sign-in";
 export const HOME_AFTER_SIGN_IN = "/learn";

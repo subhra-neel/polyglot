@@ -40,10 +40,10 @@ export function ReviewSession({ initial, showScript }: Props) {
           {done === 1 ? "1 review" : `${done} reviews`} finished. Sentences come back when you are about to forget them.
         </p>
         <Link
-          href="/today"
+          href="/practice"
           className="mt-6 flex h-12 items-center justify-center rounded-full bg-accent font-medium text-accent-ink"
         >
-          Back to Today
+          Back to Practice
         </Link>
       </div>
     );

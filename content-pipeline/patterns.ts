@@ -17,7 +17,7 @@ const wordSchema = z
 
 const endingSchema = z
   .object({
-    id: z.enum(["statement", "negative", "question"]),
+    id,
     label: z.string().min(1),
     roman,
     script: z.string().min(1),
@@ -28,6 +28,7 @@ const endingSchema = z
 const patternSchema = z
   .object({
     id,
+    level: z.number().int().min(1).max(5).default(1),
     title: z.string().min(1),
     template: z.string().includes("{word}").includes("{ending}"),
     template_script: z.string().includes("{word}").includes("{ending}"),

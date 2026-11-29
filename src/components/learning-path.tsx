@@ -125,20 +125,27 @@ function UnitSection({ unit, next, unitNumber }: { unit: PathUnit; next: Next; u
 /** Home: what to do next, then the whole course as a path. */
 export function LearningPathView({ path }: { path: LearningPath }) {
   const p = path.progress;
-  const next: Next = p.next_lesson ? { unit: p.next_lesson.unit_slug, lesson: p.next_lesson.lesson_slug } : null;
+  const up = path.upNext;
+  const next: Next = up ? { unit: up.unit_slug, lesson: up.lesson_slug } : null;
+  const fresh = p.lessons_completed === 0;
   let unitNumber = 0;
   return (
     <>
-      {p.next_lesson ? (
+      {up ? (
         <section aria-label="Up next" className="rounded-3xl border-2 border-line bg-surface p-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-            {p.lessons_completed === 0 ? "Start here" : "Up next"}
+          <p className="text-xs font-semibold uppercase tracking-wider text-accent">{fresh ? "Start here" : "Up next"}</p>
+          <p className="mt-2 text-2xl font-semibold leading-tight tracking-tight">{up.lesson_title}</p>
+          <p className="mt-1 text-muted">
+            {up.unit_title} · Level {up.level}
           </p>
-          <p className="mt-2 text-2xl font-semibold leading-tight tracking-tight">{p.next_lesson.lesson_title}</p>
-          <p className="mt-1 text-muted">{p.next_lesson.unit_title}</p>
-          <Link href={`/learn/${p.next_lesson.unit_slug}/${p.next_lesson.lesson_slug}`} className={`mt-5 ${primaryButton}`}>
-            {p.lessons_completed === 0 ? "Start the first lesson" : "Continue"}
+          <Link href={`/learn/${up.unit_slug}/${up.lesson_slug}`} className={`mt-5 ${primaryButton}`}>
+            {fresh ? (path.startLevel > 1 ? "Start here" : "Start the first lesson") : "Continue"}
           </Link>
+          {fresh ? (
+            <Link href="/placement" className="mt-3 block text-center text-sm font-medium text-accent">
+              {path.startLevel > 1 ? "Take the placement check again" : "Know some Kannada already? Find your level"}
+            </Link>
+          ) : null}
         </section>
       ) : (
         <section className="rounded-3xl border-2 border-line bg-surface p-5">
