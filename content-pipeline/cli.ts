@@ -8,10 +8,11 @@ import { fileURLToPath } from "node:url";
 import { loadContentDir, unitsToSql } from "./build.ts";
 import { loadPatterns } from "./patterns.ts";
 import { loadScenes, scenesToSql } from "./scenes.ts";
+import { COURSE_LANGUAGES } from "./languages.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const command = process.argv[2];
-const languages = ["kn"];
+const languages = [...COURSE_LANGUAGES];
 
 let failed = false;
 const allUnits = [];

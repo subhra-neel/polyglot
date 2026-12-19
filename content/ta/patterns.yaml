@@ -1,0 +1,143 @@
+# Tamil · Sentence lab patterns (Level 1)
+#
+# A pattern is a sentence frame with one open slot and a choice of endings.
+# Every combination a learner can build is grammatical by construction: the
+# frame and each ending are attested in a source, and so is each word.
+# Spoken Chennai Tamil; English letters are checked against the script with
+# k/g, t/d, T/D, p/b and ch/s compared loosely (Tamil script does not mark them).
+#
+# Sources
+#   iLearnTamil  ilearntamil.com spoken Tamil lessons 1–3 (enakku vēNum / vēNām,
+#                enakku teriyum / teriyādu, X enga irukku?, inga, irukku, illa)
+#   UChicago     tamilcourse.uchicago.edu Jim and Raja conversations (X irukkā?,
+#                kāppi, paNam, vilai)
+#   TNTourism    tamilnadutourism.tn.gov.in/plan-your-trip/useful-vocabulary
+#                (kuDunga, evvaLavu, taNNi)
+#   Preply       preply.com/en/blog/basic-words-in-tamil-75-essential-terms-with-pronunciation
+#                (taNNi, iTli, dōsai, kāppi, vīDu), …/tamil-travel-phrases (bil)
+#   LiveChennai  livechennai.com "Survival Tamil: 15 travel phrases for Chennai" (ticket kuDunga)
+
+language: ta
+
+words:
+  - { id: water, roman: taNNi, script: தண்ணி, gloss: "water (spoken; books: taNNīr)", sources: [Preply, TNTourism] }
+  - { id: coffee, roman: kāppi, script: காப்பி, gloss: "coffee (filter coffee)", sources: [UChicago, Preply] }
+  - { id: tea, roman: Tī, script: டீ, gloss: "tea (English word, used as is)", sources: [iLearnTamil] }
+  - { id: help, roman: udavi, script: உதவி, gloss: "help", sources: [UChicago] }
+  - { id: bill, roman: bil, script: பில், gloss: "bill (English word, used as is)", sources: [Preply] }
+  - { id: ticket, roman: TikkeT, script: டிக்கெட், gloss: "ticket (English word, used as is)", sources: [LiveChennai] }
+  - { id: idli, roman: iDli, script: இட்லி, gloss: "idli (steamed rice cake)", sources: [Preply] }
+  - { id: dosa, roman: dōsai, script: தோசை, gloss: "dosa (thin rice and lentil crepe)", sources: [Preply] }
+  - { id: toilet, roman: TāyleT, script: டாய்லெட், gloss: "toilet (English word, used as is)", sources: [iLearnTamil] }
+  - { id: house, roman: vīDu, script: வீடு, gloss: "house, home", sources: [Preply, UChicago] }
+  - { id: time, roman: nēram, script: நேரம், gloss: "time", sources: [iLearnTamil, UChicago] }
+  - { id: money, roman: paNam, script: பணம், gloss: "money", sources: [UChicago, iLearnTamil] }
+  - { id: tamil, roman: tamizh, script: தமிழ், gloss: "Tamil", sources: [iLearnTamil] }
+  - { id: english, roman: ingilīsh, script: இங்கிலீஷ், gloss: "English (the language)", sources: [iLearnTamil] }
+
+patterns:
+  - id: want
+    title: I want … / I don't want …
+    template: "enakku {word} {ending}"
+    template_script: "எனக்கு {word} {ending}"
+    explanation: >-
+      Tamil says "to me, water is needed". The person who wants takes the "to"
+      form: nān (I) becomes enakku (to me). The thing wanted stays as it is,
+      and vēNum comes last. Swap vēNum for vēNām to say you don't want it.
+    note: You will also hear the fuller vēNDām.
+    sources: [iLearnTamil]
+    endings:
+      - { id: statement, label: Want, roman: vēNum, script: வேணும், english: "I want {word}" }
+      - { id: negative, label: Don't want, roman: vēNām, script: வேணாம், english: "I don't want {word}" }
+    words:
+      - { word: water, english: water }
+      - { word: coffee, english: coffee }
+      - { word: tea, english: tea }
+      - { word: idli, english: idli }
+      - { word: help, english: help }
+
+  - id: there-is
+    title: There is … / There isn't … / Is there …?
+    template: "{word} {ending}"
+    template_script: "{word} {ending}"
+    explanation: >-
+      irukku means "there is" or "it's here", illa means "there isn't". Add a
+      long ā and irukku becomes a question: irukkā? At a shop it means "do you
+      have …?".
+    sources: [iLearnTamil, UChicago]
+    endings:
+      - { id: statement, label: There is, roman: irukku, script: இருக்கு, english: "There is {word}" }
+      - { id: negative, label: There isn't, roman: illa, script: இல்ல, english: "There is no {word}" }
+      - { id: question, label: Is there?, roman: irukkā?, script: இருக்கா?, english: "Is there {word}?" }
+    words:
+      - { word: water, english: water }
+      - { word: time, english: time }
+      - { word: money, english: money }
+      - { word: dosa, english: dosa }
+
+  - id: please-give
+    title: Please give …
+    template: "{word} {ending}"
+    template_script: "{word} {ending}"
+    explanation: >-
+      kuDunga is the polite "give": kuDu (give) with -nga, the ending that
+      makes any request polite. Name the thing first, then kuDunga.
+    sources: [TNTourism, LiveChennai]
+    endings:
+      - { id: statement, label: Please give, roman: kuDunga, script: குடுங்க, english: "Please give me {word}" }
+    words:
+      - { word: bill, english: the bill }
+      - { word: water, english: water }
+      - { word: ticket, english: a ticket }
+      - { word: dosa, english: a dosa }
+
+  - id: how-much
+    title: How much is …?
+    template: "{word} {ending}"
+    template_script: "{word} {ending}"
+    explanation: >-
+      evvaLavu means "how much". It comes after the thing you are asking about:
+      "coffee how much?". In quick speech it shortens to evlō.
+    sources: [TNTourism]
+    endings:
+      - { id: question, label: How much?, roman: evvaLavu?, script: எவ்வளவு?, english: "How much is {word}?" }
+    words:
+      - { word: coffee, english: a coffee }
+      - { word: tea, english: a tea }
+      - { word: idli, english: an idli }
+      - { word: ticket, english: the ticket }
+
+  - id: know
+    title: I know … / I don't know …
+    template: "enakku {word} {ending}"
+    template_script: "எனக்கு {word} {ending}"
+    explanation: >-
+      Same shape as vēNum: "to me, Tamil is known". The knower takes enakku
+      (to me), the language stays as it is, and teriyum (known) comes last.
+      teriyādu means "not known".
+    sources: [iLearnTamil]
+    endings:
+      - { id: statement, label: Know, roman: teriyum, script: தெரியும், english: "I know {word}" }
+      - { id: negative, label: Don't know, roman: teriyādu, script: தெரியாது, english: "I don't know {word}" }
+    words:
+      - { word: tamil, english: Tamil }
+      - { word: english, english: English }
+
+  - id: where
+    title: Where is …? It's here / It isn't here
+    template: "{word} {ending}"
+    template_script: "{word} {ending}"
+    explanation: >-
+      Name the thing, then ask enga irukku? ("where is?"). The answers use the
+      same pieces: inga irukku ("it's here") and inga illa ("not here"). Near
+      i, far a, question e: inga, anga, enga.
+    sources: [iLearnTamil]
+    endings:
+      - { id: question, label: Where is?, roman: enga irukku?, script: எங்க இருக்கு?, english: "Where is {word}?" }
+      - { id: statement, label: It's here, roman: inga irukku, script: இங்க இருக்கு, english: "{word} is here" }
+      - { id: negative, label: Not here, roman: inga illa, script: இங்க இல்ல, english: "{word} isn't here" }
+    words:
+      - { word: toilet, english: the toilet }
+      - { word: water, english: the water }
+      - { word: house, english: the house }
+      - { word: ticket, english: the ticket }

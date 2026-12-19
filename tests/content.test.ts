@@ -134,8 +134,11 @@ describe("Kannada content files", () => {
   });
 
   it("match the committed supabase/content.sql (run `npm run content:build`)", () => {
-    const { file: scenes } = loadScenes(join(ROOT, "content", "kn", "scenes.yaml"));
-    expect(readFileSync(join(ROOT, "supabase", "content.sql"), "utf8")).toBe(unitsToSql(units) + "\n" + scenesToSql(scenes!));
+    const tamil = loadContentDir(join(ROOT, "content", "ta")).units;
+    const scenes = ["kn", "ta"].map((l) => loadScenes(join(ROOT, "content", l, "scenes.yaml")).file!);
+    expect(readFileSync(join(ROOT, "supabase", "content.sql"), "utf8")).toBe(
+      unitsToSql([...units, ...tamil]) + "\n" + scenes.map(scenesToSql).join("\n"),
+    );
   });
 });
 

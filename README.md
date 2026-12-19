@@ -1,8 +1,8 @@
 # Polyglot
 
-Learn to speak Kannada through real sentences and conversation. Spoken
-Bengaluru Kannada, written in English letters, with English as the medium.
-Tamil and Telugu follow once Kannada works well.
+Learn to speak Kannada and Tamil through real sentences and conversation.
+Spoken Bengaluru Kannada and spoken Chennai Tamil, written in English
+letters, with English as the medium. Telugu may follow.
 
 This is a private pilot for one learner, designed so it can become a
 commercial product later.
@@ -42,10 +42,11 @@ npm run content:build        # validate, then regenerate supabase/content.sql
 
 ## Lesson content
 
-Lessons are written as YAML in `content/<language>/`. Each sentence holds its
-English-letter form and its Kannada script; `content:check` romanises the
-script and refuses the file if the two disagree, so a typo in either is
-caught. A sentence marked `draft` (not yet found in a published source) is
+Lessons are written as YAML in `content/<language>/` (`kn` Kannada, `ta`
+Tamil). Each sentence holds its English-letter form and its script;
+`content:check` romanises the script and refuses the file if the two
+disagree, so a typo in either is caught (for Tamil, k/g, t/d, p/b and ch/s
+are compared loosely because the script does not mark them). A sentence marked `draft` (not yet found in a published source) is
 loaded but hidden from learners.
 
 End-to-end smoke test on a phone-sized screen (needs Playwright with Chromium).

@@ -1,9 +1,8 @@
 import type { NextRequest } from "next/server";
-import { LANGUAGE } from "@/lib/lessons";
+import { languageCopy } from "@/lib/language-info";
 import { audioError, audioPreflight, speechResponse } from "@/lib/tts/respond";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-const LANGUAGE_CODES: Record<string, string> = { kn: "kn-IN", ta: "ta-IN", te: "te-IN" };
 
 /**
  * Audio for one lesson sentence: /api/audio/<sentence id>/<normal|slow>.
@@ -25,5 +24,5 @@ export async function GET(_request: NextRequest, { params }: RouteContext<"/api/
   if (error) return audioError(500, "Could not read the sentence.");
   if (!sentence?.text_script) return audioError(404, "Not found.");
 
-  return speechResponse(sentence.text_script, LANGUAGE_CODES[sentence.language_code ?? LANGUAGE] ?? "kn-IN", speed);
+  return speechResponse(sentence.text_script, languageCopy(sentence.language_code ?? "kn").bcp47, speed);
 }

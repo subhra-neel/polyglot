@@ -1,7 +1,8 @@
 "use server";
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { LANGUAGE, isSlug } from "@/lib/lessons";
+import { isSlug } from "@/lib/lessons";
+import { getLanguage } from "@/lib/language";
 
 export type CompleteState = { done?: boolean; queued?: number; error?: string };
 export type FlagState = { sent?: boolean; error?: string };
@@ -19,7 +20,7 @@ export async function completeLesson(_previous: CompleteState, formData: FormDat
   const { data, error } = await supabase.rpc("complete_lesson", {
     p_unit_slug: unit,
     p_lesson_slug: lesson,
-    p_language: LANGUAGE,
+    p_language: await getLanguage(),
   });
   if (error) return { error: "Could not save. Check your connection and try again." };
   return { done: true, queued: Number(data) || 0 };
@@ -46,7 +47,7 @@ export async function finishLesson(unit: string, lesson: string): Promise<{ ok: 
   const { data, error } = await supabase.rpc("complete_lesson", {
     p_unit_slug: unit,
     p_lesson_slug: lesson,
-    p_language: LANGUAGE,
+    p_language: await getLanguage(),
   });
   if (error) {
     console.error("[finish lesson]", error.message);

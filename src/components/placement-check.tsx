@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/language-provider";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -23,6 +24,7 @@ const LEVEL_TITLE: Record<number, string> = {
  * from there (every lesson stays open).
  */
 export function PlacementCheck({ levels }: { levels: PlacementLevel[] }) {
+  const lang = useLanguage();
   const router = useRouter();
   const [started, setStarted] = useState(false);
   const [levelIndex, setLevelIndex] = useState(0);
@@ -66,7 +68,7 @@ export function PlacementCheck({ levels }: { levels: PlacementLevel[] }) {
           <p className="text-sm font-semibold uppercase tracking-wider text-accent">Placement check</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">Find where to start</h1>
           <p className="mt-3 text-lg leading-relaxed text-muted">
-            Up to {total} quick questions, easiest first. Each one shows an English meaning: pick the Kannada that says
+            Up to {total} quick questions, easiest first. Each one shows an English meaning: pick the {lang.name} that says
             it. It stops as soon as the questions get too hard, so there&apos;s no penalty for not knowing.
           </p>
           <p className="mt-3 leading-relaxed text-muted">

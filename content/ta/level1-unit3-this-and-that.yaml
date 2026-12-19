@@ -1,0 +1,233 @@
+# Tamil · Level 1 · Unit 3: This and that; yes and no
+#
+# Spoken Chennai Tamil, written the way it is said (இருக்கேன், not the book
+# form இருக்கிறேன்). `roman` is what learners read; `script` is used by speech
+# services and to check `roman`. Tamil script does not mark k/g, t/d, T/D, p/b
+# or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   UChicago     tamilcourse.uchicago.edu, Jim and Raja conversations (spoken Tamil in
+#                Tamil script): node/19 names, node/21 coffee, node/22 may I come in,
+#                node/26 where are you, node/27 no college, node/28 shop, node/29 sari price
+#   MSU          Mohan and Ranjan, Basic Tamil (openbooks.lib.msu.edu/basictamil,
+#                CC BY-NC 4.0): 1.6 numbers (spoken forms), 2.1 greetings, 2.7 notes on
+#                spoken Tamil (written → spoken forms)
+#   iLearnTamil  ilearntamil.com spoken Tamil lessons 1–3 (colloquial script + letters)
+#   Preply       preply.com/en/blog/basic-words-in-tamil-75-essential-terms-with-pronunciation,
+#                …/tamil-greetings-explained-formal-casual-family, …/tamil-travel-phrases
+#   LiveChennai  livechennai.com, "Survival Tamil: 15 travel phrases for Chennai" (J. Sampath)
+#   TNTourism    tamilnadutourism.tn.gov.in/plan-your-trip/useful-vocabulary
+#   Schiffman    H. Schiffman, A Grammar of Spoken Tamil (ccat.sas.upenn.edu/plc/tamilweb),
+#                ch. 3: polite imperative -nga (vaanga, poonga), dative-stative verbs
+#   Ling         ling-app.com/blog/conversational-tamil-phrases
+
+language: ta
+level: 1
+unit: this-and-that
+unit_title: This and that; yes and no
+unit_position: 3
+lessons:
+  - slug: what-is-this
+    title: What is this?
+    sentences:
+      - id: what-is-this
+        roman: idu enna?
+        script: இது என்ன?
+        meaning: What is this?
+        why: idu (this) and enna (what). There is no word for "is".
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: idu
+            gloss: this
+          - word: enna
+            gloss: what
+      - id: what-is-that
+        roman: adu enna?
+        script: அது என்ன?
+        meaning: What is that?
+        why: 'adu is "that": i- words are near, a- words far (inga here, anga there).'
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: adu
+            gloss: that
+          - word: enna
+            gloss: what
+      - id: this-is-coffee
+        roman: idu kāppi
+        script: இது காப்பி
+        meaning: This is coffee
+        why: "Just \"this coffee\": Tamil leaves out \"is\". kāppi is filter coffee, Chennai's everyday
+          drink."
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - UChicago
+        tokens:
+          - word: idu
+            gloss: this
+          - word: kāppi
+            gloss: coffee
+      - id: is-this-coffee
+        roman: idu kāppiyā?
+        script: இது காப்பியா?
+        meaning: Is this coffee?
+        why: "Add a long ā to the last word to make a yes-or-no question: kāppi → kāppiyā."
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - UChicago
+        tokens:
+          - word: idu
+            gloss: this
+          - word: kāppiyā
+            gloss: coffee?
+            breakdown: kāppi + -ā (question)
+      - id: yes
+        roman: āmā
+        script: ஆமா
+        meaning: Yes
+        why: The everyday yes. Books write āmām.
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+          - iLearnTamil
+          - Preply
+        tokens:
+          - word: āmā
+            gloss: yes
+      - id: no-this-is-tea
+        roman: illa, idu Tī
+        script: இல்ல, இது டீ
+        meaning: No, this is tea
+        why: illa (no) first, then the right answer. Tea and coffee are both said the English way.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: illa
+            gloss: no
+          - word: idu
+            gloss: this
+          - word: Tī
+            gloss: tea
+  - slug: who-and-knowing
+    title: Who is that? I don't know
+    sentences:
+      - id: who-is-this-person
+        roman: ivaru yāru?
+        script: இவரு யாரு?
+        meaning: Who is this (person)?
+        why: ivaru (this person, respectful) and yāru (who).
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - MSU
+        tokens:
+          - word: ivaru
+            gloss: this person (respectful)
+          - word: yāru
+            gloss: who
+      - id: who-is-that-person
+        roman: avaru yāru?
+        script: அவரு யாரு?
+        meaning: Who is that (person)?
+        why: avaru is the respectful "that person", for someone over there.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - MSU
+        tokens:
+          - word: avaru
+            gloss: that person (respectful)
+          - word: yāru
+            gloss: who
+      - id: no
+        roman: illa
+        script: இல்ல
+        meaning: No / There isn't
+        why: The everyday no, and also "there isn't". Books write illai.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - UChicago
+        tokens:
+          - word: illa
+            gloss: no, there isn't
+      - id: i-dont-know
+        roman: enakku teriyala
+        script: எனக்கு தெரியல
+        meaning: I don't know
+        why: 'Literally "to me, it is not known": the person who knows takes enakku (to me), not nān (I).'
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: enakku
+            gloss: to me
+          - word: teriyala
+            gloss: (it) isn't known
+        variants:
+          - relation: negative
+            sentence: i-know
+      - id: i-know
+        roman: enakku teriyum
+        script: எனக்கு தெரியும்
+        meaning: I know
+        why: The same "to me" with teriyum (it is known).
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: enakku
+            gloss: to me
+          - word: teriyum
+            gloss: (it) is known
+      - id: do-you-know-tamil
+        roman: tamizh teriyumā?
+        script: தமிழ் தெரியுமா?
+        meaning: Do you know Tamil?
+        why: teriyum (is known) with the question ā. Who is asked is clear from the situation.
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: tamizh
+            gloss: Tamil
+          - word: teriyumā
+            gloss: is (it) known?
+            breakdown: teriyum + -ā (question)
+      - id: i-can-speak-a-little-tamil
+        roman: enakku konjam tamizh pēsa teriyum
+        script: எனக்கு கொஞ்சம் தமிழ் பேச தெரியும்
+        meaning: I can speak a little Tamil
+        why: 'konjam (a little) and pēsa (to speak) before teriyum: "to me, speaking a little Tamil is
+          known".'
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: enakku
+            gloss: to me
+          - word: konjam
+            gloss: a little
+          - word: tamizh
+            gloss: Tamil
+          - word: pēsa
+            gloss: to speak
+          - word: teriyum
+            gloss: (it) is known

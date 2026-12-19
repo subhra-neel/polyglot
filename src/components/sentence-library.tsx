@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/language-provider";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { type AudioUrls, SpeakButtons } from "./speak-buttons";
@@ -41,6 +42,7 @@ export function matches(item: Pick<LibraryItem, "roman" | "script" | "meaning">,
 const FORMALITY: Record<string, string> = { respectful: "Respectful", casual: "Casual" };
 
 export function SentenceLibrary({ items, showScript }: { items: LibraryItem[]; showScript: boolean }) {
+  const lang = useLanguage();
   const [query, setQuery] = useState("");
   const [level, setLevel] = useState<number | null>(null);
   const levels = useMemo(() => [...new Set(items.map((i) => i.level))].sort((a, b) => a - b), [items]);
@@ -68,7 +70,7 @@ export function SentenceLibrary({ items, showScript }: { items: LibraryItem[]; s
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search in English or Kannada (e.g. water, nīru)"
+        placeholder={`Search in English or ${lang.name} (e.g. water, ${lang.examples.water})`}
         autoComplete="off"
         className="h-12 w-full rounded-xl border border-line bg-surface px-4 text-base placeholder:text-muted"
       />
@@ -103,11 +105,11 @@ export function SentenceLibrary({ items, showScript }: { items: LibraryItem[]; s
                   <li key={s.id} className="p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="text-lg font-medium leading-snug" lang="kn-Latn">
+                        <p className="text-lg font-medium leading-snug" lang={lang.latn}>
                           {s.roman}
                         </p>
                         {showScript && s.script ? (
-                          <p className="text-muted" lang="kn">
+                          <p className="text-muted" lang={lang.code}>
                             {s.script}
                           </p>
                         ) : null}

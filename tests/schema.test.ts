@@ -30,13 +30,13 @@ afterAll(async () => {
 });
 
 describe("seed", () => {
-  it("makes Kannada the only live language", async () => {
+  it("makes Kannada live and Tamil a beta language", async () => {
     const { rows } = await db.query<{ code: string; status: string }>(
       "select code, status from public.languages order by position",
     );
     expect(rows).toEqual([
       { code: "kn", status: "live" },
-      { code: "ta", status: "hidden" },
+      { code: "ta", status: "beta" },
       { code: "te", status: "hidden" },
     ]);
   });

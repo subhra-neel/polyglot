@@ -4,7 +4,7 @@
  * understand each word?), not a pronunciation score: the app says so.
  */
 
-/** English-letter Kannada reduced to sounds a recogniser reliably separates. */
+/** English-letter Kannada or Tamil reduced to sounds a recogniser reliably separates. */
 export function soundKey(word: string): string {
   return word
     .normalize("NFD")
@@ -12,6 +12,7 @@ export function soundKey(word: string): string {
     .toLowerCase()
     .replace(/[^a-z]/g, "")
     .replace(/ph/g, "f")
+    .replace(/zh/g, "l") // Tamil ழ: tamizh, often typed tamil
     .replace(/([kgcjtdb])h/g, "$1") // aspirates: dh → d
     .replace(/w/g, "v")
     .replace(/ee/g, "i")

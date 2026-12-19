@@ -11,11 +11,12 @@ import {
 } from "@/lib/conversations";
 
 /** The scene with its level (get_conversation doesn't include it; the scene list does). */
-async function withLevel<T extends { slug?: string }>(scenario: T): Promise<T & { min_level: number }> {
-  const scenes = await getScenarios().catch(() => []);
+async function withLevel<T extends { slug?: string }>(scenario: T, language: string): Promise<T & { min_level: number }> {
+  const scenes = await getScenarios(language).catch(() => []);
   return { ...scenario, min_level: scenes.find((s) => s.slug === scenario.slug)?.min_level ?? 1 };
 }
-import { isSlug, LANGUAGE } from "@/lib/lessons";
+import { isSlug } from "@/lib/lessons";
+import { getLanguage } from "@/lib/language";
 import { getChatProvider } from "@/lib/llm";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { type HistoryItem, nextTutorTurn } from "@/lib/tutor/run";
@@ -45,19 +46,20 @@ export async function startConversation(formData: FormData) {
   const provider = getChatProvider();
   if (!supabase || !provider) redirect("/talk?error=setup");
 
-  const { data: id, error } = await supabase.rpc("start_conversation", { p_scenario_slug: slug, p_language: LANGUAGE });
+  const language = await getLanguage();
+  const { data: id, error } = await supabase.rpc("start_conversation", { p_scenario_slug: slug, p_language: language });
   if (error || typeof id !== "string") redirect("/talk?error=start");
 
   // The tutor opens the scene. If that fails, the conversation page offers to retry.
   try {
-    const [conversation, context] = await Promise.all([getConversation(id), getTutorContext()]);
+    const [conversation, context] = await Promise.all([getConversation(id), getTutorContext(language)]);
     if (conversation) {
-      const turn = await nextTutorTurn(provider, await withLevel(conversation.scenario), context, []);
+      const turn = await nextTutorTurn(provider, await withLevel(conversation.scenario, language), context, [], null, language);
       await addMessage({
         conversationId: id,
         role: "tutor",
-        roman: toRoman(turn.reply_kannada),
-        script: turn.reply_kannada,
+        roman: toRoman(turn.reply_line),
+        script: turn.reply_line,
         english: turn.reply_english,
       });
     }
@@ -80,8 +82,11 @@ export async function sendMessage(conversationId: string, text: string): Promise
   if (!provider) return { ok: false, error: "The tutor is not set up yet (no SARVAM_API_KEY)." };
 
   try {
-    const [conversation, context] = await Promise.all([getConversation(conversationId), getTutorContext()]);
+    const conversation = await getConversation(conversationId);
     if (!conversation) return { ok: false, error: "Unknown conversation." };
+    // A conversation stays in the language it was started in, even if the learner switches course.
+    const language = conversation.language ?? (await getLanguage());
+    const context = await getTutorContext(language);
     if (conversation.ended_at) return { ok: false, error: "This conversation has finished. Start a new one." };
 
     const history: HistoryItem[] = conversation.messages
@@ -98,6 +103,7 @@ export async function sendMessage(conversationId: string, text: string): Promise
         said,
         scenario: conversation.scenario,
         recurring: context.mistakes.map((m) => m.tag),
+        language,
       }).catch((err) => {
         console.error("[tutor] check failed", err instanceof Error ? err.message : err);
         return null;
@@ -105,7 +111,7 @@ export async function sendMessage(conversationId: string, text: string): Promise
     }
 
     // 2. The character replies, knowing what the learner meant.
-    const turn = await nextTutorTurn(provider, await withLevel(conversation.scenario), context, history, check);
+    const turn = await nextTutorTurn(provider, await withLevel(conversation.scenario, language), context, history, check, language);
     const aside = turn.aside_english.trim() || null;
     const correction = said ? (check ? { ...toStoredCorrection(check, said), aside } : aside ? { ...UNCHECKED, aside, checked: false } : null) : null;
 
@@ -116,26 +122,26 @@ export async function sendMessage(conversationId: string, text: string): Promise
       if (correction && correction.tags.length) {
         const supabase = await createSupabaseServerClient();
         await supabase?.rpc("record_mistakes", {
-          p_language: LANGUAGE,
+          p_language: language,
           p_tags: correction.tags,
           p_example: { said, corrected: correction.corrected_roman },
         });
       }
     }
 
-    const roman = toRoman(turn.reply_kannada);
+    const roman = toRoman(turn.reply_line);
     const tutorId = await addMessage({
       conversationId,
       role: "tutor",
       roman,
-      script: turn.reply_kannada,
+      script: turn.reply_line,
       english: turn.reply_english,
     });
     const tutor: ConversationMessage = {
       id: tutorId,
       role: "tutor",
       roman,
-      script: turn.reply_kannada,
+      script: turn.reply_line,
       english: turn.reply_english,
       correction: null,
     };

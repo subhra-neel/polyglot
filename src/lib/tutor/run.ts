@@ -1,7 +1,7 @@
 import "server-only";
 import type { ChatMessage, ChatProvider } from "@/lib/llm";
 import { buildSystemPrompt, type LearnerContext, type Scenario } from "./prompt";
-import { REPLY_JSON_SCHEMA, type LineCheck, type TutorReply, parseReply } from "./turn";
+import { REPLY_JSON_SCHEMA, replyJsonSchema, type LineCheck, type TutorReply, parseReply } from "./turn";
 
 export type HistoryItem = { role: "tutor" | "learner"; text: string };
 
@@ -18,6 +18,7 @@ export async function nextTutorTurn(
   learner: LearnerContext,
   history: HistoryItem[],
   check?: LineCheck | null,
+  language = "kn",
 ): Promise<TutorReply> {
   const messages: ChatMessage[] = history.slice(-MAX_HISTORY).map((h) => ({
     role: h.role === "tutor" ? "assistant" : "user",
@@ -28,9 +29,10 @@ export async function nextTutorTurn(
   }
   const learnerTurns = history.filter((h) => h.role === "learner").length;
 
-  const system = buildSystemPrompt(scenario, learner, { check: check ?? null, learnerTurns });
+  const system = buildSystemPrompt(scenario, learner, { check: check ?? null, learnerTurns }, language);
+  const schema = language === "kn" ? REPLY_JSON_SCHEMA : replyJsonSchema(language);
   for (let attempt = 0; attempt < 2; attempt++) {
-    const raw = await provider.complete({ system, messages, schema: REPLY_JSON_SCHEMA });
+    const raw = await provider.complete({ system, messages, schema });
     const reply = parseReply(raw);
     if (reply) return reply;
   }

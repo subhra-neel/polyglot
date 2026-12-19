@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/language-provider";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -10,6 +11,7 @@ import { Exercise, type ExerciseResult } from "./exercise";
 
 /** A unit check: questions one per screen, then a score that is saved. */
 export function UnitCheck({ questions, unitSlug, unitTitle }: { questions: Question[]; unitSlug: string; unitTitle: string }) {
+  const lang = useLanguage();
   const router = useRouter();
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -72,7 +74,7 @@ export function UnitCheck({ questions, unitSlug, unitTitle }: { questions: Quest
               <p className="text-xs font-semibold uppercase tracking-wider text-muted">To practise</p>
               <ul className="mt-2 space-y-2">
                 {missed.map((m) => (
-                  <li key={m.id} className="rounded-xl border-2 border-line p-3 font-medium" lang="kn-Latn">
+                  <li key={m.id} className="rounded-xl border-2 border-line p-3 font-medium" lang={lang.latn}>
                     {m.roman}
                   </li>
                 ))}

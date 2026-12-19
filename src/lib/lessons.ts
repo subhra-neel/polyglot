@@ -1,4 +1,5 @@
 import "server-only";
+import { getLanguage } from "@/lib/language";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 /**
@@ -7,7 +8,6 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
  * permissions, so draft sentences never reach the app.
  */
 
-export const LANGUAGE = "kn";
 
 export type UnitSummary = {
   slug: string;
@@ -86,8 +86,8 @@ export type PathLevelData = {
 };
 
 /** The whole path in one call (0006). Null if the database predates it. */
-export const getPath = () =>
-  rpcIfPresent<{ start_level: number; levels: PathLevelData[] }>("get_path", { p_language: LANGUAGE });
+export const getPath = async () =>
+  rpcIfPresent<{ start_level: number; levels: PathLevelData[] }>("get_path", { p_language: await getLanguage() });
 
 export type LibrarySentence = {
   id: string;
@@ -104,16 +104,17 @@ export type LibrarySentence = {
 };
 
 /** Every published sentence with where it's taught (0006). Null if missing. */
-export const getSentenceLibrary = () =>
-  rpcIfPresent<LibrarySentence[]>("get_sentence_library", { p_language: LANGUAGE });
+export const getSentenceLibrary = async () =>
+  rpcIfPresent<LibrarySentence[]>("get_sentence_library", { p_language: await getLanguage() });
 
-export const getUnits = (level = 1) => rpc<UnitSummary[]>("get_units", { p_language: LANGUAGE, p_level: level });
+export const getUnits = async (level = 1) =>
+  rpc<UnitSummary[]>("get_units", { p_language: await getLanguage(), p_level: level });
 
-export const getUnit = (unitSlug: string) =>
-  rpc<Unit | null>("get_unit", { p_unit_slug: unitSlug, p_language: LANGUAGE });
+export const getUnit = async (unitSlug: string) =>
+  rpc<Unit | null>("get_unit", { p_unit_slug: unitSlug, p_language: await getLanguage() });
 
-export const getLesson = (unitSlug: string, lessonSlug: string) =>
-  rpc<Lesson | null>("get_lesson", { p_unit_slug: unitSlug, p_lesson_slug: lessonSlug, p_language: LANGUAGE });
+export const getLesson = async (unitSlug: string, lessonSlug: string) =>
+  rpc<Lesson | null>("get_lesson", { p_unit_slug: unitSlug, p_lesson_slug: lessonSlug, p_language: await getLanguage() });
 
 /** URL segments are free text; only plain slugs reach the database. */
 export const isSlug = (value: string) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(value) && value.length <= 80;

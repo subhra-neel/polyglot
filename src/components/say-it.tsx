@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/language-provider";
 import { useState } from "react";
 import { compareSpoken, type SpokenResult } from "@/lib/speech-match";
 import { logPractice } from "@/app/actions/practice";
@@ -17,6 +18,7 @@ const VERDICT = {
  * down what it heard, and each word is marked as heard or missed.
  */
 export function SayIt({ roman }: { roman: string }) {
+  const lang = useLanguage();
   const [heard, setHeard] = useState<string | null>(null);
   const [result, setResult] = useState<SpokenResult | null>(null);
   const { supported, state, error, start, stop } = useRecorder("practice", (text) => {
@@ -55,7 +57,7 @@ export function SayIt({ roman }: { roman: string }) {
       ) : null}
       {result && state === "idle" ? (
         <div className="mt-3" aria-label="How it went">
-          <p className="text-lg leading-snug" lang="kn-Latn">
+          <p className="text-lg leading-snug" lang={lang.latn}>
             {result.words.map((w, i) => (
               <span key={i} className={w.heard ? "text-accent" : "text-danger underline decoration-dotted"}>
                 {w.word}

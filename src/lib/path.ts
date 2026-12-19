@@ -1,5 +1,8 @@
 import "server-only";
-import scenes from "@/content/kn-scenes.json";
+import knScenes from "@/content/kn-scenes.json";
+import taScenes from "@/content/ta-scenes.json";
+import { getLanguage } from "@/lib/language";
+import { languageCopy } from "@/lib/language-info";
 import { getPath, getUnit, getUnits, type LessonSummary, type PathLevelData } from "@/lib/lessons";
 import { getProgress, type Progress } from "@/lib/progress";
 import { pickUpNext, type UpNext } from "@/lib/up-next";
@@ -17,6 +20,18 @@ export const LEVELS: Record<number, { title: string; canDo: string }> = {
   5: { title: "Advanced", canDo: "Talk like a local: Bengaluru street talk, praise and complaints with slang." },
 };
 
+/** Tamil's levels say what Tamil's lessons teach (only Level 1 has lessons so far). */
+const TAMIL_LEVELS: Record<number, { title: string; canDo: string }> = {
+  1: { title: "Absolute beginner", canDo: "Greet, introduce yourself, ask for things, ask where and how much, take an auto." },
+  2: { title: "Basic communication", canDo: "Describe your day, family and plans; talk about yesterday." },
+  3: { title: "Conversational", canDo: "Shop, bargain, order food, explain a problem." },
+  4: { title: "Intermediate", canDo: "Talk at work, join ideas with but, because and if." },
+  5: { title: "Advanced", canDo: "Talk like a local: Chennai street talk." },
+};
+
+export const levelsFor = (language: string) => (language === "ta" ? TAMIL_LEVELS : LEVELS);
+const SCENES: Record<string, SceneInfo[]> = { kn: knScenes as SceneInfo[], ta: taScenes as SceneInfo[] };
+
 export type PathScene = { slug: string; title: string };
 export type PathUnit = {
   slug: string;
@@ -27,7 +42,14 @@ export type PathUnit = {
   scenes: PathScene[];
 };
 export type PathLevel = { level: number; title: string; canDo: string; units: PathUnit[] };
-export type LearningPath = { levels: PathLevel[]; progress: Progress; startLevel: number; upNext: UpNext | null };
+export type LearningPath = {
+  levels: PathLevel[];
+  progress: Progress;
+  startLevel: number;
+  upNext: UpNext | null;
+  /** The course language's English name, e.g. "Tamil". */
+  languageName: string;
+};
 
 type SceneInfo = { slug: string; title: string; min_level: number; uses_units: string[] };
 
@@ -60,16 +82,18 @@ async function getPathByUnit(): Promise<PathLevelData[]> {
 }
 
 export async function getLearningPath(): Promise<LearningPath> {
+  const language = await getLanguage();
+  const levelInfo = levelsFor(language);
   const [progress, fast] = await Promise.all([getProgress(), getPath()]);
-  const data = (fast?.levels ?? (await getPathByUnit())).filter((l) => LEVELS[l.level] && l.units.length);
+  const data = (fast?.levels ?? (await getPathByUnit())).filter((l) => levelInfo[l.level] && l.units.length);
   const startLevel = fast?.start_level ?? 1;
 
   const order = data.flatMap((l) => l.units.map((u) => u.slug));
-  const sceneAt = placeScenes(order, scenes as SceneInfo[]);
+  const sceneAt = placeScenes(order, SCENES[language] ?? SCENES.kn);
 
   const levels = data.map(({ level, units }) => ({
     level,
-    ...LEVELS[level],
+    ...levelInfo[level],
     units: units.map((u) => ({
       slug: u.slug,
       title: u.title,
@@ -79,5 +103,5 @@ export async function getLearningPath(): Promise<LearningPath> {
       scenes: sceneAt.get(u.slug) ?? [],
     })),
   }));
-  return { levels, progress, startLevel, upNext: pickUpNext(levels, startLevel) };
+  return { levels, progress, startLevel, upNext: pickUpNext(levels, startLevel), languageName: languageCopy(language).name };
 }

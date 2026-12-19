@@ -86,7 +86,7 @@ async function Hub() {
           Build your own
         </h2>
         <div className="mt-3">
-          <Tile href="/build" title="Sentence lab" detail="Swap words into patterns like nanage … bēku and hear the result" />
+          <Tile href="/build" title="Sentence lab" detail={`Swap words into patterns like ${path.languageName === "Tamil" ? "enakku … vēNum" : "nanage … bēku"} and hear the result`} />
         </div>
         <div className="mt-3">
           <Tile href="/sentences" title="Sentence library" detail="Search every sentence in the course, hear it, jump to its lesson" />

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { z } from "zod";
-import { normaliseRoman, romanise } from "./romanise.ts";
+import { sameAsScript } from "./languages.ts";
 
 /**
  * Sentence-lab patterns: validated here, then written to
@@ -75,8 +75,8 @@ export function checkPatterns(data: unknown): { file?: PatternFile; problems: st
 
   const sameRoman = (where: string, r: string, script: string) => {
     try {
-      const fromScript = normaliseRoman(romanise(script));
-      if (fromScript !== normaliseRoman(r)) problems.push(`${where}: "${r}" does not match script, which reads "${fromScript}"`);
+      const { ok, reads } = sameAsScript(file.language, r, script);
+      if (!ok) problems.push(`${where}: "${r}" does not match script, which reads "${reads}"`);
     } catch (error) {
       problems.push(`${where}: ${(error as Error).message}`);
     }

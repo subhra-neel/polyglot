@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/language-provider";
 import { useMemo, useState } from "react";
 import type { Pattern, Word } from "@/lib/patterns";
 import { type AudioUrls, SpeakButtons } from "./speak-buttons";
@@ -37,6 +38,7 @@ function Chip({ selected, onClick, children }: { selected: boolean; onClick: () 
  * learner builds its Kannada.
  */
 export function SentenceLab({ pattern, words, sentences, showScript }: Props) {
+  const lang = useLanguage();
   const wordById = useMemo(() => new Map(words.map((w) => [w.id, w])), [words]);
   const [word, setWord] = useState(pattern.words[0].word);
   const [ending, setEnding] = useState(pattern.endings[0].id);
@@ -104,11 +106,11 @@ export function SentenceLab({ pattern, words, sentences, showScript }: Props) {
         ) : null}
 
         <div className="mt-6 border-t border-line pt-5" aria-live="polite">
-          <p className="text-2xl font-medium tracking-tight" lang="kn-Latn">
+          <p className="text-2xl font-medium tracking-tight" lang={lang.latn}>
             {built.roman}
           </p>
           {showScript ? (
-            <p className="mt-0.5 text-lg text-muted" lang="kn">
+            <p className="mt-0.5 text-lg text-muted" lang={lang.code}>
               {built.script}
             </p>
           ) : null}
@@ -130,7 +132,7 @@ export function SentenceLab({ pattern, words, sentences, showScript }: Props) {
         </div>
         {targetSentence ? (
           <>
-            <p className="mt-2 leading-relaxed">Build this in Kannada with the choices above:</p>
+            <p className="mt-2 leading-relaxed">Build this in {lang.name} with the choices above:</p>
             <p className="mt-2 text-xl font-medium tracking-tight">{targetSentence.english}</p>
             {verdict ? (
               <p role="status" className={`mt-3 leading-relaxed ${verdict.right ? "text-accent" : "text-danger"}`}>

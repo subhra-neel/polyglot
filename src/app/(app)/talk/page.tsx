@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { getLanguage } from "@/lib/language";
+import { languageCopy } from "@/lib/language-info";
 import { Card, ListSkeleton, Screen } from "@/components/screen";
 import { SetupNotice } from "@/components/setup-notice";
 import { startConversation } from "./actions";
@@ -88,9 +90,10 @@ async function Scenes({ searchParams }: { searchParams: Promise<{ error?: string
   );
 }
 
-export default function TalkPage({ searchParams }: PageProps<"/talk">) {
+export default async function TalkPage({ searchParams }: PageProps<"/talk">) {
+  const { name } = languageCopy(await getLanguage());
   return (
-    <Screen title="Talk" lead="Practise real situations. Type Kannada in English letters; the tutor corrects you gently.">
+    <Screen title="Talk" lead={`Practise real situations. Type ${name} in English letters; the tutor corrects you gently.`}>
       <Suspense fallback={<ListSkeleton rows={3} />}>
         <Scenes searchParams={searchParams} />
       </Suspense>

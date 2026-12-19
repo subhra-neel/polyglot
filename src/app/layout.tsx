@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "Polyglot", template: "%s · Polyglot" },
-  description: "Learn to speak Kannada through real conversations.",
+  description: "Learn to speak Kannada and Tamil through real conversations.",
   applicationName: "Polyglot",
   appleWebApp: { capable: true, title: "Polyglot", statusBarStyle: "default" },
 };

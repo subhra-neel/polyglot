@@ -6,7 +6,7 @@ export default function WelcomePage() {
       <div>
         <p className="text-sm font-medium tracking-wide text-accent">Polyglot</p>
         <h1 className="mt-6 text-4xl font-semibold leading-tight tracking-tight">
-          Speak Kannada the way Bengaluru does.
+          Speak Kannada and Tamil the way Bengaluru and Chennai do.
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-muted">
           Real sentences, written in English letters, with audio. Build your own, then practise them in
@@ -19,6 +19,8 @@ export default function WelcomePage() {
           <p className="mt-4 border-t border-line pt-4 text-sm leading-relaxed text-muted">
             Kannada says “to me, one coffee is wanted”. The verb comes last.
           </p>
+          <p className="mt-4 border-t border-line pt-4 text-2xl font-medium tracking-tight">enakku oru kāppi vēNum</p>
+          <p className="mt-2 text-muted">The same in Tamil, built the same way.</p>
         </figure>
       </div>
 
@@ -29,7 +31,7 @@ export default function WelcomePage() {
         >
           Get started
         </Link>
-        <p className="mt-4 text-center text-sm text-muted">Tamil and Telugu come later.</p>
+        <p className="mt-4 text-center text-sm text-muted">Kannada and Tamil now. Telugu comes later.</p>
       </div>
     </main>
   );

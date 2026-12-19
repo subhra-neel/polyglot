@@ -1,0 +1,70 @@
+# Tamil tutor scenes. Written into supabase/content.sql with the lessons.
+#
+# persona   who the tutor plays (the model sees this)
+# goals     what the learner should manage to do; the tutor steers towards it
+#           and does not end the scene before it
+# try       phrases shown as "Try: …" at the top; any with a script are
+#           checked letter for letter (k/g, t/d, p/b, ch/s loosely)
+# uses_units  the units the scene practises (places it on the path)
+
+language: ta
+
+scenes:
+  - slug: new-neighbour
+    title: Meeting a new neighbour
+    persona: >-
+      Meenakshi, a friendly woman in her fifties who lives in the flat opposite
+      yours in a Chennai apartment building. Warm, curious, speaks simple
+      everyday Chennai Tamil.
+    setting: You have just moved in. She greets you at the stairs.
+    goals: >-
+      Greet each other, ask how each other are, say your name and where you
+      are from, ask whether the learner has eaten, say goodbye politely.
+    try:
+      - { roman: vaNakkam, script: வணக்கம் }
+      - { roman: eppaDi irukkīnga?, script: எப்படி இருக்கீங்க? }
+      - { roman: "nallā irukkēn, nīnga?", script: "நல்லா இருக்கேன், நீங்க?" }
+    uses_units: [greetings, who-i-am]
+
+  - slug: tea-stall
+    title: At a tea stall
+    persona: >-
+      Murugan, who runs a small tea and coffee stall near a bus stop in
+      Chennai. Busy, quick, friendly, speaks casual Chennai Tamil.
+    setting: You walk up to the stall in the morning.
+    goals: Order coffee or tea, ask for water, ask how much it is, say thank you.
+    try:
+      - { roman: oru kāppi kuDunga, script: ஒரு காப்பி குடுங்க }
+      - { roman: taNNi irukkā?, script: தண்ணி இருக்கா? }
+      - { roman: evvaLavu?, script: எவ்வளவு? }
+    uses_units: [i-want, is-there, numbers-money]
+
+  - slug: auto-ride
+    title: Taking an auto
+    persona: >-
+      Selvam, a Chennai auto-rickshaw driver. Direct, a little impatient, but
+      helpful. Speaks casual Chennai Tamil and grumbles about traffic.
+    setting: You wave down an auto on the main road.
+    goals: >-
+      Say where you want to go, ask how much, agree or refuse politely, ask
+      him to go slowly or stop at the right place, say thank you at the end.
+    try:
+      - { roman: evvaLavu?, script: எவ்வளவு? }
+      - { roman: konjam meduvā pōnga, script: கொஞ்சம் மெதுவா போங்க }
+      - { roman: inga niruttunga, script: இங்க நிறுத்துங்க }
+    uses_units: [numbers-money, polite-requests]
+
+  - slug: asking-the-way
+    title: Asking the way
+    persona: >-
+      Kavitha, a college student waiting at a bus stop in Mylapore, Chennai.
+      Helpful and patient, speaks everyday Chennai Tamil, slows down if asked.
+    setting: You are looking for a place nearby and ask her for help.
+    goals: >-
+      Ask where a place is, understand that it is near or over there, ask her
+      to repeat or speak slowly when needed, thank her.
+    try:
+      - { roman: TāyleT enga irukku?, script: டாய்லெட் எங்க இருக்கு? }
+      - { roman: tirumba sollunga, script: திரும்ப சொல்லுங்க }
+      - { roman: romba nandri, script: ரொம்ப நன்றி }
+    uses_units: [is-there, repair]

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/language-provider";
 import { useEffect, useState } from "react";
 import { logPractice } from "@/app/actions/practice";
 import { type Question, typedMatches } from "@/lib/unit-check";
@@ -33,6 +34,7 @@ const optionClass = (selected: boolean, verdict: "right" | "wrong" | null) =>
  * taps Continue.
  */
 export function Exercise({ q, onNext }: { q: Question; onNext: (r: ExerciseResult) => void }) {
+  const lang = useLanguage();
   const [picked, setPicked] = useState<number[]>([]);
   const [chosen, setChosen] = useState<string | null>(null);
   const [text, setText] = useState("");
@@ -79,14 +81,14 @@ export function Exercise({ q, onNext }: { q: Question; onNext: (r: ExerciseResul
 
   return (
     <div className="pb-56">
-      <h2 className="text-2xl font-semibold tracking-tight">{PROMPT[q.kind]}</h2>
+      <h2 className="text-2xl font-semibold tracking-tight">{PROMPT[q.kind].replace("Kannada", lang.name)}</h2>
 
       {q.kind === "order" ? (
         <div className="mt-5">
           <p className="text-lg text-muted">“{q.meaning}”</p>
           <p
             className="mt-4 min-h-16 border-b-2 border-line pb-3 text-2xl font-medium leading-snug"
-            lang="kn-Latn"
+            lang={lang.latn}
             aria-label="Your sentence"
           >
             {picked.length ? picked.map((i) => q.chips[i]).join(" ") : <span className="text-base text-muted">Tap the words below</span>}
@@ -142,7 +144,7 @@ export function Exercise({ q, onNext }: { q: Question; onNext: (r: ExerciseResul
                   type="button"
                   disabled={done}
                   onClick={() => setChosen(o)}
-                  lang="kn-Latn"
+                  lang={lang.latn}
                   className={optionClass(chosen === o, done ? (o === q.answer ? "right" : o === chosen ? "wrong" : null) : null)}
                 >
                   {o}
@@ -163,7 +165,7 @@ export function Exercise({ q, onNext }: { q: Question; onNext: (r: ExerciseResul
         >
           <p className="text-lg text-muted">“{q.meaning}”</p>
           {q.kind === "gap" ? (
-            <p className="mt-4 text-2xl font-medium" lang="kn-Latn">
+            <p className="mt-4 text-2xl font-medium" lang={lang.latn}>
               {q.before} <span className="rounded-lg bg-accent-soft px-3 text-accent">____</span> {q.after}
             </p>
           ) : null}
@@ -181,7 +183,7 @@ export function Exercise({ q, onNext }: { q: Question; onNext: (r: ExerciseResul
             placeholder={q.kind === "gap" ? "The missing word" : "Type it in English letters"}
             className="mt-5 h-14 w-full rounded-2xl border-2 border-line bg-surface px-4 text-lg"
           />
-          <p className="mt-2 text-sm text-muted">Spelling can be loose: beku = bēku.</p>
+          <p className="mt-2 text-sm text-muted">Spelling can be loose: {lang.code === "ta" ? "venum = vēNum" : "beku = bēku"}.</p>
         </form>
       ) : null}
 
@@ -194,7 +196,7 @@ export function Exercise({ q, onNext }: { q: Question; onNext: (r: ExerciseResul
             {!result.right || q.kind === "listen" ? (
               <p className="mt-1">
                 <span className="text-muted">{result.right ? "You heard: " : "Answer: "}</span>
-                <span className="font-semibold" lang="kn-Latn">
+                <span className="font-semibold" lang={lang.latn}>
                   {result.answer}
                 </span>
               </p>

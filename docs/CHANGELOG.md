@@ -3,6 +3,58 @@
 The full plan lives in the Claude doc "Polyglot — Phase 1 architecture and
 Kannada MVP plan". This file records what has actually been built and tested.
 
+## 2026-12-19 — Tamil: the second language
+
+### Built
+- Tamil course, Level 1, built the same way as Kannada's: eight units, 16
+  lessons, 103 sentences of spoken Chennai Tamil (இருக்கேன், not the book
+  form இருக்கிறேன்), each in English letters and Tamil script, with word
+  breakdowns, "How it works" notes, formality and audio. Same unit names as
+  Kannada Level 1: greetings, who I am, this and that, I want, is there,
+  numbers and money, polite requests, repairing a conversation.
+- Four Tamil tutor scenes (a new neighbour, a tea stall, an auto, asking the
+  way) and a Tamil sentence lab (6 patterns, 46 sentences).
+- A language switch (Kannada · Tamil) at the top of Home and on Me. It is
+  kept in a cookie; each language has its own path, revision queue, unit
+  checks, progress and placement level. Lessons, the library, the lab, the
+  tutor, audio, voice input and the phone's fallback voice all follow it. A
+  tutor conversation stays in the language it was started in.
+- The tutor has a Tamil checker and a Tamil character prompt (spoken Chennai
+  forms, enakku … vēNum, -nga politeness). Its JSON fields are now named
+  without a language (reply_line, corrected_line, natural_line).
+- Content check for Tamil: `content-pipeline/romanise-ta.ts` reads Tamil
+  script into the app's English letters (k/g, t/d, T/D, p/b and ch/s follow
+  where the letter falls; zh for ழ). Tamil script does not mark voicing, so
+  the check compares those loosely and still catches vowel and letter typos.
+- The placement check is hidden for Tamil until it has more than one level.
+
+### Sources (Tamil)
+- University of Chicago Tamil course (Jim and Raja conversations, spoken
+  Tamil in Tamil script); Mohan and Ranjan, *Basic Tamil* (MSU, CC BY-NC 4.0)
+  for spoken numbers and written → spoken forms; Schiffman, *A Grammar of
+  Spoken Tamil*; iLearnTamil spoken lessons 1–3; Preply; LiveChennai's
+  survival phrases; Tamil Nadu Tourism's vocabulary list. Every sentence names
+  at least one. "This isn't coffee" (X illa) was left out: no source showed it.
+
+### Database
+- `0007_tamil.sql`: Tamil's five levels, Tamil set to beta, and
+  `get_review_queue` can be read per language (the old call still works).
+
+### Tested
+- 194 unit tests (29 new: Tamil romanisation, content, lab, scenes, the
+  database load next to Kannada, separate revision queues, the Tamil tutor
+  prompt and loose matching of Tamil spellings).
+- Every Tamil page rendered against the stand-in Supabase with the language
+  cookie set: path, unit, lesson, sentences, unit check, lab, tutor, Me,
+  library, Practice, Revise.
+
+### Owner steps
+- Run `supabase/migrations/0007_tamil.sql`, then `supabase/content.sql`
+  again, in Supabase.
+
+### Next
+- Tamil Levels 2–5, and a native Tamil speaker's check of Level 1.
+
 ## 2026-11-28 — Finishing the Kannada app: library, placement, faster Home, more lab patterns
 
 ### Built

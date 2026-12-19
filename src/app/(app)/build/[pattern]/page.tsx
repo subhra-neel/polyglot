@@ -5,19 +5,21 @@ import { Suspense } from "react";
 import { ListSkeleton } from "@/components/screen";
 import { type LabSentence, SentenceLab } from "@/components/sentence-lab";
 import { getCurrentUser } from "@/lib/auth";
-import { PATTERNS, build, getPattern } from "@/lib/patterns";
+import { getLanguage } from "@/lib/language";
+import { ALL_PATTERN_IDS, build, getPattern, patternsFor } from "@/lib/patterns";
 import { getProgress } from "@/lib/progress";
 import { getTtsProvider, labAudioUrls } from "@/lib/tts";
 
 export const metadata: Metadata = { title: "Build" };
 
 export function generateStaticParams() {
-  return PATTERNS.patterns.map((p) => ({ pattern: p.id }));
+  return ALL_PATTERN_IDS.map((pattern) => ({ pattern }));
 }
 
 async function Lab({ params }: { params: Promise<{ pattern: string }> }) {
   const { pattern: id } = await params;
-  const pattern = getPattern(id);
+  const language = await getLanguage();
+  const pattern = getPattern(language, id);
   if (!pattern) notFound();
   await getCurrentUser();
 
@@ -29,10 +31,10 @@ async function Lab({ params }: { params: Promise<{ pattern: string }> }) {
   const sentences: Record<string, LabSentence> = {};
   for (const slot of pattern.words) {
     for (const ending of pattern.endings) {
-      const s = build(pattern.id, slot.word, ending.id)!;
+      const s = build(language, pattern.id, slot.word, ending.id)!;
       sentences[`${slot.word}|${ending.id}`] = {
         ...s,
-        audio: labAudioUrls(pattern.id, slot.word, ending.id, s.script, tts),
+        audio: labAudioUrls(language, pattern.id, slot.word, ending.id, s.script, tts),
       };
     }
   }
@@ -41,7 +43,7 @@ async function Lab({ params }: { params: Promise<{ pattern: string }> }) {
     <>
       <h1 className="mt-4 text-3xl font-semibold tracking-tight">{pattern.title}</h1>
       <div className="mt-6">
-        <SentenceLab pattern={pattern} words={PATTERNS.words} sentences={sentences} showScript={showScript} />
+        <SentenceLab pattern={pattern} words={patternsFor(language).words} sentences={sentences} showScript={showScript} />
       </div>
     </>
   );

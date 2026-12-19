@@ -1,14 +1,16 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useCallback, useState, useSyncExternalStore } from "react";
+import { useLanguage } from "@/components/language-provider";
 
 /**
  * Play and Slow for one sentence.
  *
  * With a voice service set up (Sarvam), each button plays recorded audio from
  * /api/audio/…, generated once and then cached. Without one, or if that audio
- * fails to load, it falls back to the phone's own Kannada voice, reading the
- * Kannada script (a Kannada voice cannot read English letters correctly).
+ * fails to load, it falls back to the phone's own voice for the course language
+ * (Kannada or Tamil), reading the script (such a voice cannot read English
+ * letters correctly).
  */
 
 export type AudioUrls = { normal: string; slow: string };
@@ -16,10 +18,10 @@ type Speed = keyof AudioUrls;
 
 const DEVICE_RATE: Record<Speed, number> = { normal: 0.9, slow: 0.6 };
 
-function findKannadaVoice(): SpeechSynthesisVoice | undefined {
+function findVoice(code: string): SpeechSynthesisVoice | undefined {
   return window.speechSynthesis
     .getVoices()
-    .find((voice) => voice.lang.toLowerCase().replace("_", "-").startsWith("kn"));
+    .find((voice) => voice.lang.toLowerCase().replace("_", "-").startsWith(code));
 }
 
 function subscribe(onChange: () => void) {
@@ -28,20 +30,22 @@ function subscribe(onChange: () => void) {
   return () => window.speechSynthesis.removeEventListener("voiceschanged", onChange);
 }
 
-// "unsupported" = no speech feature, "none" = no Kannada voice, else the voice name.
-function getSnapshot(): string {
+// "unsupported" = no speech feature, "none" = no voice for the language, else the voice name.
+function snapshotFor(code: string): string {
   if (!("speechSynthesis" in window)) return "unsupported";
-  return findKannadaVoice()?.name ?? "none";
+  return findVoice(code)?.name ?? "none";
 }
 
-export function useKannadaVoice() {
+export function useDeviceVoice() {
+  const { code } = useLanguage();
+  const getSnapshot = useCallback(() => snapshotFor(code), [code]);
   return useSyncExternalStore(subscribe, getSnapshot, () => "pending");
 }
 
 const hasDeviceVoice = (voice: string) => voice !== "none" && voice !== "unsupported" && voice !== "pending";
 
-function speakWithDevice(script: string, speed: Speed): boolean {
-  const voice = findKannadaVoice();
+function speakWithDevice(script: string, speed: Speed, code: string): boolean {
+  const voice = findVoice(code);
   if (!voice) return false;
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(script);
@@ -78,7 +82,8 @@ const buttonClass =
   "inline-flex h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium disabled:opacity-40";
 
 export function SpeakButtons({ script, audio }: { script: string | null; audio: AudioUrls | null }) {
-  const voice = useKannadaVoice();
+  const voice = useDeviceVoice();
+  const { code } = useLanguage();
   const [loading, setLoading] = useState<Speed | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const canPlay = Boolean(audio) || (Boolean(script) && hasDeviceVoice(voice));
@@ -101,7 +106,7 @@ export function SpeakButtons({ script, audio }: { script: string | null; audio: 
       }
     }
 
-    if (!script || !speakWithDevice(script, speed)) {
+    if (!script || !speakWithDevice(script, speed, code)) {
       setProblem("The audio could not load. Check your connection and try again.");
     }
   }
@@ -130,15 +135,16 @@ export function SpeakButtons({ script, audio }: { script: string | null; audio: 
 
 /** One line under the lesson title, shown only when relying on the phone's voice. */
 export function VoiceStatus({ recordedAudio }: { recordedAudio: boolean }) {
-  const voice = useKannadaVoice();
+  const voice = useDeviceVoice();
+  const { name } = useLanguage();
   if (recordedAudio || voice === "pending") return null;
   if (!hasDeviceVoice(voice)) {
     return (
       <p className="text-sm leading-relaxed text-muted">
-        No Kannada voice on this device, so Play is off for now. On Android, search Settings for
-        &ldquo;Text-to-speech&rdquo; and install Kannada voice data.
+        No {name} voice on this device, so Play is off for now. On Android, search Settings for
+        &ldquo;Text-to-speech&rdquo; and install {name} voice data.
       </p>
     );
   }
-  return <p className="text-sm text-muted">Audio uses your phone&apos;s Kannada voice for now.</p>;
+  return <p className="text-sm text-muted">Audio uses your phone&apos;s {name} voice for now.</p>;
 }

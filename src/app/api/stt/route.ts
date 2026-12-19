@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getSttProvider, SttError } from "@/lib/stt";
+import { getLanguage } from "@/lib/language";
+import { languageCopy } from "@/lib/language-info";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { toRoman } from "@/lib/tutor/turn";
 
@@ -11,9 +13,10 @@ const AUDIO_TYPES = /^audio\/(webm|mp4|ogg|wav|x-wav|mpeg|aac|x-m4a)\b/;
 const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { "cache-control": "no-store" } });
 
 /**
- * Turns a short recording into text for the tutor's reply box. Kannada comes
- * back in Kannada script and is shown in the app's English letters; English
- * words stay as they are. Signed-in learners only.
+ * Turns a short recording into text for the tutor's reply box. Kannada or
+ * Tamil (the learner's course language) comes back in its own script and is
+ * shown in the app's English letters; English words stay as they are.
+ * Signed-in learners only.
  */
 export async function POST(request: NextRequest) {
   const provider = getSttProvider();
@@ -30,11 +33,11 @@ export async function POST(request: NextRequest) {
   if (audio.byteLength > MAX_BYTES) return json({ error: "Keep it under 30 seconds." }, 413);
 
   try {
-    // Practice compares with a Kannada sentence, so loanwords should come back in Kannada too.
+    // Practice compares with a lesson sentence, so loanwords should come back in its script too.
     const practice = request.nextUrl.searchParams.get("for") === "practice";
     const transcript = await provider.transcribe(
       new Blob([audio], { type: type.split(";")[0] }),
-      "kn-IN",
+      languageCopy(await getLanguage()).bcp47,
       practice ? "transcribe" : undefined,
     );
     const text = toRoman(transcript);

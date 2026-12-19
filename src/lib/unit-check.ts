@@ -176,7 +176,7 @@ export function makeQuestion(kind: QuestionKind, s: CheckSentence, pool: CheckSe
   return builders[kind](s);
 }
 
-/** Typed Kannada counts as right when every word matches (loose spelling allowed). */
+/** Typed Kannada or Tamil counts as right when every word matches (loose spelling allowed). */
 export function typedMatches(typed: string, accepted: string[]): boolean {
   if (!typed.trim()) return false;
   return accepted.some((target) => {

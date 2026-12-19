@@ -39,6 +39,7 @@ export function audioUrlsFor(sentenceId: string, script: string | null, provider
 
 /** Addresses for a sentence built in the lab. */
 export function labAudioUrls(
+  language: string,
   patternId: string,
   wordId: string,
   endingId: string,
@@ -47,6 +48,8 @@ export function labAudioUrls(
 ): AudioUrls | null {
   if (!provider) return null;
   const version = createHash("sha1").update(`${provider.cacheKey}\n${script}`).digest("hex").slice(0, 12);
-  const url = (speed: Speed) => `/api/audio/lab/${patternId}/${wordId}/${endingId}/${speed}?v=${version}`;
+  // Kannada keeps its old addresses (already cached); other languages say which they are.
+  const lang = language === "kn" ? "" : `&lang=${language}`;
+  const url = (speed: Speed) => `/api/audio/lab/${patternId}/${wordId}/${endingId}/${speed}?v=${version}${lang}`;
   return { normal: url("normal"), slow: url("slow") };
 }

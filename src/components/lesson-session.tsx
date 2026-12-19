@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/language-provider";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { finishLesson } from "@/app/(app)/learn/actions";
@@ -28,6 +29,7 @@ type Props = {
 };
 
 function NewSentence({ s, number, of, showEnglish, showScript }: { s: SessionSentence; number: number; of: number; showEnglish: boolean; showScript: boolean }) {
+  const lang = useLanguage();
   const [meaningShown, setMeaningShown] = useState(showEnglish);
   const [flagging, setFlagging] = useState(false);
   return (
@@ -35,11 +37,11 @@ function NewSentence({ s, number, of, showEnglish, showScript }: { s: SessionSen
       <p className="text-sm font-semibold uppercase tracking-wider text-accent">
         New sentence · {number} of {of}
       </p>
-      <p className="mt-4 text-4xl font-semibold leading-tight tracking-tight" lang="kn-Latn">
+      <p className="mt-4 text-4xl font-semibold leading-tight tracking-tight" lang={lang.latn}>
         {s.roman}
       </p>
       {showScript && s.script ? (
-        <p className="mt-1 text-xl text-muted" lang="kn">
+        <p className="mt-1 text-xl text-muted" lang={lang.code}>
           {s.script}
         </p>
       ) : null}
@@ -66,7 +68,7 @@ function NewSentence({ s, number, of, showEnglish, showScript }: { s: SessionSen
         <ul className="mt-6 flex flex-wrap gap-2" aria-label="Word by word">
           {s.tokens.map((t, i) => (
             <li key={i} className="rounded-xl border-2 border-line bg-surface px-3 py-2">
-              <span className="block font-semibold" lang="kn-Latn">
+              <span className="block font-semibold" lang={lang.latn}>
                 {t.word}
               </span>
               <span className="block text-sm text-muted">{t.gloss}</span>
@@ -109,7 +111,7 @@ function NewSentence({ s, number, of, showEnglish, showScript }: { s: SessionSen
                 {s.variants.map((v, i) => (
                   <li key={i}>
                     <Chip>{RELATION_LABEL[v.relation] ?? v.relation}</Chip>{" "}
-                    <span className="font-medium" lang="kn-Latn">
+                    <span className="font-medium" lang={lang.latn}>
                       {v.roman}
                     </span>{" "}
                     <span className="text-muted">· {v.meaning}</span>

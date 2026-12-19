@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
-import { normaliseRoman, romanise } from "./romanise.ts";
+import { languageInfo, sameAsScript } from "./languages.ts";
 import { type Sentence, type UnitFile, unitFileSchema } from "./schema.ts";
 
 export type Problem = { file: string; where: string; message: string };
@@ -43,18 +43,19 @@ export function checkUnit(file: string, data: unknown): { unit?: UnitFile; probl
 
     // 1. The English-letter form must match the script, letter for letter.
     try {
-      const fromScript = normaliseRoman(romanise(s.script));
-      if (fromScript !== normaliseRoman(s.roman)) {
-        problems.push({ file, where, message: `roman "${s.roman}" does not match script, which reads "${fromScript}"` });
+      const { ok, reads } = sameAsScript(unit.language, s.roman, s.script);
+      if (!ok) {
+        problems.push({ file, where, message: `roman "${s.roman}" does not match script, which reads "${reads}"` });
       }
     } catch (error) {
       problems.push({ file, where, message: (error as Error).message });
     }
 
     // 2. The word-by-word breakdown must cover the sentence exactly.
-    const joined = normaliseRoman(s.tokens.map((t) => t.word).join(" "));
-    if (joined !== normaliseRoman(s.roman)) {
-      problems.push({ file, where, message: `words "${joined}" do not add up to "${normaliseRoman(s.roman)}"` });
+    const { normalise } = languageInfo(unit.language);
+    const joined = normalise(s.tokens.map((t) => t.word).join(" "));
+    if (joined !== normalise(s.roman)) {
+      problems.push({ file, where, message: `words "${joined}" do not add up to "${normalise(s.roman)}"` });
     }
   }
 

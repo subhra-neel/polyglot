@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { LearningPathView } from "@/components/learning-path";
 import { ListSkeleton } from "@/components/screen";
 import { SetupNotice } from "@/components/setup-notice";
@@ -25,8 +26,8 @@ export default function HomePage() {
   return (
     <>
       <header className="mb-6">
-        <p className="text-sm font-semibold uppercase tracking-wider text-accent">Polyglot · Kannada</p>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight">Your path</h1>
+        <LanguageSwitcher />
+        <h1 className="mt-5 text-3xl font-semibold tracking-tight">Your path</h1>
       </header>
       <Suspense fallback={<ListSkeleton rows={3} />}>
         <Path />

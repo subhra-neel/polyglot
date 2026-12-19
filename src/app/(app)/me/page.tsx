@@ -5,10 +5,13 @@ import { SettingsForm } from "@/components/settings-form";
 import { SetupNotice } from "@/components/setup-notice";
 import { signOut } from "@/app/sign-in/actions";
 import { getCurrentUser } from "@/lib/auth";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { getLanguage } from "@/lib/language";
+import { languageCopy } from "@/lib/language-info";
 import { ContentUnavailableError } from "@/lib/lessons";
 import Link from "next/link";
 import { getPracticeStats, type PracticeStats } from "@/lib/practice-stats";
-import { getProgress, getWeakSpots, MISTAKE_LABELS, type WeakSpots } from "@/lib/progress";
+import { getProgress, getWeakSpots, mistakeLabels, type WeakSpots } from "@/lib/progress";
 
 export const metadata: Metadata = { title: "Me" };
 
@@ -23,6 +26,7 @@ function Stat({ value, label }: { value: string | number; label: string }) {
 
 async function MeContent() {
   const user = await getCurrentUser();
+  const language = languageCopy(await getLanguage());
   let progress;
   let spots: WeakSpots;
   let practice: PracticeStats;
@@ -69,7 +73,7 @@ async function MeContent() {
           />
           <SkillRow label="Listening" detail="Unit check listening questions" right={practice.listening.right} total={practice.listening.total} />
           <SkillRow label="Building sentences" detail="Word order and missing words" right={practice.building.right} total={practice.building.total} />
-          <SkillRow label="English → Kannada" detail="Unit check translations" right={practice.translating.right} total={practice.translating.total} />
+          <SkillRow label={`English → ${language.name}`} detail="Unit check translations" right={practice.translating.right} total={practice.translating.total} />
           <SkillRow
             label="Conversation"
             detail={`${practice.conversation.conversations} conversations · ${practice.conversation.replies} replies`}
@@ -121,7 +125,7 @@ async function MeContent() {
             <ul className="mt-2 space-y-2">
               {spots.mistakes.map((m) => (
                 <li key={m.tag} className="rounded-xl bg-accent-soft p-3 text-sm leading-relaxed">
-                  <span className="font-medium">{MISTAKE_LABELS[m.tag] ?? m.tag}</span>
+                  <span className="font-medium">{mistakeLabels(language.code)[m.tag] ?? m.tag}</span>
                   <span className="text-muted"> · {m.occurrences}×</span>
                   {m.example?.said ? (
                     <span className="block text-muted">
@@ -133,6 +137,14 @@ async function MeContent() {
             </ul>
           </>
         ) : null}
+      </Card>
+
+      <Card>
+        <h2 className="text-xs font-medium uppercase tracking-wider text-muted">Language you&apos;re learning</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted">Each language keeps its own path, revision and progress.</p>
+        <div className="mt-3">
+          <LanguageSwitcher />
+        </div>
       </Card>
 
       <Card>

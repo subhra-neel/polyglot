@@ -1,0 +1,316 @@
+# Tamil · Level 1 · Unit 1: Greetings and politeness
+#
+# Spoken Chennai Tamil, written the way it is said (இருக்கேன், not the book
+# form இருக்கிறேன்). `roman` is what learners read; `script` is used by speech
+# services and to check `roman`. Tamil script does not mark k/g, t/d, T/D, p/b
+# or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   UChicago     tamilcourse.uchicago.edu, Jim and Raja conversations (spoken Tamil in
+#                Tamil script): node/19 names, node/21 coffee, node/22 may I come in,
+#                node/26 where are you, node/27 no college, node/28 shop, node/29 sari price
+#   MSU          Mohan and Ranjan, Basic Tamil (openbooks.lib.msu.edu/basictamil,
+#                CC BY-NC 4.0): 1.6 numbers (spoken forms), 2.1 greetings, 2.7 notes on
+#                spoken Tamil (written → spoken forms)
+#   iLearnTamil  ilearntamil.com spoken Tamil lessons 1–3 (colloquial script + letters)
+#   Preply       preply.com/en/blog/basic-words-in-tamil-75-essential-terms-with-pronunciation,
+#                …/tamil-greetings-explained-formal-casual-family, …/tamil-travel-phrases
+#   LiveChennai  livechennai.com, "Survival Tamil: 15 travel phrases for Chennai" (J. Sampath)
+#   TNTourism    tamilnadutourism.tn.gov.in/plan-your-trip/useful-vocabulary
+#   Schiffman    H. Schiffman, A Grammar of Spoken Tamil (ccat.sas.upenn.edu/plc/tamilweb),
+#                ch. 3: polite imperative -nga (vaanga, poonga), dative-stative verbs
+#   Ling         ling-app.com/blog/conversational-tamil-phrases
+
+language: ta
+level: 1
+unit: greetings
+unit_title: Greetings and politeness
+unit_position: 1
+lessons:
+  - slug: hello-how-are-you
+    title: Hello and how are you
+    sentences:
+      - id: hello
+        roman: vaNakkam
+        script: வணக்கம்
+        meaning: Hello
+        why: One word for hello, at any time of day, with anyone. It is also how a talk or a phone call
+          starts. Say it with your palms together for an elder.
+        pronunciation: The N is made with the tongue curled back; hold the double kk.
+        status: source_checked
+        sources:
+          - MSU
+          - Preply
+          - iLearnTamil
+          - TNTourism
+        tokens:
+          - word: vaNakkam
+            gloss: greetings (hello)
+      - id: how-are-you-respectful
+        roman: eppaDi irukkīnga?
+        script: எப்படி இருக்கீங்க?
+        meaning: How are you?
+        why: 'eppaDi (how) and irukkīnga (you are). The ending -īnga is the respectful "you": use it with
+          anyone older, strangers and people at work. Books write irukkirīrgaL; that sounds like a
+          news reader.'
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - MSU
+          - Preply
+        tokens:
+          - word: eppaDi
+            gloss: how
+          - word: irukkīnga
+            gloss: you are (respectful)
+            breakdown: iru (be) + -kk- + -īnga (you, respectful)
+        variants:
+          - relation: casual
+            sentence: how-are-you-casual
+      - id: how-are-you-casual
+        roman: eppaDi irukka?
+        script: எப்படி இருக்க?
+        meaning: How are you? (to a friend)
+        why: The same question with the casual "you" (nī). Only for close friends your own age, younger
+          family and children. With a stranger it sounds rude.
+        register: colloquial
+        formality: casual
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - Preply
+        tokens:
+          - word: eppaDi
+            gloss: how
+          - word: irukka
+            gloss: you are (casual)
+        variants:
+          - relation: respectful
+            sentence: how-are-you-respectful
+      - id: im-fine
+        roman: nallā irukkēn
+        script: நல்லா இருக்கேன்
+        meaning: I'm fine
+        why: 'nallā (well) and irukkēn (I am). "I" does not need saying: the ending -ēn already means "I".
+          Books write nalamāga irukkirēn.'
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - MSU
+          - Preply
+        tokens:
+          - word: nallā
+            gloss: well
+          - word: irukkēn
+            gloss: I am
+            breakdown: iru (be) + -kk- + -ēn (I)
+      - id: and-you-respectful
+        roman: nīnga?
+        script: நீங்க?
+        meaning: And you?
+        why: Just "you?" with a rising voice, to return the question. nīnga is the respectful "you"; books
+          write nīngaL.
+        formality: respectful
+        status: source_checked
+        sources:
+          - MSU
+          - iLearnTamil
+        tokens:
+          - word: nīnga
+            gloss: you (respectful)
+      - id: have-you-eaten
+        roman: sāpTīngaLā?
+        script: சாப்டீங்களா?
+        meaning: Have you eaten?
+        why: A caring everyday greeting, used much like "how's it going". It is not an invitation to a meal.
+          sāpTīnga (you ate) is the spoken form of sāppiTTīngaL; the long ā at the end makes it a
+          yes-or-no question.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - Preply
+        tokens:
+          - word: sāpTīngaLā
+            gloss: have you eaten? (respectful)
+            breakdown: sāpTu (eat, spoken) + -īnga (you) + -ā (question)
+      - id: yes-eaten
+        roman: sāpTēn
+        script: சாப்டேன்
+        meaning: Yes, I have eaten
+        why: sāpTēn (I ate), the spoken form of sāppiTTēn. Answering with the verb is the normal way to say
+          yes.
+        register: colloquial
+        status: source_checked
+        sources:
+          - MSU
+        tokens:
+          - word: sāpTēn
+            gloss: I ate
+            breakdown: sāpTu (eat) + -ēn (I)
+  - slug: thanks-sorry-goodbye
+    title: Thanks, sorry and goodbye
+    sentences:
+      - id: thank-you
+        roman: nandri
+        script: நன்றி
+        meaning: Thank you
+        why: The polite thank-you. Among friends and at shops Chennai people often just say "thanks" in
+          English; nandri is never wrong.
+        pronunciation: The ndr is quick, almost one sound.
+        status: source_checked
+        sources:
+          - Preply
+          - TNTourism
+        tokens:
+          - word: nandri
+            gloss: thanks
+      - id: thank-you-very-much
+        roman: romba nandri
+        script: ரொம்ப நன்றி
+        meaning: Thank you very much
+        why: romba (very, a lot) before nandri. romba is one of the most useful words in spoken Tamil.
+        status: source_checked
+        sources:
+          - Preply
+          - TNTourism
+          - Ling
+        tokens:
+          - word: romba
+            gloss: very, a lot
+          - word: nandri
+            gloss: thanks
+      - id: sorry
+        roman: mannichchukkōnga
+        script: மன்னிச்சுக்கோங்க
+        meaning: Sorry / Excuse me
+        why: Literally "please forgive (me)". The -nga at the end makes it polite. Books write
+          mannittukkoLLungaL.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: mannichchukkōnga
+            gloss: please forgive (me)
+            breakdown: mannichchu (having forgiven) + kō (for yourself) + -nga (polite)
+      - id: its-okay
+        roman: paravāyilla
+        script: பரவாயில்ல
+        meaning: It's okay / Never mind
+        why: The answer to sorry, and a way to say "not bad". In speech the book form paravāyillai loses its
+          final -ai.
+        register: colloquial
+        status: source_checked
+        sources:
+          - Preply
+          - MSU
+          - UChicago
+        tokens:
+          - word: paravāyilla
+            gloss: it's all right, never mind
+      - id: no-problem
+        roman: pirachchanai illa
+        script: பிரச்சனை இல்ல
+        meaning: No problem
+        why: pirachchanai (problem) and illa (there isn't). illa is the spoken form of illai.
+        pronunciation: Often said prachchanai, with the first i swallowed.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: pirachchanai
+            gloss: problem
+          - word: illa
+            gloss: there isn't
+      - id: okay
+        roman: sari
+        script: சரி
+        meaning: Okay / Right
+        why: Agrees, accepts, or closes a topic. You will hear it all day.
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - UChicago
+          - Preply
+        tokens:
+          - word: sari
+            gloss: okay, right
+      - id: bye-going
+        roman: pōyiTTu varēn
+        script: போயிட்டு வரேன்
+        meaning: Bye (I'll go and come back)
+        why: "What the person leaving says: pōyiTTu (having gone) and varēn (I'll come). Tamil avoids a
+          plain \"I'm going\", which sounds final."
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - Preply
+          - UChicago
+        tokens:
+          - word: pōyiTTu
+            gloss: having gone
+          - word: varēn
+            gloss: I'll come
+            breakdown: vā (come) + -r- + -ēn (I)
+        variants:
+          - relation: alternative
+            sentence: bye-reply
+      - id: bye-reply
+        roman: pōyiTTu vānga
+        script: போயிட்டு வாங்க
+        meaning: Bye (go and come back)
+        why: 'What the person staying answers: "go and come back". vānga is the polite "come".'
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: pōyiTTu
+            gloss: having gone
+          - word: vānga
+            gloss: come (polite)
+      - id: see-you-later
+        roman: appuram pākkalām
+        script: அப்புறம் பாக்கலாம்
+        meaning: See you later
+        why: appuram (later) and pākkalām (we can see each other). Spoken Tamil drops the r of pārkkalām.
+        register: colloquial
+        status: source_checked
+        sources:
+          - Ling
+          - MSU
+        tokens:
+          - word: appuram
+            gloss: later, afterwards
+          - word: pākkalām
+            gloss: (we) can see (each other)
+            breakdown: pāru (see) + -kkalām (can, let's)
+      - id: see-you-tomorrow
+        roman: nāLaikku pāppōm
+        script: நாளைக்கு பாப்போம்
+        meaning: See you tomorrow
+        why: nāLaikku (tomorrow) and pāppōm (we'll see). The ending -ōm means "we".
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: nāLaikku
+            gloss: tomorrow
+          - word: pāppōm
+            gloss: we'll see
+            breakdown: pāru (see) + -pp- + -ōm (we)

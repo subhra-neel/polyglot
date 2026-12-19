@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Polyglot",
     short_name: "Polyglot",
-    description: "Learn to speak Kannada through real conversations.",
+    description: "Learn to speak Kannada and Tamil through real conversations.",
     start_url: "/learn",
     display: "standalone",
     background_color: "#faf8f3",

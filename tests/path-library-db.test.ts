@@ -83,7 +83,7 @@ describe("get_sentence_library", () => {
       "public.get_sentence_library('kn')",
     );
     const published = await db.query<{ n: number }>(
-      "select count(*)::int as n from public.sentences where validation_status <> 'draft' and lesson_id is not null",
+      "select count(*)::int as n from public.sentences where validation_status <> 'draft' and lesson_id is not null and language_code = 'kn'",
     );
     expect(lib).toHaveLength(published.rows[0].n);
     expect(new Set(lib.map((s) => s.id)).size).toBe(lib.length);

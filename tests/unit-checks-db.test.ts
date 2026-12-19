@@ -19,7 +19,7 @@ beforeAll(async () => {
   );
   const { rows } = await db.query<{ id: string }>(
     `select s.id from public.sentences s join public.lessons le on le.id = s.lesson_id
-       join public.units u on u.id = le.unit_id where u.slug = 'i-want' order by le.position, s.position limit 3`,
+       join public.units u on u.id = le.unit_id where u.slug = 'i-want' and s.language_code = 'kn' order by le.position, s.position limit 3`,
   );
   sentences = rows.map((r) => r.id);
 }, 60_000);

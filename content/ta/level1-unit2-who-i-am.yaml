@@ -1,0 +1,284 @@
+# Tamil · Level 1 · Unit 2: Who I am, who you are
+#
+# Spoken Chennai Tamil, written the way it is said (இருக்கேன், not the book
+# form இருக்கிறேன்). `roman` is what learners read; `script` is used by speech
+# services and to check `roman`. Tamil script does not mark k/g, t/d, T/D, p/b
+# or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   UChicago     tamilcourse.uchicago.edu, Jim and Raja conversations (spoken Tamil in
+#                Tamil script): node/19 names, node/21 coffee, node/22 may I come in,
+#                node/26 where are you, node/27 no college, node/28 shop, node/29 sari price
+#   MSU          Mohan and Ranjan, Basic Tamil (openbooks.lib.msu.edu/basictamil,
+#                CC BY-NC 4.0): 1.6 numbers (spoken forms), 2.1 greetings, 2.7 notes on
+#                spoken Tamil (written → spoken forms)
+#   iLearnTamil  ilearntamil.com spoken Tamil lessons 1–3 (colloquial script + letters)
+#   Preply       preply.com/en/blog/basic-words-in-tamil-75-essential-terms-with-pronunciation,
+#                …/tamil-greetings-explained-formal-casual-family, …/tamil-travel-phrases
+#   LiveChennai  livechennai.com, "Survival Tamil: 15 travel phrases for Chennai" (J. Sampath)
+#   TNTourism    tamilnadutourism.tn.gov.in/plan-your-trip/useful-vocabulary
+#   Schiffman    H. Schiffman, A Grammar of Spoken Tamil (ccat.sas.upenn.edu/plc/tamilweb),
+#                ch. 3: polite imperative -nga (vaanga, poonga), dative-stative verbs
+#   Ling         ling-app.com/blog/conversational-tamil-phrases
+
+language: ta
+level: 1
+unit: who-i-am
+unit_title: Who I am, who you are
+unit_position: 2
+lessons:
+  - slug: whats-your-name
+    title: What's your name?
+    sentences:
+      - id: your-name-respectful
+        roman: unga pēru enna?
+        script: உங்க பேரு என்ன?
+        meaning: What's your name?
+        why: 'unga (your, respectful), pēru (name), enna (what). No word for "is": Tamil leaves it out.'
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - MSU
+          - UChicago
+        tokens:
+          - word: unga
+            gloss: your (respectful)
+          - word: pēru
+            gloss: name
+          - word: enna
+            gloss: what
+        variants:
+          - relation: casual
+            sentence: your-name-casual
+      - id: your-name-casual
+        roman: un pēru enna?
+        script: உன் பேரு என்ன?
+        meaning: What's your name? (to a child or friend)
+        why: un is the casual "your". Fine with a child; with an adult stranger use unga.
+        register: colloquial
+        formality: casual
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: un
+            gloss: your (casual)
+          - word: pēru
+            gloss: name
+          - word: enna
+            gloss: what
+        variants:
+          - relation: respectful
+            sentence: your-name-respectful
+      - id: my-name-is
+        roman: en pēru anitā
+        script: என் பேரு அனிதா
+        meaning: My name is Anita
+        why: en (my), pēru (name), then the name. Swap in your own name.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - MSU
+          - UChicago
+        tokens:
+          - word: en
+            gloss: my
+          - word: pēru
+            gloss: name
+          - word: anitā
+            gloss: Anita (a name)
+      - id: i-am-raja
+        roman: nān rājā
+        script: நான் ராஜா
+        meaning: I'm Raja
+        why: nān (I) and your name. The shortest way to introduce yourself.
+        status: source_checked
+        sources:
+          - UChicago
+          - MSU
+        tokens:
+          - word: nān
+            gloss: I
+          - word: rājā
+            gloss: Raja (a name)
+      - id: this-is-my-brother
+        roman: ivandān en tambi
+        script: இவன்தான் என் தம்பி
+        meaning: This is my younger brother
+        why: ivan (this man, casual) with -dān (it's exactly him), en (my), tambi (younger brother). ivan is
+          fine for a younger brother; for an older person use ivaru.
+        register: colloquial
+        formality: casual
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: ivandān
+            gloss: this one (him) is the one
+            breakdown: ivan (he, near, casual) + -dān (exactly)
+          - word: en
+            gloss: my
+          - word: tambi
+            gloss: younger brother
+      - id: this-is-my-elder-brother
+        roman: ivaru en aNNan
+        script: இவரு என் அண்ணன்
+        meaning: This is my elder brother
+        why: 'ivaru is the respectful "this person" (books: ivar). You use it for anyone older, including
+          family.'
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - MSU
+          - Preply
+        tokens:
+          - word: ivaru
+            gloss: this person (respectful)
+          - word: en
+            gloss: my
+          - word: aNNan
+            gloss: elder brother
+  - slug: where-from-where-work
+    title: Where are you from? Where do you work?
+    sentences:
+      - id: where-from
+        roman: unga ūr edu?
+        script: உங்க ஊர் எது?
+        meaning: Where are you from?
+        why: Literally "which is your town?". ūr is your home town or village, and asking it is a friendly
+          way to place someone.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: unga
+            gloss: your (respectful)
+          - word: ūr
+            gloss: home town, place
+          - word: edu
+            gloss: which
+      - id: im-from-madurai
+        roman: enga ūr madurai
+        script: எங்க ஊர் மதுரை
+        meaning: I'm from Madurai
+        why: 'Literally "our town is Madurai": Tamil says enga (our, books: engaL) for home and family. Swap
+          in your own town.'
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: enga
+            gloss: our
+          - word: ūr
+            gloss: home town
+          - word: madurai
+            gloss: Madurai
+      - id: where-are-you
+        roman: nīnga enga irukkīnga?
+        script: நீங்க எங்க இருக்கீங்க?
+        meaning: Where are you? / Where do you live?
+        why: nīnga (you), enga (where), irukkīnga (are). On the phone it means "where are you now"; with a
+          new neighbour, "where do you live".
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - UChicago
+        tokens:
+          - word: nīnga
+            gloss: you (respectful)
+          - word: enga
+            gloss: where
+          - word: irukkīnga
+            gloss: are (you, respectful)
+      - id: im-in-chennai
+        roman: nān chennaiyila irukkēn
+        script: நான் சென்னையில இருக்கேன்
+        meaning: I'm in Chennai / I live in Chennai
+        why: chennaiyila is Chennai with -la (in), the spoken form of -il. The verb irukkēn (I am) comes
+          last.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - MSU
+        tokens:
+          - word: nān
+            gloss: I
+          - word: chennaiyila
+            gloss: in Chennai
+            breakdown: chennai + -la (in)
+          - word: irukkēn
+            gloss: I am
+      - id: where-do-you-work
+        roman: nīnga enga vēla seyrīnga?
+        script: நீங்க எங்க வேல செய்றீங்க?
+        meaning: Where do you work?
+        why: "vēla (work, books: vēlai) and seyrīnga (you do), the spoken form of seygirīrgaL."
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - MSU
+        tokens:
+          - word: nīnga
+            gloss: you (respectful)
+          - word: enga
+            gloss: where
+          - word: vēla
+            gloss: work
+          - word: seyrīnga
+            gloss: you do (respectful)
+            breakdown: sey (do) + -r- + -īnga (you)
+      - id: i-work-in-chennai
+        roman: nān chennaiyila vēla seyrēn
+        script: நான் சென்னையில வேல செய்றேன்
+        meaning: I work in Chennai
+        why: The same words as the question, with -ēn (I) instead of -īnga (you).
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - MSU
+        tokens:
+          - word: nān
+            gloss: I
+          - word: chennaiyila
+            gloss: in Chennai
+          - word: vēla
+            gloss: work
+          - word: seyrēn
+            gloss: I do
+            breakdown: sey (do) + -r- + -ēn (I)
+      - id: im-learning-tamil
+        roman: nān tamizh kattukkirēn
+        script: நான் தமிழ் கத்துக்கிறேன்
+        meaning: I'm learning Tamil
+        why: kattukkirēn (I am learning). People warm up quickly when they hear this.
+        pronunciation: The zh in tamizh is a soft r with the tongue curled back.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: nān
+            gloss: I
+          - word: tamizh
+            gloss: Tamil
+          - word: kattukkirēn
+            gloss: I am learning
+            breakdown: kattuko (learn) + -kkir- + -ēn (I)

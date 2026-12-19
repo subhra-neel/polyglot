@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { z } from "zod";
-import { normaliseRoman, romanise } from "./romanise.ts";
+import { sameAsScript } from "./languages.ts";
 
 /**
  * Tutor scenes: who the tutor plays, where, and what the learner should
@@ -50,10 +50,8 @@ export function loadScenes(path: string): { file?: ScenesFile; problems: string[
     seen.add(scene.slug);
     for (const phrase of scene.try) {
       if (!phrase.script) continue;
-      const expected = normaliseRoman(romanise(phrase.script));
-      if (normaliseRoman(phrase.roman) !== expected) {
-        problems.push(`${scene.slug}: try "${phrase.roman}" does not match its script (expected "${romanise(phrase.script)}")`);
-      }
+      const { ok, reads } = sameAsScript(parsed.data.language, phrase.roman, phrase.script);
+      if (!ok) problems.push(`${scene.slug}: try "${phrase.roman}" does not match its script (expected "${reads}")`);
     }
   }
   return { file: parsed.data, problems };

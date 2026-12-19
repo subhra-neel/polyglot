@@ -1,0 +1,39 @@
+[
+  {
+    "slug": "new-neighbour",
+    "title": "Meeting a new neighbour",
+    "min_level": 1,
+    "uses_units": [
+      "greetings",
+      "who-i-am"
+    ]
+  },
+  {
+    "slug": "tea-stall",
+    "title": "At a tea stall",
+    "min_level": 1,
+    "uses_units": [
+      "i-want",
+      "is-there",
+      "numbers-money"
+    ]
+  },
+  {
+    "slug": "auto-ride",
+    "title": "Taking an auto",
+    "min_level": 1,
+    "uses_units": [
+      "numbers-money",
+      "polite-requests"
+    ]
+  },
+  {
+    "slug": "asking-the-way",
+    "title": "Asking the way",
+    "min_level": 1,
+    "uses_units": [
+      "is-there",
+      "repair"
+    ]
+  }
+]

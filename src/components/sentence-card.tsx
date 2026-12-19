@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/language-provider";
 import { useActionState, useState } from "react";
 import { flagSentence, type FlagState } from "@/app/(app)/learn/actions";
 import type { Sentence } from "@/lib/lessons";
@@ -66,6 +67,7 @@ type CardProps = {
 };
 
 export function SentenceCard({ sentence, audio, index, total, showEnglish = true, showScript = false }: CardProps) {
+  const lang = useLanguage();
   const [open, setOpen] = useState(false);
   const [meaningShown, setMeaningShown] = useState(showEnglish);
   const [flagging, setFlagging] = useState(false);
@@ -74,7 +76,7 @@ export function SentenceCard({ sentence, audio, index, total, showEnglish = true
   return (
     <article className="rounded-2xl border border-line bg-surface p-5" aria-label={`Sentence ${index} of ${total}`}>
       <div className="flex items-start justify-between gap-3">
-        <p className="text-2xl font-medium leading-snug tracking-tight" lang="kn-Latn">
+        <p className="text-2xl font-medium leading-snug tracking-tight" lang={lang.latn}>
           {sentence.roman}
         </p>
         <span className="pt-1.5 text-xs text-muted">
@@ -82,7 +84,7 @@ export function SentenceCard({ sentence, audio, index, total, showEnglish = true
         </span>
       </div>
       {showScript && sentence.script ? (
-        <p className="mt-0.5 text-lg text-muted" lang="kn">
+        <p className="mt-0.5 text-lg text-muted" lang={lang.code}>
           {sentence.script}
         </p>
       ) : null}

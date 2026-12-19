@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/language-provider";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { gradeCard } from "@/app/(app)/review/actions";
@@ -24,6 +25,7 @@ type Props = { initial: SessionCard[]; showScript: boolean };
  * self-rating that FSRS uses to schedule the next review.
  */
 export function ReviewSession({ initial, showScript }: Props) {
+  const lang = useLanguage();
   const [queue, setQueue] = useState(initial);
   const [revealed, setRevealed] = useState(false);
   const [done, setDone] = useState(0);
@@ -78,7 +80,7 @@ export function ReviewSession({ initial, showScript }: Props) {
       </p>
 
       <article className="mt-3 rounded-2xl border border-line bg-surface p-6" aria-label="Review card">
-        <p className="text-xs font-medium uppercase tracking-wider text-muted">Say it in Kannada</p>
+        <p className="text-xs font-medium uppercase tracking-wider text-muted">Say it in {lang.name}</p>
         <p className="mt-2 text-2xl font-medium leading-snug tracking-tight">{sentence.meaning}</p>
         {sentence.formality !== "neutral" ? (
           <p className="mt-2 text-sm text-muted">
@@ -88,11 +90,11 @@ export function ReviewSession({ initial, showScript }: Props) {
 
         {revealed ? (
           <div className="mt-6 border-t border-line pt-5">
-            <p className="text-2xl font-medium tracking-tight" lang="kn-Latn">
+            <p className="text-2xl font-medium tracking-tight" lang={lang.latn}>
               {sentence.roman}
             </p>
             {showScript && sentence.script ? (
-              <p className="mt-1 text-lg text-muted" lang="kn">
+              <p className="mt-1 text-lg text-muted" lang={lang.code}>
                 {sentence.script}
               </p>
             ) : null}

@@ -1,5 +1,6 @@
 import "server-only";
-import { ContentUnavailableError, LANGUAGE } from "@/lib/lessons";
+import { ContentUnavailableError } from "@/lib/lessons";
+import { getLanguage } from "@/lib/language";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { StoredCorrection } from "@/lib/tutor/turn";
 
@@ -24,6 +25,8 @@ export type ConversationMessage = {
 
 export type Conversation = {
   id: string;
+  /** The course language the conversation is in (kn, ta). */
+  language?: string;
   ended_at: string | null;
   scenario: { slug: string; title: string; persona: string; setting: string; goals: string; opening_hint: string };
   messages: ConversationMessage[];
@@ -46,13 +49,14 @@ async function rpc<T>(name: string, args: Record<string, unknown> = {}): Promise
   return data as T;
 }
 
-export const getScenarios = () => rpc<ScenarioSummary[]>("get_scenarios", { p_language: LANGUAGE });
+export const getScenarios = async (language?: string) =>
+  rpc<ScenarioSummary[]>("get_scenarios", { p_language: language ?? (await getLanguage()) });
 export const getConversation = (id: string) => rpc<Conversation | null>("get_conversation", { p_id: id });
 export const listConversations = (limit = 10) => rpc<ConversationSummary[]>("list_conversations", { p_limit: limit });
-export const getTutorContext = () =>
+export const getTutorContext = async (language?: string) =>
   rpc<{ level: number; mistakes: { tag: string; occurrences: number; example: unknown }[]; known_sentences: string[] }>(
     "get_tutor_context",
-    { p_language: LANGUAGE },
+    { p_language: language ?? (await getLanguage()) },
   );
 
 export const addMessage = (args: {

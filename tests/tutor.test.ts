@@ -18,7 +18,7 @@ import {
 } from "@/lib/tutor/turn";
 
 const reply = (over: Partial<TutorReply> = {}): TutorReply => ({
-  reply_kannada: "ನಮಸ್ಕಾರ! ಏನು ಬೇಕು?",
+  reply_line: "ನಮಸ್ಕಾರ! ಏನು ಬೇಕು?",
   reply_english: "Hello! What would you like?",
   aside_english: "",
   ...over,
@@ -26,10 +26,10 @@ const reply = (over: Partial<TutorReply> = {}): TutorReply => ({
 const check = (over: Partial<LineCheck> = {}): LineCheck => ({
   meant_english: "I'm fine",
   category: "none",
-  corrected_kannada: "",
+  corrected_line: "",
   what_was_wrong: "",
   why: "",
-  more_natural_kannada: "",
+  natural_line: "",
   tags: [],
   ...over,
 });
@@ -62,7 +62,7 @@ describe("reading model replies", () => {
 
   it("rejects text, missing fields and unknown categories or tags", () => {
     expect(parseReply("namaskara")).toBeNull();
-    expect(parseReply(JSON.stringify({ reply_kannada: "ಸರಿ" }))).toBeNull();
+    expect(parseReply(JSON.stringify({ reply_line: "ಸರಿ" }))).toBeNull();
     expect(parseCheck(JSON.stringify(check({ category: "wrong" as never })))).toBeNull();
     expect(parseCheck(JSON.stringify(check({ tags: ["made_up" as never] })))).toBeNull();
   });
@@ -78,7 +78,7 @@ describe("corrections", () => {
       check({
         meant_english: "I want coffee",
         category: "error",
-        corrected_kannada: "ನನಗೆ ಕಾಫಿ ಬೇಕು",
+        corrected_line: "ನನಗೆ ಕಾಫಿ ಬೇಕು",
         what_was_wrong: "nānu should be nanage.",
         tags: ["wrong_case_ending", "wrong_case_ending"],
       }),
@@ -94,16 +94,16 @@ describe("corrections", () => {
 
   it("shows a 'valid variant' that just repeats the learner's own words as plain ✓ Correct", () => {
     const same = toStoredCorrection(
-      check({ category: "valid_variant", corrected_kannada: "ನನ್ನ ಹೆಸರು ರವಿ", why: "nanna is the spoken short form of nanna." }),
+      check({ category: "valid_variant", corrected_line: "ನನ್ನ ಹೆಸರು ರವಿ", why: "nanna is the spoken short form of nanna." }),
       "nanna hesaru ravi",
     );
     expect(same).toMatchObject({ category: "none", corrected_roman: null, why: null });
-    const different = toStoredCorrection(check({ category: "valid_variant", corrected_kannada: "ನನಗೆ ಕಾಫಿ ಬೇಕು" }), "nange coffee beku");
+    const different = toStoredCorrection(check({ category: "valid_variant", corrected_line: "ನನಗೆ ಕಾಫಿ ಬೇಕು" }), "nange coffee beku");
     expect(different).toMatchObject({ category: "valid_variant", corrected_roman: "nanage kāfi bēku" });
   });
 
   it("drops a stray verdict word at the start of an explanation", () => {
-    const c = toStoredCorrection(check({ category: "error", corrected_kannada: "ನನಗೆ ಗೊತ್ತು", why: "none naanu is wrong here." }), "naanu gottu");
+    const c = toStoredCorrection(check({ category: "error", corrected_line: "ನನಗೆ ಗೊತ್ತು", why: "none naanu is wrong here." }), "naanu gottu");
     expect(c.why).toBe("naanu is wrong here.");
   });
 

@@ -38,6 +38,8 @@ Later database updates follow the same pattern: each new file in
 | `0003_revision.sql` | Revision schedule, progress, settings |
 | `0004_tutor.sql` | AI tutor scenes, conversations, recurring mistakes |
 | `0005_unit_checks.sql` | Unit check scores; weak spots on Me |
+| `0006_path_and_library.sql` | Whole path in one call, sentence library, placement level |
+| `0007_tamil.sql` | Tamil levels; revision per language |
 
 Whenever lesson content changes, the changelog will say so: run
 `supabase/content.sql` again.

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/language-provider";
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { endConversation, sendMessage } from "@/app/(app)/talk/actions";
@@ -89,15 +90,16 @@ function TutorBubble({
   showScript: boolean;
   audio: { normal: string; slow: string } | null;
 }) {
+  const lang = useLanguage();
   const [english, setEnglish] = useState(showEnglish);
   return (
     <div className="max-w-[88%] self-start rounded-2xl rounded-tl-sm border border-line bg-surface p-4">
       <p className="text-xs font-medium text-muted">{name}</p>
-      <p className="mt-1 text-lg font-medium leading-snug" lang="kn-Latn">
+      <p className="mt-1 text-lg font-medium leading-snug" lang={lang.latn}>
         {message.roman}
       </p>
       {showScript && message.script ? (
-        <p className="mt-0.5 text-muted" lang="kn">
+        <p className="mt-0.5 text-muted" lang={lang.code}>
           {message.script}
         </p>
       ) : null}
@@ -130,6 +132,7 @@ const audioFor = (m: ConversationMessage, enabled: boolean) =>
   enabled && m.id > 0 ? { normal: `/api/audio/message/${m.id}/normal`, slow: `/api/audio/message/${m.id}/slow` } : null;
 
 export function TutorChat({ conversationId, personaName, hint, initial, ended, showEnglish, showScript, audioEnabled }: Props) {
+  const lang = useLanguage();
   const [messages, setMessages] = useState(initial);
   const [draft, setDraft] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -282,7 +285,7 @@ export function TutorChat({ conversationId, personaName, hint, initial, ended, s
             <div className="relative flex min-w-0 flex-1 gap-2">
               <VoiceInput disabled={pending} onText={(t) => setDraft((d) => (d.trim() ? `${d.trim()} ${t}` : t))} />
               <label className="sr-only" htmlFor="say">
-                Your reply in Kannada (English letters are fine)
+                Your reply in {lang.name} (English letters are fine)
               </label>
               <input
                 id="say"
@@ -291,7 +294,7 @@ export function TutorChat({ conversationId, personaName, hint, initial, ended, s
                 maxLength={300}
                 autoComplete="off"
                 autoCapitalize="off"
-                placeholder="Reply in Kannada…"
+                placeholder={`Reply in ${lang.name}…`}
                 disabled={pending}
                 className="h-12 min-w-0 flex-1 rounded-full border border-line bg-surface px-4 text-base"
               />

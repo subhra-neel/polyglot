@@ -1,6 +1,7 @@
 import "server-only";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { ContentUnavailableError, LANGUAGE } from "@/lib/lessons";
+import { ContentUnavailableError } from "@/lib/lessons";
+import { getLanguage } from "@/lib/language";
 import type { StoredCard } from "@/lib/srs";
 
 export type Progress = {
@@ -46,8 +47,20 @@ async function rpc<T>(name: string, args: Record<string, unknown> = {}): Promise
   return data as T;
 }
 
-export const getProgress = () => rpc<Progress>("get_progress", { p_language: LANGUAGE });
-export const getReviewQueue = (limit = 20) => rpc<QueueCard[]>("get_review_queue", { p_limit: limit });
+export const getProgress = async () => rpc<Progress>("get_progress", { p_language: await getLanguage() });
+
+/** Due cards for the learner's current language (all languages if the database predates 0007). */
+export async function getReviewQueue(limit = 20): Promise<QueueCard[]> {
+  const language = await getLanguage();
+  try {
+    return await rpc<QueueCard[]>("get_review_queue", { p_limit: limit, p_language: language });
+  } catch (error) {
+    if (language === "kn" && /could not find the function|p_language/i.test((error as Error).message)) {
+      return rpc<QueueCard[]>("get_review_queue", { p_limit: limit });
+    }
+    throw error;
+  }
+}
 export const getReviewCard = (id: number) => rpc<QueueCard | null>("get_review_card", { p_card_id: id });
 
 export type WeakSpots = {
@@ -65,8 +78,8 @@ export type WeakSpots = {
 };
 
 /** Empty (rather than an error) until 0005_unit_checks.sql has been run, so Me still works. */
-export const getWeakSpots = () =>
-  rpc<WeakSpots>("get_weak_spots", { p_language: LANGUAGE }).catch((error: Error) => {
+export const getWeakSpots = async () =>
+  rpc<WeakSpots>("get_weak_spots", { p_language: await getLanguage() }).catch((error: Error) => {
     console.error("[weak spots]", error.message);
     return { units: [], mistakes: [] } satisfies WeakSpots;
   });
@@ -84,3 +97,13 @@ export const MISTAKE_LABELS: Record<string, string> = {
   english_used: "Using English words",
   other: "Other",
 };
+
+/** The same names with Tamil examples. */
+export const MISTAKE_LABELS_TA: Record<string, string> = {
+  ...MISTAKE_LABELS,
+  wrong_case_ending: "Word endings like enakku (to me) vs nān (I)",
+  wrong_person_ending: "Who-endings on verbs (-ēn I, -īnga you, -ukku it)",
+  register_mismatch: "Respectful vs casual (nīnga / nī, vānga / vā)",
+};
+
+export const mistakeLabels = (language: string) => (language === "ta" ? MISTAKE_LABELS_TA : MISTAKE_LABELS);

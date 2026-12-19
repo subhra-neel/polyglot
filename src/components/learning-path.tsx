@@ -141,9 +141,9 @@ export function LearningPathView({ path }: { path: LearningPath }) {
           <Link href={`/learn/${up.unit_slug}/${up.lesson_slug}`} className={`mt-5 ${primaryButton}`}>
             {fresh ? (path.startLevel > 1 ? "Start here" : "Start the first lesson") : "Continue"}
           </Link>
-          {fresh ? (
+          {fresh && path.levels.length > 1 ? (
             <Link href="/placement" className="mt-3 block text-center text-sm font-medium text-accent">
-              {path.startLevel > 1 ? "Take the placement check again" : "Know some Kannada already? Find your level"}
+              {path.startLevel > 1 ? "Take the placement check again" : `Know some ${path.languageName} already? Find your level`}
             </Link>
           ) : null}
         </section>

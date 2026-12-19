@@ -1,6 +1,7 @@
 "use server";
 
-import { isSlug, LANGUAGE } from "@/lib/lessons";
+import { isSlug } from "@/lib/lessons";
+import { getLanguage } from "@/lib/language";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -22,7 +23,7 @@ export async function saveUnitCheck(
     p_score: score,
     p_total: total,
     p_missed: missedIds.filter((id) => UUID.test(id)).slice(0, 50),
-    p_language: LANGUAGE,
+    p_language: await getLanguage(),
   });
   if (error) {
     console.error("[unit check]", error.message);

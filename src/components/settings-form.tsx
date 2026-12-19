@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/language-provider";
 import { useActionState } from "react";
 import { saveSettings, type SettingsState } from "@/app/(app)/me/actions";
 
@@ -18,6 +19,7 @@ function Toggle({ name, label, hint, defaultChecked }: { name: string; label: st
 }
 
 export function SettingsForm({ showEnglish, showScript, dailyReviewGoal }: Props) {
+  const lang = useLanguage();
   const [state, action, pending] = useActionState<SettingsState, FormData>(saveSettings, {});
 
   return (
@@ -30,8 +32,8 @@ export function SettingsForm({ showEnglish, showScript, dailyReviewGoal }: Props
       />
       <Toggle
         name="show_script"
-        label="Show Kannada script"
-        hint="Adds the Kannada letters under each sentence."
+        label={`Show ${lang.name} script`}
+        hint={`Adds the ${lang.name} letters under each sentence.`}
         defaultChecked={showScript}
       />
       <label className="flex items-center justify-between gap-4 py-3">
