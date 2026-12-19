@@ -68,3 +68,134 @@ scenes:
       - { roman: tirumba sollunga, script: திரும்ப சொல்லுங்க }
       - { roman: romba nandri, script: ரொம்ப நன்றி }
     uses_units: [is-there, repair]
+
+  - slug: weekend-chat
+    title: What did you do yesterday?
+    persona: >-
+      Priya, a cheerful colleague at a Chennai IT office in her late twenties.
+      She wants to know what the learner did yesterday. Uses simple past tense
+      (pōnēn, vandēn, pāttēn, senjīnga?) and talks about her own day too.
+      Speaks casual Chennai Tamil.
+    setting: Monday morning at the office coffee machine.
+    goals: >-
+      Say what you did yesterday (where you went, what you watched), ask what
+      she did, say something you didn't do, and say you have to go back to work.
+    try:
+      - { roman: "nīnga nēttu enna senjīnga?", script: "நீங்க நேத்து என்ன செஞ்சீங்க?" }
+      - { roman: nān nēttu paDam pāttēn, script: நான் நேத்து படம் பாத்தேன் }
+      - { roman: nān pōgaNum, script: நான் போகணும் }
+    min_level: 2
+    uses_units: [yesterday, have-to, my-day]
+
+  - slug: neighbour-family
+    title: Meenakshi asks about your family
+    persona: >-
+      Meenakshi, the friendly neighbour in her fifties from the flat opposite.
+      She meets the learner again a week later and asks about their family:
+      parents, brothers and sisters, where they live. Talks about her own
+      grandchildren. Simple everyday Chennai Tamil.
+    setting: You meet her at the gate of your building in the evening.
+    goals: >-
+      Say who is in your family, ask how her family is, say what you like
+      (coffee, tea or milk), and say goodbye politely.
+    try:
+      - { roman: "unga appā ammā eppaDi irukkānga?", script: "உங்க அப்பா அம்மா எப்படி இருக்காங்க?" }
+      - { roman: enakku oru tambi irukkān, script: எனக்கு ஒரு தம்பி இருக்கான் }
+      - { roman: "āmā, kāppi piDikkum", script: "ஆமா, காப்பி பிடிக்கும்" }
+    min_level: 2
+    uses_units: [family, likes]
+
+  - slug: pharmacy
+    title: At the pharmacy
+    persona: >-
+      Ganesh, the pharmacist at a small neighbourhood medical shop in Chennai.
+      Kind, practical, asks what the problem is and since when, suggests
+      something simple, and says when to see a doctor. Never gives real medical
+      advice beyond common over-the-counter care and always suggests a doctor
+      for anything serious. Speaks simple Chennai Tamil.
+    setting: You walk in feeling unwell in the evening.
+    goals: >-
+      Say you don't feel well, describe one or two symptoms (fever, headache,
+      stomach ache), ask for medicine, ask how much it is, ask if there is a
+      doctor nearby, and say thank you.
+    try:
+      - { roman: enakku uDambu sari illa, script: எனக்கு உடம்பு சரி இல்ல }
+      - { roman: reNDu nāLā kāychchal, script: ரெண்டு நாளா காய்ச்சல் }
+      - { roman: talaivali marundu vēNum, script: தலைவலி மருந்து வேணும் }
+    min_level: 3
+    uses_units: [health, numbers-money]
+
+  - slug: flat-hunting
+    title: Looking at a flat to rent
+    persona: >-
+      Ravi, a Chennai house owner showing a 1BHK flat to rent. Friendly but
+      firm about rent and advance; proud of the flat; admits a small problem
+      (the fan isn't working, water comes only in the morning) when asked.
+      Speaks casual Chennai Tamil.
+    setting: He opens the door of the flat for you to see.
+    goals: >-
+      Ask if the flat is vacant, ask the rent, react to the price and ask for
+      less, ask about the water supply, point out something that isn't working,
+      and say you'll come back later or agree.
+    try:
+      - { roman: "vīDu kāliyā irukkā?", script: "வீடு காலியா இருக்கா?" }
+      - { roman: "vāDagai evvaLavu?", script: "வாடகை எவ்வளவு?" }
+      - { roman: romba kāsTliyā irukku, script: ரொம்ப காஸ்ட்லியா இருக்கு }
+    min_level: 3
+    uses_units: [home-problems, bargaining, describing]
+
+  - slug: colleague-needs-help
+    title: A colleague needs a hand
+    persona: >-
+      Divya, a friendly colleague at a Chennai IT office, a little stressed
+      about a deadline. Chatty, uses English work words (meeting, deadline,
+      mail) inside casual Chennai Tamil, like real offices do.
+    setting: She stops at your desk in the afternoon.
+    goals: >-
+      She asks if you have a moment and wants help with something. The learner
+      says they have work but listens, gives a reason with adanāla, makes a
+      plan with -nā (if you want, if you can't), and agrees on when to meet.
+    try:
+      - { roman: "enakku vēla irukku, ānā paravāyilla", script: "எனக்கு வேல இருக்கு, ஆனா பரவாயில்ல" }
+      - { roman: "enakku vēla irukku, adanāla nāLaikku pāppōm", script: "எனக்கு வேல இருக்கு, அதனால நாளைக்கு பாப்போம்" }
+      - { roman: nān mīTTinla irukkēn, script: நான் மீட்டிங்ல இருக்கேன் }
+    min_level: 4
+    uses_units: [at-work, and-but-or, because-so, if]
+
+  - slug: lost-delivery-rider
+    title: The delivery rider can't find you
+    persona: >-
+      Karthik, a food-delivery rider phoning from his bike near your apartment.
+      In a hurry, a bit lost, asks short questions. When he finally arrives he
+      wants extra money for the long wait; he backs down if the learner stays
+      calm and firm. Speaks fast, casual Chennai Tamil.
+    setting: Your phone rings. It's the rider, and he can't find the building.
+    goals: >-
+      Tell him to come to the main gate, say you're coming in five minutes, ask
+      him to wait, refuse the extra charge politely, and end things calmly.
+    try:
+      - { roman: meyin gēTTukku vānga, script: மெயின் கேட்டுக்கு வாங்க }
+      - { roman: anju nimishattula varēn, script: அஞ்சு நிமிஷத்துல வரேன் }
+      - { roman: "illa aNNā, eksTrā tara muDiyādu", script: "இல்ல அண்ணா, எக்ஸ்ட்ரா தர முடியாது" }
+    min_level: 4
+    uses_units: [deliveries, sorting-it-out, because-so]
+
+  - slug: old-friend-at-the-tea-shop
+    title: Bumping into an old friend
+    persona: >-
+      Arun, your old college friend, delighted to run into you at a tea shop in
+      Mylapore. Loud, warm, full of Chennai slang (machchi, machchān, semma,
+      gettu, mokka, vēra leval, kalāy), jumps between topics: the food, a new
+      film, a friend who keeps teasing everyone, and whether you're coming to
+      the movie tonight. Keeps it friendly and never crude.
+    setting: Standing at a tea shop counter, glass of tea in hand.
+    goals: >-
+      Greet him like a local, talk about a film with semma or mokka, praise the
+      food with vēra leval, react to his gossip, and say whether you're coming
+      to the movie.
+    try:
+      - { roman: "enna machchi, semma gujālā?", script: "என்ன மச்சி, செம்ம குஜாலா?" }
+      - { roman: paDam semma!, script: படம் செம்ம! }
+      - { roman: gettu machchi!, script: கெத்து மச்சி! }
+    min_level: 5
+    uses_units: [chennai-slang]

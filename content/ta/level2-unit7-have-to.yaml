@@ -1,0 +1,123 @@
+# Tamil · Level 2 · Unit 7: I have to, don't do it
+#
+# Spoken Chennai Tamil, written the way it is said (போகணும், not the book
+# form போக வேண்டும்). `roman` is what learners read; `script` is used by speech
+# services and to check `roman`. Tamil script does not mark k/g, t/d, T/D, p/b
+# or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   UChicago     tamilcourse.uchicago.edu, Jim and Raja conversations: node/24 ("வீட்டுக்கு
+#                போகணும்" want/need to go home, "நீங்க ... படிக்கணும்" you must read,
+#                "சினிமா பாக்கணும்"), node/28 ("ஒரு பொடவை வாங்கணும்" need to buy a
+#                sari), node/30 ("போங்க / போகாதீங்க": command, polite request)
+#   Schiffman    H. Schiffman, A Grammar of Spoken Tamil (ccat.sas.upenn.edu/plc/tamilweb),
+#                ch. 3 §5 negative imperative: infinitive + -aade, polite -aadenga;
+#                "poohaadenga" please don't go, "inge tuungaadenga" please don't sleep
+#                here; ch. 3 modal auxiliaries (veeNum after a verb becomes -num)
+#   Ling         ling-app.com/blog/conversational-tamil-phrases ("நான் ___ செல்ல
+#                வேண்டும்" I have to go to ___, written form)
+
+language: ta
+level: 2
+unit: have-to
+unit_title: "I have to; please don't"
+unit_position: 7
+lessons:
+  - slug: i-have-to
+    title: I have to go
+    sentences:
+      - id: i-have-to-go
+        roman: nān pōgaNum
+        script: நான் போகணும்
+        meaning: I have to go
+        why: >-
+          The verb + aNum = "have to". It's the vēNum you know (wanted) joined
+          to a verb: pōga + vēNum → pōgaNum. A polite way to leave a
+          conversation.
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+          - Schiffman
+          - Ling
+        tokens:
+          - word: nān
+            gloss: I
+          - word: pōgaNum
+            gloss: have to go
+            breakdown: pōga (go) + -Num (must, from vēNum)
+      - id: i-have-to-go-to-the-office
+        roman: nān āfīsukku pōgaNum
+        script: நான் ஆபீஸுக்கு போகணும்
+        meaning: I have to go to the office
+        why: Place + kku (to), then pōgaNum. Swap the place for vīTTukku (home).
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+          - Ling
+        tokens:
+          - word: nān
+            gloss: I
+          - word: āfīsukku
+            gloss: to the office
+          - word: pōgaNum
+            gloss: have to go
+      - id: i-have-to-study
+        roman: nān paDikkaNum
+        script: நான் படிக்கணும்
+        meaning: I have to study / read
+        why: paDi (study, read) → paDikka + Num. Any verb works the same way.
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: nān
+            gloss: I
+          - word: paDikkaNum
+            gloss: have to study
+            breakdown: paDikka (study) + -Num (must)
+  - slug: please-dont
+    title: Please don't
+    sentences:
+      - id: please-dont-go
+        roman: pōgādīnga
+        script: போகாதீங்க
+        meaning: Please don't go
+        why: >-
+          pōga + ādīnga (please don't) flips pōnga (please go). ādīnga is the
+          polite form; ādē is casual, for friends and children: pōgādē.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - Schiffman
+          - UChicago
+        tokens:
+          - word: pōgādīnga
+            gloss: please don't go
+            breakdown: pōga (go) + -ādīnga (don't, polite)
+      - id: please-dont-sleep-here
+        roman: inga tūngādīnga
+        script: இங்க தூங்காதீங்க
+        meaning: Please don't sleep here
+        why: >-
+          tūngu (sleep) + ādīnga. Put the place first: inga (here), the same
+          inga as in inga niruttunga.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - Schiffman
+        tokens:
+          - word: inga
+            gloss: here
+          - word: tūngādīnga
+            gloss: please don't sleep
+            breakdown: tūnga (sleep) + -ādīnga (don't, polite)

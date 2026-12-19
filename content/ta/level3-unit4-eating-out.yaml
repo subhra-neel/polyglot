@@ -1,0 +1,123 @@
+# Tamil · Level 3 · Unit 4: Parcel, not spicy: eating out
+#
+# Spoken Chennai Tamil, written the way it is said (இருக்கு, இருந்துச்சு, not the
+# book forms இருக்கிறது, இருந்தது). `roman` is what learners read; `script` is used
+# by speech services and to check `roman`. Tamil script does not mark k/g, t/d,
+# T/D, p/b or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   LiveChennai  livechennai.com/detailnews.asp?newsid=83633, "Survival Tamil: 15 Tamil
+#                Phrases for Restaurants" (J. Sampath): "Rendu dosa kodunga", "Parcel
+#                pannunga", "Kaaram jaasthiyaa?", "Kaaram vendaam", "Bill kodunga"
+#   iLearnTamil  ilearntamil.com/survival-phrases-in-spoken-tamil ("சாப்பாடு நல்லா இருக்கு")
+#   UChicago     tamilcourse.uchicago.edu, node/38 ("சாப்பாடு காரமா இருந்துது"), node/122
+#                (past "it" ending -ச்சு / -து)
+
+language: ta
+level: 3
+unit: eating-out
+unit_title: "Parcel, not spicy: eating out"
+unit_position: 4
+lessons:
+  - slug: ordering
+    title: Two dosas, and pack it
+    sentences:
+      - id: two-dosas-please
+        roman: reNDu dōsai kuDunga
+        script: ரெண்டு தோசை குடுங்க
+        meaning: Two dosas, please
+        why: >-
+          Number + dish + kuDunga, as in Level 1's oru kāppi kuDunga. The noun
+          stays the same after a number: reNDu dōsai, not "dosais".
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - LiveChennai
+        tokens:
+          - word: reNDu
+            gloss: two
+          - word: dōsai
+            gloss: dosa
+          - word: kuDunga
+            gloss: please give
+      - id: pack-it-please
+        roman: pārsal paNNunga
+        script: பார்சல் பண்ணுங்க
+        meaning: Pack it to take away, please
+        why: >-
+          Take-away is parcel in Chennai. English word + paNNunga (please do), the
+          same pattern as DiskavuNT paNNunga.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - LiveChennai
+        tokens:
+          - word: pārsal
+            gloss: parcel, take-away
+          - word: paNNunga
+            gloss: please do
+  - slug: how-you-like-it
+    title: Not spicy, and it was good
+    sentences:
+      - id: is-it-very-spicy
+        roman: kāram jāstiyā?
+        script: காரம் ஜாஸ்தியா?
+        meaning: Is it very spicy?
+        why: >-
+          jāsti is "a lot, too much"; the question ā goes on the end. Worth asking
+          before you order anything red.
+        register: colloquial
+        status: source_checked
+        sources:
+          - LiveChennai
+        tokens:
+          - word: kāram
+            gloss: chilli heat, spiciness
+          - word: jāstiyā
+            gloss: a lot?
+            breakdown: jāsti (a lot) + -ā (question)
+      - id: no-spice-please
+        roman: kāram vēNām
+        script: காரம் வேணாம்
+        meaning: Not spicy, please
+        why: >-
+          Level 1's vēNām (not wanted): "spiciness, don't want". Put any food
+          word in the same slot to turn it down.
+        register: colloquial
+        status: source_checked
+        sources:
+          - LiveChennai
+        tokens:
+          - word: kāram
+            gloss: spiciness
+          - word: vēNām
+            gloss: is not wanted
+      - id: the-food-was-really-good
+        roman: sāppāDu romba nallā irunduchchu
+        script: சாப்பாடு ரொம்ப நல்லா இருந்துச்சு
+        meaning: The food was really good
+        why: >-
+          The nicest thing to say to a host or a mess owner. Unit 1's nallā irukku
+          in the past: irunduchchu, "it was". Then ask for the bill with Level 1's
+          bil kuDunga.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - UChicago
+        tokens:
+          - word: sāppāDu
+            gloss: food, meal
+          - word: romba
+            gloss: very
+          - word: nallā
+            gloss: good
+          - word: irunduchchu
+            gloss: it was

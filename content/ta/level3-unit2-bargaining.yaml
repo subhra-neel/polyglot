@@ -1,0 +1,174 @@
+# Tamil · Level 3 · Unit 2: Too much! Bargaining
+#
+# Spoken Chennai Tamil, written the way it is said (இருக்கு, இருந்துச்சு, not the
+# book forms இருக்கிறது, இருந்தது). `roman` is what learners read; `script` is used
+# by speech services and to check `roman`. Tamil script does not mark k/g, t/d,
+# T/D, p/b or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   LiveChennai  livechennai.com/detailnews.asp?newsid=82653, "Learn Tamil: 15 Useful
+#                Phrases for Shopping and Bargaining in Chennai" (J. Sampath): "Romba
+#                costly-aa irukku", "Kadaisiya evvalavu?", "Konjam kammi pannunga",
+#                "Konjam discount pannunga"
+#   iLearnTamil  ilearntamil.com/conversation-practice-in-tamil-and-english-6 (buying a
+#                fridge): "இந்த வில தான்" (this is the final price)
+#   UChicago     tamilcourse.uchicago.edu/node/29 (sari price, spoken Tamil in Tamil
+#                script): "எரநூறு ரூபா கொறைவா குடுங்க", "மூவாயிரத்தி ஐநூறுக்கு மேலே
+#                குடுக்க முடியாது"
+
+language: ta
+level: 3
+unit: bargaining
+unit_title: "Too much! Bargaining"
+unit_position: 2
+lessons:
+  - slug: thats-too-much
+    title: That's too much
+    sentences:
+      - id: its-very-expensive
+        roman: romba kāsTliyā irukku
+        script: ரொம்ப காஸ்ட்லியா இருக்கு
+        meaning: It's very expensive
+        why: >-
+          Chennai borrows the English "costly" and gives it the -ā + irukku frame
+          you used for nallā irukku. A friendlier opener than Level 1's vilai
+          adigamā irukku.
+        register: colloquial
+        status: source_checked
+        sources:
+          - LiveChennai
+        tokens:
+          - word: romba
+            gloss: very
+          - word: kāsTliyā
+            gloss: expensive
+            breakdown: kāsTli (English "costly") + -ā
+          - word: irukku
+            gloss: is
+      - id: whats-your-final-price
+        roman: kaDaisiyā evvaLavu?
+        script: கடைசியா எவ்வளவு?
+        meaning: What's your final price?
+        why: >-
+          kaDaisi is last; kaDaisiyā, "lastly", with evvaLavu (how much) from
+          Level 1: "at the last, how much?".
+        register: colloquial
+        status: source_checked
+        sources:
+          - LiveChennai
+        tokens:
+          - word: kaDaisiyā
+            gloss: finally, at the last
+            breakdown: kaDaisi (last) + -ā
+          - word: evvaLavu
+            gloss: how much
+      - id: thats-the-final-price
+        roman: inda vilai tān
+        script: இந்த விலை தான்
+        meaning: This is the price (final, no less)
+        why: >-
+          What the seller says when they will not go lower. tān puts weight on
+          the word before it: "this very price". In quick speech vilai sounds
+          like vila.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: inda
+            gloss: this
+          - word: vilai
+            gloss: price
+          - word: tān
+            gloss: only, this very (emphasis)
+  - slug: make-a-deal
+    title: Make a deal
+    sentences:
+      - id: bring-it-down-a-bit
+        roman: konjam kammi paNNunga
+        script: கொஞ்சம் கம்மி பண்ணுங்க
+        meaning: Bring it down a bit, please
+        why: >-
+          kammi is less; paNNunga is "please do". The Chennai market version of
+          Level 1's konjam kuraiyunga.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - LiveChennai
+        tokens:
+          - word: konjam
+            gloss: a little
+          - word: kammi
+            gloss: less
+          - word: paNNunga
+            gloss: please do
+            breakdown: paNNu (do) + -nga (polite)
+      - id: give-a-little-discount
+        roman: konjam DiskavuNT paNNunga
+        script: கொஞ்சம் டிஸ்கவுண்ட் பண்ணுங்க
+        meaning: Give me a little discount, please
+        why: >-
+          paNNunga turns an English word into a request: DiskavuNT paNNunga,
+          "please do a discount". You will hear the same trick everywhere in
+          Chennai.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - LiveChennai
+        tokens:
+          - word: konjam
+            gloss: a little
+          - word: DiskavuNT
+            gloss: discount (English word)
+          - word: paNNunga
+            gloss: please do
+      - id: give-it-for-a-hundred-less
+        roman: nūru rūbā koraivā kuDunga
+        script: நூறு ரூபா கொறைவா குடுங்க
+        meaning: Give it for a hundred rupees less
+        why: >-
+          koraivā is "less" (books: kuraivāga), with kuDunga (please give). Name
+          your number: aimbadu rūbā koraivā, fifty less.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: nūru
+            gloss: one hundred
+          - word: rūbā
+            gloss: rupees
+          - word: koraivā
+            gloss: less
+          - word: kuDunga
+            gloss: please give
+      - id: i-cant-pay-more-than-two-hundred
+        roman: eranūrukku mēla kuDukka muDiyādu
+        script: எரநூறுக்கு மேல குடுக்க முடியாது
+        meaning: I can't give more than two hundred
+        why: >-
+          Your ceiling: number + -kku mēla (above) + kuDukka muDiyādu (can't
+          give). eranūru is how two hundred is said (books: irunūru). Calm and
+          firm, then wait.
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: eranūrukku
+            gloss: than two hundred
+            breakdown: eranūru (200) + -kku (to)
+          - word: mēla
+            gloss: above, more than
+          - word: kuDukka
+            gloss: to give
+          - word: muDiyādu
+            gloss: can't

@@ -1,4 +1,4 @@
-# Tamil · Sentence lab patterns (Level 1)
+# Tamil · Sentence lab patterns (Levels 1–5)
 #
 # A pattern is a sentence frame with one open slot and a choice of endings.
 # Every combination a learner can build is grammatical by construction: the
@@ -16,6 +16,22 @@
 #   Preply       preply.com/en/blog/basic-words-in-tamil-75-essential-terms-with-pronunciation
 #                (taNNi, iTli, dōsai, kāppi, vīDu), …/tamil-travel-phrases (bil)
 #   LiveChennai  livechennai.com "Survival Tamil: 15 travel phrases for Chennai" (ticket kuDunga)
+#   UChicago     also: node/24, node/28 (nān kaDaikku pōrēn, vīTTukku, āfīsukku), node/27
+#                (enakku vēla irukku), node/32 (pōgaNum)
+#   MSU          also: 5.2 likes and dislikes (enakku … piDikkum / piDikkādu), 4.2
+#                (maduraikku pōyirukkēn)
+#   Schiffman    also: ch. 3 node 65 (-aNum "have to"), ch. 6 node 7 (pōgala, didn't go),
+#                ch. 6 nodes 37–40 (conditional irundā, "if there is"), lessons 5 (pāl, milk)
+#   iLearnTamil  also: conversation practice 7 and 14 (kāychchal, talai vali, uDambu sari illa)
+#   Preply-medical  preply.com/en/blog/tamil-medical-terminology (காய்ச்சல், தலைவலி, வயிற்று வலி)
+#   Bhashafy-Family bhashafy.com/blogs/top-30-phrases-to-talk-to-your-grandparents-in-tamil
+#                ("Ennoda class mudinjiduchu", "Iniku rumba velai irundhuchu")
+#   Preply-Business preply.com/en/blog/tamil-business-vocabulary (மீட்டிங்)
+#   TypeTamil    typetamilonline.com/tamil-slang ("படம் செம்ம!", "உன் சமையல் வேற லெவல்")
+#   LBB          lbb.in/chennai/list-of-pakka-tamil-lingo-chennai (semma, vera level)
+#   MadrasBashai en.wikipedia.org/wiki/Madras_Bashai (Sema, superb)
+#
+# Each pattern has a level: the level of the unit that teaches its frame.
 
 language: ta
 
@@ -34,6 +50,18 @@ words:
   - { id: money, roman: paNam, script: பணம், gloss: "money", sources: [UChicago, iLearnTamil] }
   - { id: tamil, roman: tamizh, script: தமிழ், gloss: "Tamil", sources: [iLearnTamil] }
   - { id: english, roman: ingilīsh, script: இங்கிலீஷ், gloss: "English (the language)", sources: [iLearnTamil] }
+  - { id: to-home, roman: vīTTukku, script: வீட்டுக்கு, gloss: "to home (vīDu + -kku, to)", sources: [UChicago] }
+  - { id: to-office, roman: āfīsukku, script: ஆபீஸுக்கு, gloss: "to the office (English word + -kku)", sources: [UChicago] }
+  - { id: to-madurai, roman: maduraikku, script: மதுரைக்கு, gloss: "to Madurai", sources: [MSU] }
+  - { id: milk, roman: pāl, script: பால், gloss: "milk", sources: [Schiffman, MSU] }
+  - { id: fever, roman: kāychchal, script: காய்ச்சல், gloss: "fever", sources: [iLearnTamil, Preply-medical] }
+  - { id: headache, roman: talai vali, script: தலை வலி, gloss: "headache (talai, head + vali, pain)", sources: [iLearnTamil, Preply-medical] }
+  - { id: stomach-ache, roman: vayittu vali, script: வயித்து வலி, gloss: "stomach ache (vayiru, stomach + vali, pain)", sources: [UChicago, Preply-medical] }
+  - { id: work, roman: vēla, script: வேல, gloss: "work (spoken form of vēlai)", sources: [UChicago, Bhashafy-Family] }
+  - { id: meeting, roman: mīTTin, script: மீட்டிங், gloss: "meeting (English word, used as is)", sources: [Preply-Business] }
+  - { id: class, roman: klās, script: க்லாஸ், gloss: "class (English word, used as is)", sources: [Bhashafy-Family] }
+  - { id: movie, roman: paDam, script: படம், gloss: "film, movie", sources: [TypeTamil, MSU] }
+  - { id: food, roman: sāppāDu, script: சாப்பாடு, gloss: "food, a meal", sources: [UChicago, iLearnTamil] }
 
 patterns:
   - id: want
@@ -141,3 +169,108 @@ patterns:
       - { word: water, english: the water }
       - { word: house, english: the house }
       - { word: ticket, english: the ticket }
+
+  - id: going
+    level: 2
+    title: I'm going to … / I have to go … / I didn't go …
+    template: "nān {word} {ending}"
+    template_script: "நான் {word} {ending}"
+    explanation: >-
+      The place takes -kku, "to": vīDu (home) becomes vīTTukku (to home). Then
+      the verb changes its ending: pōrēn (I'm going), pōgaNum (I have to go),
+      pōgala (I didn't go). The place word never changes, only the ending.
+    sources: [UChicago, MSU, Schiffman]
+    endings:
+      - { id: statement, label: I'm going, roman: pōrēn, script: போறேன், english: "I'm going {word}" }
+      - { id: must, label: Have to go, roman: pōgaNum, script: போகணும், english: "I have to go {word}" }
+      - { id: negative, label: Didn't go, roman: pōgala, script: போகல, english: "I didn't go {word}" }
+    words:
+      - { word: to-home, english: home }
+      - { word: to-office, english: to the office }
+      - { word: to-madurai, english: to Madurai }
+
+  - id: like
+    level: 2
+    title: I like … / I don't like …
+    template: "enakku {word} {ending}"
+    template_script: "எனக்கு {word} {ending}"
+    explanation: >-
+      Same shape as "I want": "to me, coffee is liked". enakku first, the
+      thing next, piDikkum last. Swap it for piDikkādu to say you don't like it.
+    sources: [MSU, Schiffman]
+    endings:
+      - { id: statement, label: Like, roman: piDikkum, script: பிடிக்கும், english: "I like {word}" }
+      - { id: negative, label: Don't like, roman: piDikkādu, script: பிடிக்காது, english: "I don't like {word}" }
+    words:
+      - { word: coffee, english: coffee }
+      - { word: tea, english: tea }
+      - { word: milk, english: milk }
+
+  - id: i-have-a-pain
+    level: 3
+    title: I have a fever / a headache … / I don't
+    template: "enakku {word} {ending}"
+    template_script: "எனக்கு {word} {ending}"
+    explanation: >-
+      Illness happens "to you": enakku kāychchal irukku is "to me, fever is
+      there". Swap irukku for illa to say you don't have it, which a pharmacist
+      will ask.
+    sources: [iLearnTamil, Preply-medical, UChicago]
+    endings:
+      - { id: statement, label: I have, roman: irukku, script: இருக்கு, english: "I have {word}" }
+      - { id: negative, label: I don't have, roman: illa, script: இல்ல, english: "I don't have {word}" }
+    words:
+      - { word: fever, english: a fever }
+      - { word: headache, english: a headache }
+      - { word: stomach-ache, english: a stomach ache }
+      - { word: work, english: work (to do) }
+
+  - id: is-over
+    level: 4
+    title: The … is over
+    template: "{word} {ending}"
+    template_script: "{word} {ending}"
+    explanation: >-
+      muDinjiDuchchu is "got finished", the spoken form of muDindu viTTadu. Put
+      any event or task in front of it.
+    sources: [Bhashafy-Family, Preply-Business]
+    endings:
+      - { id: statement, label: Is over, roman: muDinjiDuchchu, script: முடிஞ்சிடுச்சு, english: "{word} is over" }
+    words:
+      - { word: meeting, english: The meeting }
+      - { word: work, english: Work }
+      - { word: class, english: The class }
+
+  - id: if-there-is
+    level: 4
+    title: If there's …, please give
+    template: "{word} {ending}"
+    template_script: "{word} {ending}"
+    explanation: >-
+      irundā is "if (it) is there", the -ā "if" form of iru. Follow it with a
+      request: irundā kuDunga, "if there is, please give". A polite way to ask
+      without assuming they have it.
+    sources: [Schiffman, TNTourism, UChicago]
+    endings:
+      - { id: statement, label: "If there is, please give", roman: irundā kuDunga, script: இருந்தா குடுங்க, english: "If there's {word}, please give me some" }
+    words:
+      - { word: water, english: water }
+      - { word: coffee, english: coffee }
+      - { word: tea, english: tea }
+
+  - id: was-great
+    level: 5
+    title: The … was fantastic
+    template: "{word} {ending}"
+    template_script: "{word} {ending}"
+    explanation: >-
+      semma and vēra leval are Chennai's "fantastic" and "next level". Tamil
+      needs no "was" here: paDam semma! is "the film, fantastic!". Swap the noun
+      to praise a meal or anything else.
+    sources: [TypeTamil, LBB, MadrasBashai]
+    endings:
+      - { id: statement, label: Fantastic, roman: semma, script: செம்ம, english: "{word} was fantastic" }
+      - { id: superb, label: Next level, roman: vēra leval, script: வேற லெவல், english: "{word} was next level" }
+    words:
+      - { word: movie, english: The movie }
+      - { word: food, english: The food }

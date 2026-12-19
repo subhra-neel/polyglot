@@ -131,6 +131,121 @@
       "sources": [
         "iLearnTamil"
       ]
+    },
+    {
+      "id": "to-home",
+      "roman": "vīTTukku",
+      "script": "வீட்டுக்கு",
+      "gloss": "to home (vīDu + -kku, to)",
+      "sources": [
+        "UChicago"
+      ]
+    },
+    {
+      "id": "to-office",
+      "roman": "āfīsukku",
+      "script": "ஆபீஸுக்கு",
+      "gloss": "to the office (English word + -kku)",
+      "sources": [
+        "UChicago"
+      ]
+    },
+    {
+      "id": "to-madurai",
+      "roman": "maduraikku",
+      "script": "மதுரைக்கு",
+      "gloss": "to Madurai",
+      "sources": [
+        "MSU"
+      ]
+    },
+    {
+      "id": "milk",
+      "roman": "pāl",
+      "script": "பால்",
+      "gloss": "milk",
+      "sources": [
+        "Schiffman",
+        "MSU"
+      ]
+    },
+    {
+      "id": "fever",
+      "roman": "kāychchal",
+      "script": "காய்ச்சல்",
+      "gloss": "fever",
+      "sources": [
+        "iLearnTamil",
+        "Preply-medical"
+      ]
+    },
+    {
+      "id": "headache",
+      "roman": "talai vali",
+      "script": "தலை வலி",
+      "gloss": "headache (talai, head + vali, pain)",
+      "sources": [
+        "iLearnTamil",
+        "Preply-medical"
+      ]
+    },
+    {
+      "id": "stomach-ache",
+      "roman": "vayittu vali",
+      "script": "வயித்து வலி",
+      "gloss": "stomach ache (vayiru, stomach + vali, pain)",
+      "sources": [
+        "UChicago",
+        "Preply-medical"
+      ]
+    },
+    {
+      "id": "work",
+      "roman": "vēla",
+      "script": "வேல",
+      "gloss": "work (spoken form of vēlai)",
+      "sources": [
+        "UChicago",
+        "Bhashafy-Family"
+      ]
+    },
+    {
+      "id": "meeting",
+      "roman": "mīTTin",
+      "script": "மீட்டிங்",
+      "gloss": "meeting (English word, used as is)",
+      "sources": [
+        "Preply-Business"
+      ]
+    },
+    {
+      "id": "class",
+      "roman": "klās",
+      "script": "க்லாஸ்",
+      "gloss": "class (English word, used as is)",
+      "sources": [
+        "Bhashafy-Family"
+      ]
+    },
+    {
+      "id": "movie",
+      "roman": "paDam",
+      "script": "படம்",
+      "gloss": "film, movie",
+      "sources": [
+        "TypeTamil",
+        "MSU"
+      ]
+    },
+    {
+      "id": "food",
+      "roman": "sāppāDu",
+      "script": "சாப்பாடு",
+      "gloss": "food, a meal",
+      "sources": [
+        "UChicago",
+        "iLearnTamil"
+      ]
     }
   ],
   "patterns": [
@@ -400,6 +515,255 @@
         {
           "word": "ticket",
           "english": "the ticket"
+        }
+      ]
+    },
+    {
+      "id": "going",
+      "level": 2,
+      "title": "I'm going to … / I have to go … / I didn't go …",
+      "template": "nān {word} {ending}",
+      "template_script": "நான் {word} {ending}",
+      "explanation": "The place takes -kku, \"to\": vīDu (home) becomes vīTTukku (to home). Then the verb changes its ending: pōrēn (I'm going), pōgaNum (I have to go), pōgala (I didn't go). The place word never changes, only the ending.",
+      "sources": [
+        "UChicago",
+        "MSU",
+        "Schiffman"
+      ],
+      "endings": [
+        {
+          "id": "statement",
+          "label": "I'm going",
+          "roman": "pōrēn",
+          "script": "போறேன்",
+          "english": "I'm going {word}"
+        },
+        {
+          "id": "must",
+          "label": "Have to go",
+          "roman": "pōgaNum",
+          "script": "போகணும்",
+          "english": "I have to go {word}"
+        },
+        {
+          "id": "negative",
+          "label": "Didn't go",
+          "roman": "pōgala",
+          "script": "போகல",
+          "english": "I didn't go {word}"
+        }
+      ],
+      "words": [
+        {
+          "word": "to-home",
+          "english": "home"
+        },
+        {
+          "word": "to-office",
+          "english": "to the office"
+        },
+        {
+          "word": "to-madurai",
+          "english": "to Madurai"
+        }
+      ]
+    },
+    {
+      "id": "like",
+      "level": 2,
+      "title": "I like … / I don't like …",
+      "template": "enakku {word} {ending}",
+      "template_script": "எனக்கு {word} {ending}",
+      "explanation": "Same shape as \"I want\": \"to me, coffee is liked\". enakku first, the thing next, piDikkum last. Swap it for piDikkādu to say you don't like it.",
+      "sources": [
+        "MSU",
+        "Schiffman"
+      ],
+      "endings": [
+        {
+          "id": "statement",
+          "label": "Like",
+          "roman": "piDikkum",
+          "script": "பிடிக்கும்",
+          "english": "I like {word}"
+        },
+        {
+          "id": "negative",
+          "label": "Don't like",
+          "roman": "piDikkādu",
+          "script": "பிடிக்காது",
+          "english": "I don't like {word}"
+        }
+      ],
+      "words": [
+        {
+          "word": "coffee",
+          "english": "coffee"
+        },
+        {
+          "word": "tea",
+          "english": "tea"
+        },
+        {
+          "word": "milk",
+          "english": "milk"
+        }
+      ]
+    },
+    {
+      "id": "i-have-a-pain",
+      "level": 3,
+      "title": "I have a fever / a headache … / I don't",
+      "template": "enakku {word} {ending}",
+      "template_script": "எனக்கு {word} {ending}",
+      "explanation": "Illness happens \"to you\": enakku kāychchal irukku is \"to me, fever is there\". Swap irukku for illa to say you don't have it, which a pharmacist will ask.",
+      "sources": [
+        "iLearnTamil",
+        "Preply-medical",
+        "UChicago"
+      ],
+      "endings": [
+        {
+          "id": "statement",
+          "label": "I have",
+          "roman": "irukku",
+          "script": "இருக்கு",
+          "english": "I have {word}"
+        },
+        {
+          "id": "negative",
+          "label": "I don't have",
+          "roman": "illa",
+          "script": "இல்ல",
+          "english": "I don't have {word}"
+        }
+      ],
+      "words": [
+        {
+          "word": "fever",
+          "english": "a fever"
+        },
+        {
+          "word": "headache",
+          "english": "a headache"
+        },
+        {
+          "word": "stomach-ache",
+          "english": "a stomach ache"
+        },
+        {
+          "word": "work",
+          "english": "work (to do)"
+        }
+      ]
+    },
+    {
+      "id": "is-over",
+      "level": 4,
+      "title": "The … is over",
+      "template": "{word} {ending}",
+      "template_script": "{word} {ending}",
+      "explanation": "muDinjiDuchchu is \"got finished\", the spoken form of muDindu viTTadu. Put any event or task in front of it.",
+      "sources": [
+        "Bhashafy-Family",
+        "Preply-Business"
+      ],
+      "endings": [
+        {
+          "id": "statement",
+          "label": "Is over",
+          "roman": "muDinjiDuchchu",
+          "script": "முடிஞ்சிடுச்சு",
+          "english": "{word} is over"
+        }
+      ],
+      "words": [
+        {
+          "word": "meeting",
+          "english": "The meeting"
+        },
+        {
+          "word": "work",
+          "english": "Work"
+        },
+        {
+          "word": "class",
+          "english": "The class"
+        }
+      ]
+    },
+    {
+      "id": "if-there-is",
+      "level": 4,
+      "title": "If there's …, please give",
+      "template": "{word} {ending}",
+      "template_script": "{word} {ending}",
+      "explanation": "irundā is \"if (it) is there\", the -ā \"if\" form of iru. Follow it with a request: irundā kuDunga, \"if there is, please give\". A polite way to ask without assuming they have it.",
+      "sources": [
+        "Schiffman",
+        "TNTourism",
+        "UChicago"
+      ],
+      "endings": [
+        {
+          "id": "statement",
+          "label": "If there is, please give",
+          "roman": "irundā kuDunga",
+          "script": "இருந்தா குடுங்க",
+          "english": "If there's {word}, please give me some"
+        }
+      ],
+      "words": [
+        {
+          "word": "water",
+          "english": "water"
+        },
+        {
+          "word": "coffee",
+          "english": "coffee"
+        },
+        {
+          "word": "tea",
+          "english": "tea"
+        }
+      ]
+    },
+    {
+      "id": "was-great",
+      "level": 5,
+      "title": "The … was fantastic",
+      "template": "{word} {ending}",
+      "template_script": "{word} {ending}",
+      "explanation": "semma and vēra leval are Chennai's \"fantastic\" and \"next level\". Tamil needs no \"was\" here: paDam semma! is \"the film, fantastic!\". Swap the noun to praise a meal or anything else.",
+      "sources": [
+        "TypeTamil",
+        "LBB",
+        "MadrasBashai"
+      ],
+      "endings": [
+        {
+          "id": "statement",
+          "label": "Fantastic",
+          "roman": "semma",
+          "script": "செம்ம",
+          "english": "{word} was fantastic"
+        },
+        {
+          "id": "superb",
+          "label": "Next level",
+          "roman": "vēra leval",
+          "script": "வேற லெவல்",
+          "english": "{word} was next level"
+        }
+      ],
+      "words": [
+        {
+          "word": "movie",
+          "english": "The movie"
+        },
+        {
+          "word": "food",
+          "english": "The food"
         }
       ]
     }

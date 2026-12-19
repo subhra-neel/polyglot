@@ -1,0 +1,222 @@
+# Tamil · Level 2 · Unit 4: My family
+#
+# Spoken Chennai Tamil, written the way it is said (இருக்காங்க, not the book
+# form இருக்கிறார்கள்). `roman` is what learners read; `script` is used by speech
+# services and to check `roman`. Tamil script does not mark k/g, t/d, T/D, p/b
+# or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   Preply-family  preply.com/en/blog/family-members-in-tamil (அம்மா, அப்பா, அண்ணன்,
+#                  தம்பி, அக்கா, தாத்தா, பாட்டி; "இது என் அம்மா" this is my mother)
+#   MSU            Mohan and Ranjan, Basic Tamil (openbooks.lib.msu.edu/basictamil,
+#                  CC BY-NC 4.0): 4.2 family vocabulary (spoken அப்பா, அம்மா, அக்கா,
+#                  தம்பி, தங்கச்சி, தாத்தா, பாட்டி), 2.2 pronouns (spoken அவங்க, அவரு)
+#   UChicago       tamilcourse.uchicago.edu, Jim and Raja conversations: node/39 ("எனக்கு
+#                  ஒரு தம்பி இருக்கான்", "எனக்கு ரெண்டு தங்கச்சி இருக்காங்க",
+#                  "கெட்டிக்காரங்களாக இருக்காங்க")
+#   Sublearn       sublearn.com/learn/ta/phrases (எப்படி இருக்கீங்க?; "எல்லாரும் எப்படி
+#                  இருக்கீங்க?" how is everyone?)
+
+language: ta
+level: 2
+unit: family
+unit_title: My family
+unit_position: 4
+lessons:
+  - slug: this-is-my-mother
+    title: This is my mother
+    sentences:
+      - id: this-is-my-mother
+        roman: ivanga en ammā
+        script: இவங்க என் அம்மா
+        meaning: This is my mother
+        why: >-
+          The introduction frame from Level 1: ivanga (this person,
+          respectful) + en (my) + who. ivanga is the spoken plural-respect
+          form, like ivaru; use one of them, not idu, for family.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - Preply-family
+          - MSU
+        tokens:
+          - word: ivanga
+            gloss: this person (respectful)
+          - word: en
+            gloss: my
+          - word: ammā
+            gloss: mother
+      - id: my-father
+        roman: en appā
+        script: என் அப்பா
+        meaning: My father
+        why: ammā and appā, easy to remember as a pair. You will also hear enga appā (our father) for your own family.
+        status: source_checked
+        sources:
+          - MSU
+          - Preply-family
+        tokens:
+          - word: en
+            gloss: my
+          - word: appā
+            gloss: father
+      - id: that-is-my-elder-brother
+        roman: avaru en aNNan
+        script: அவரு என் அண்ணன்
+        meaning: That is my elder brother
+        why: >-
+          ivaru en aNNan from Level 1, with avaru (that person) for someone
+          over there. Strangers also call a man aNNā as a friendly "brother",
+          e.g. an auto driver.
+        pronunciation: The NN is made with the tongue curled back.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - Preply-family
+          - MSU
+        tokens:
+          - word: avaru
+            gloss: that person (respectful)
+          - word: en
+            gloss: my
+          - word: aNNan
+            gloss: elder brother
+      - id: i-have-a-younger-brother
+        roman: enakku oru tambi irukkān
+        script: எனக்கு ஒரு தம்பி இருக்கான்
+        meaning: I have a younger brother
+        why: >-
+          "To me, a younger brother is (there)". Having family uses enakku and
+          iru (be), not a verb "have". irukkān is "he is", for a younger
+          brother.
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: enakku
+            gloss: to me
+          - word: oru
+            gloss: one, a
+          - word: tambi
+            gloss: younger brother
+          - word: irukkān
+            gloss: he is (there)
+      - id: my-elder-sister
+        roman: en akkā
+        script: என் அக்கா
+        meaning: My elder sister
+        why: akkā is also a friendly, respectful way to address a woman a bit older than you, like a shopkeeper.
+        status: source_checked
+        sources:
+          - MSU
+          - Preply-family
+        tokens:
+          - word: en
+            gloss: my
+          - word: akkā
+            gloss: elder sister
+      - id: i-have-two-younger-sisters
+        roman: enakku reNDu tangachchi irukkānga
+        script: எனக்கு ரெண்டு தங்கச்சி இருக்காங்க
+        meaning: I have two younger sisters
+        why: >-
+          Older sister akkā, younger sister tangachchi (books: tangai). Two of
+          them, so irukkānga (they are). Four words, two pairs: aNNan / tambi,
+          akkā / tangachchi.
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+          - MSU
+        tokens:
+          - word: enakku
+            gloss: to me
+          - word: reNDu
+            gloss: two
+          - word: tangachchi
+            gloss: younger sister
+          - word: irukkānga
+            gloss: they are (there)
+  - slug: how-are-your-parents
+    title: How are your parents?
+    sentences:
+      - id: how-are-your-parents
+        roman: unga appā ammā eppaDi irukkānga?
+        script: உங்க அப்பா அம்மா எப்படி இருக்காங்க?
+        meaning: How are your parents?
+        why: >-
+          eppaDi irukkīnga (how are you) changes its ending for "they": -ānga.
+          eppaDi irukkānga? asks after anyone you speak of respectfully. A
+          very common, warm question.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - Sublearn
+          - UChicago
+          - MSU
+        tokens:
+          - word: unga
+            gloss: your (respectful)
+          - word: appā ammā
+            gloss: father and mother, parents
+          - word: eppaDi
+            gloss: how
+          - word: irukkānga
+            gloss: are they
+      - id: they-are-fine
+        roman: avanga nallā irukkānga
+        script: அவங்க நல்லா இருக்காங்க
+        meaning: They're fine
+        why: >-
+          nallā irukkēn (I'm fine) with the "they" ending: nallā irukkānga.
+          Same stem, new ending: the ending always tells you who.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - UChicago
+          - MSU
+        tokens:
+          - word: avanga
+            gloss: they
+          - word: nallā
+            gloss: well
+          - word: irukkānga
+            gloss: they are
+      - id: grandfather
+        roman: tāttā
+        script: தாத்தா
+        meaning: Grandfather
+        why: tāttā and pāTTi, grandfather and grandmother. Both have a long double consonant in the middle.
+        status: source_checked
+        sources:
+          - MSU
+          - Preply-family
+        tokens:
+          - word: tāttā
+            gloss: grandfather
+        variants:
+          - relation: alternative
+            sentence: grandmother
+alternatives:
+  - id: grandmother
+    roman: pāTTi
+    script: பாட்டி
+    meaning: Grandmother
+    why: pāTTi, the female pair of tāttā.
+    status: source_checked
+    sources:
+      - MSU
+      - Preply-family
+    tokens:
+      - word: pāTTi
+        gloss: grandmother

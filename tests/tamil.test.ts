@@ -61,12 +61,20 @@ describe("Tamil content files", () => {
   });
 
   it("cover the eight Level 1 units, with every sentence shown and sourced", () => {
-    expect(units.map((u) => u.unit)).toEqual([
+    expect(units.filter((u) => u.level === 1).map((u) => u.unit)).toEqual([
       "greetings", "who-i-am", "this-and-that", "i-want", "is-there", "numbers-money", "polite-requests", "repair",
     ]);
     const sentences = units.flatMap((u) => u.lessons.flatMap((l) => l.sentences));
-    expect(sentences.length).toBeGreaterThan(90);
+    expect(sentences.length).toBeGreaterThan(240);
     expect(sentences.every((s) => s.status !== "draft" && s.sources.length > 0)).toBe(true);
+  });
+
+  it("match Kannada's units at Levels 2 to 5, with Chennai slang in place of Bengaluru's", () => {
+    const kn = loadContentDir(join(ROOT, "content", "kn")).units.filter((u) => u.level > 1);
+    const ta = units.filter((u) => u.level > 1);
+    const key = (u: { level: number; unit: string; unit_position?: number }) =>
+      `${u.level}:${u.unit_position}:${u.unit.replace("bengaluru-slang", "chennai-slang")}`;
+    expect(ta.map(key).sort()).toEqual(kn.map(key).sort());
   });
 
   it("catch a typo in a Tamil sentence", () => {
@@ -104,10 +112,10 @@ describe("Tamil in the database", () => {
   const call = async <T>(query: string) =>
     asUser(db, LEARNER, async () => (await db.query<{ result: T }>(`select ${query} as result`)).rows[0].result);
 
-  it("puts Tamil's eight units on its own path, leaving Kannada's as it was", async () => {
+  it("puts Tamil's units on its own path, leaving Kannada's as it was", async () => {
     const ta = await call<{ levels: { level: number; units: { slug: string }[] }[] }>("public.get_path('ta')");
-    expect(ta.levels.map((l) => l.level)).toEqual([1]);
-    expect(ta.levels[0].units).toHaveLength(8);
+    expect(ta.levels.map((l) => l.level)).toEqual([1, 2, 3, 4, 5]);
+    expect(ta.levels.map((l) => l.units.length)).toEqual([8, 7, 7, 6, 1]);
     const kn = await call<{ levels: { level: number }[] }>("public.get_path('kn')");
     expect(kn.levels.map((l) => l.level)).toEqual([1, 2, 3, 4, 5]);
   });
@@ -132,7 +140,11 @@ describe("Tamil in the database", () => {
 
   it("lists the Tamil tutor scenes", async () => {
     const scenes = await call<{ slug: string }[]>("public.get_scenarios('ta')");
-    expect(scenes.map((s) => s.slug)).toEqual(["new-neighbour", "tea-stall", "auto-ride", "asking-the-way"]);
+    expect(scenes.map((s) => s.slug)).toEqual([
+      "new-neighbour", "tea-stall", "auto-ride", "asking-the-way",
+      "weekend-chat", "neighbour-family", "pharmacy", "flat-hunting",
+      "colleague-needs-help", "lost-delivery-rider", "old-friend-at-the-tea-shop",
+    ]);
   });
 });
 

@@ -1,0 +1,184 @@
+# Tamil · Level 3 · Unit 6: Not working, no water: problems at home
+#
+# Spoken Chennai Tamil, written the way it is said (இருக்கு, வரல, not the book
+# forms இருக்கிறது, வரவில்லை). `roman` is what learners read; `script` is used by
+# speech services and to check `roman`. Tamil script does not mark k/g, t/d, T/D,
+# p/b or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   iLearnTamil  ilearntamil.com/conversation-practice-in-tamil-and-english-7 (fan repair:
+#                "எலெக்ட்ரீஷியன்-அ … வர சொன்னேன்", "வந்து ஃபேன்-அ … சரி செஞ்சானா?",
+#                "ஃபேன் … சத்தத்துல தூக்கமே வரல"); …-14 (house for rent: "மாடி வீடு காலியா
+#                இருக்குன்னு", "தண்ணி வசதி எப்படி சார்?", "அட்வான்ஸ் ஒருலச்சம் ருவா"); sollunga
+#                (please tell) as in Level 1's tirumba sollunga
+#   Tanglish     en.wikipedia.org/wiki/Tanglish, colloquial column of the register table:
+#                "ராத்திரி பூராவும் எனக்கு தூக்கம் வரல" (X varala, X didn't come)
+#   UChicago     tamilcourse.uchicago.edu/node/122 (informal spelling: ஓடுச்சு 'it ran')
+#   Ling         ling-app.com/blog/tamil-homestay-phrases ("ஒரு நாள்/மாத வாடகை எவ்வளவு?")
+
+language: ta
+level: 3
+unit: home-problems
+unit_title: "Not working, no water: problems at home"
+unit_position: 6
+lessons:
+  - slug: its-not-working
+    title: It's not working
+    sentences:
+      - id: the-fan-isnt-working
+        roman: fēn ōDala
+        script: ஃபேன் ஓடல
+        meaning: The fan isn't working
+        why: >-
+          A fan "runs" (ōDu) in Tamil; ōDala is "didn't run, isn't running". The
+          -ala ending is the everyday "didn't" (books: ōDavillai).
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - Tanglish
+          - UChicago
+        tokens:
+          - word: fēn
+            gloss: fan
+          - word: ōDala
+            gloss: isn't running
+            breakdown: ōDu (run) + -ala (didn't)
+      - id: water-isnt-coming
+        roman: taNNi varala
+        script: தண்ணி வரல
+        meaning: There's no water in the taps
+        why: >-
+          "Water didn't come": varala is the -ala form of vā (come). Level 1's
+          taNNi illa means there is none; taNNi varala means the supply has
+          stopped.
+        register: colloquial
+        status: source_checked
+        sources:
+          - Tanglish
+          - iLearnTamil
+        tokens:
+          - word: taNNi
+            gloss: water
+          - word: varala
+            gloss: didn't come, isn't coming
+            breakdown: vā (come) + -ala (didn't)
+      - id: ive-asked-the-electrician-to-come
+        roman: elekTrīshiyana vara sonnēn
+        script: எலெக்ட்ரீஷியன வர சொன்னேன்
+        meaning: I've asked the electrician to come
+        why: >-
+          Person + -a, then vara sonnēn, "told to come". The -a marks who you
+          told, as in māttiraiya.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: elekTrīshiyana
+            gloss: the electrician (object)
+            breakdown: elekTrīshiyan + -a (object)
+          - word: vara
+            gloss: to come
+          - word: sonnēn
+            gloss: I told
+      - id: ask-the-plumber-to-come
+        roman: plambara vara sollunga
+        script: ப்லம்பர வர சொல்லுங்க
+        meaning: Please ask the plumber to come
+        why: >-
+          The same frame as a request to the owner or the watchman: plumber + -a,
+          vara (to come), sollunga (please tell), as in Level 1's tirumba sollunga.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: plambara
+            gloss: the plumber (object)
+            breakdown: plambar + -a (object)
+          - word: vara
+            gloss: to come
+          - word: sollunga
+            gloss: please tell
+      - id: did-he-fix-the-fan
+        roman: fēna sari senjānā?
+        script: ஃபேன சரி செஞ்சானா?
+        meaning: Did he fix the fan?
+        why: >-
+          sari senjān, "made it right", is fixed. The question ā goes on the end.
+          sari is the same word as in uDambu sari illa.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: fēna
+            gloss: the fan (object)
+          - word: sari
+            gloss: right, fixed
+          - word: senjānā
+            gloss: did he do?
+            breakdown: senjān (he did) + -ā (question)
+  - slug: renting
+    title: Renting a flat
+    sentences:
+      - id: is-the-house-vacant
+        roman: vīDu kāliyā irukkā?
+        script: வீடு காலியா இருக்கா?
+        meaning: Is the house vacant?
+        why: >-
+          kāli is empty; kāliyā irukku is "is empty", the -ā + irukku frame from
+          Unit 1, with the question ā.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: vīDu
+            gloss: house
+          - word: kāliyā
+            gloss: empty, vacant
+            breakdown: kāli (empty) + -ā
+          - word: irukkā
+            gloss: is it?
+      - id: how-much-is-the-rent
+        roman: vāDagai evvaLavu?
+        script: வாடகை எவ்வளவு?
+        meaning: How much is the rent?
+        why: >-
+          vāDagai is rent. Ask about the advance the same way: aDvāns evvaLavu?
+        register: colloquial
+        status: source_checked
+        sources:
+          - Ling
+          - iLearnTamil
+        tokens:
+          - word: vāDagai
+            gloss: rent
+          - word: evvaLavu
+            gloss: how much
+      - id: hows-the-water-supply
+        roman: taNNi vasadi eppaDi?
+        script: தண்ணி வசதி எப்படி?
+        meaning: How's the water supply?
+        why: >-
+          vasadi is a facility or convenience; eppaDi is how. The question every
+          Chennai tenant asks before signing.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: taNNi
+            gloss: water
+          - word: vasadi
+            gloss: facility, supply
+          - word: eppaDi
+            gloss: how

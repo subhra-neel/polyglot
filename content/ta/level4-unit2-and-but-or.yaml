@@ -1,0 +1,195 @@
+# Tamil · Level 4 · Unit 2: And, but, or: joining ideas
+#
+# Spoken Chennai Tamil, written the way it is said (இருக்கேன், not the book
+# form இருக்கிறேன்). `roman` is what learners read; `script` is used by speech
+# services and to check `roman`. Tamil script does not mark k/g, t/d, T/D, p/b
+# or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   Schiffman       H. Schiffman, A Grammar of Spoken Tamil (ccat.sas.upenn.edu/plc/tamilweb):
+#                   ch. 7 node41 -um … -um "and" ("avar-um naan-um pooroom", He and I are
+#                   going); ch. 7 node42 -aa … -aa "or?" ("idaa ataa?", this or that?);
+#                   ch. 6 node40 illaattaa "otherwise, or" ("nii naalekki poohalaam;
+#                   illaattaa naanaalekki poohanum")
+#   Tanglish-Wiki   en.wikipedia.org/wiki/Tanglish ("உன் book-ஐயும் pen-ஐயும்", your book
+#                   and pen)
+#   iLT-Dentist     ilearntamil.com/conversation-practice-in-tamil-and-english-21 (phone
+#                   conversation with a dentist: "ஒரு பாக்கெட் பிஸ்கட்டும், ரெண்டு
+#                   சாக்லேட்டும்"; "ஆனா எனக்கு ஆசையா இருக்குமே!")
+#   iLT-Office      ilearntamil.com/conversation-practice-in-tamil-and-english-3 ("In the
+#                   office": "சாப்டேன். ஆனா தலை வலிக்குது", I ate. But I have a headache)
+#   UChicago        tamilcourse.uchicago.edu, node/27 ("எனக்கு வேலை இருக்கு"), node/33 and
+#                   node/35 (ஆனா "but" opening a sentence)
+#   Preply          preply.com/en/blog/basic-words-in-tamil-75-essential-terms-with-pronunciation
+#                   (paravāyilla)
+#   MSU             Mohan and Ranjan, Basic Tamil (openbooks.lib.msu.edu/basictamil), 2.1
+#                   greetings, 2.7 notes on spoken Tamil (sāpTēn, paravāyilla)
+
+language: ta
+level: 4
+unit: and-but-or
+unit_title: "And, but, or: joining ideas"
+unit_position: 2
+lessons:
+  - slug: and-or
+    title: And, or
+    sentences:
+      - id: idli-um-vada-um
+        roman: iDliyum vaDaiyum
+        script: இட்லியும் வடையும்
+        meaning: Idli and vada
+        why: >-
+          Tamil says "and" by adding -um to both things: iDli-yum vaDai-yum. The y
+          slides in between two vowels. No separate word is needed.
+        register: colloquial
+        status: source_checked
+        sources:
+          - Schiffman
+          - Tanglish-Wiki
+          - iLT-Dentist
+        tokens:
+          - word: iDliyum
+            gloss: idli and
+            breakdown: iDli + -um (and)
+          - word: vaDaiyum
+            gloss: vada and
+            breakdown: vaDai + -um (and)
+      - id: he-and-i-are-going
+        roman: avarum nānum pōrōm
+        script: அவரும் நானும் போறோம்
+        meaning: He and I are going
+        why: >-
+          The same -um on people: avar-um nān-um. pōrōm is "we go" (the -ōm
+          ending means "we", as in pāppōm).
+        register: colloquial
+        status: source_checked
+        sources:
+          - Schiffman
+        tokens:
+          - word: avarum
+            gloss: he or she (respectful) and
+            breakdown: avar + -um (and)
+          - word: nānum
+            gloss: I and
+            breakdown: nān + -um (and)
+          - word: pōrōm
+            gloss: we are going
+      - id: coffee-aa-tea-aa
+        roman: kāppiyā Tīyā?
+        script: காப்பியா டீயா?
+        meaning: Coffee or tea?
+        why: >-
+          In Level 1 a long ā made a yes-or-no question: kāppiyā? Put it on both
+          choices and it asks "which one?": kāppiyā Tīyā?
+        register: colloquial
+        status: source_checked
+        sources:
+          - Schiffman
+        tokens:
+          - word: kāppiyā
+            gloss: coffee?
+            breakdown: kāppi + -ā (question)
+          - word: Tīyā
+            gloss: tea?
+            breakdown: Tī + -ā (question)
+      - id: tomorrow-or-day-after
+        roman: nī nāLaikku pōgalām, illāTTā nāLannaikku pōgaNum
+        script: நீ நாளைக்கு போகலாம், இல்லாட்டா நாளன்னைக்கு போகணும்
+        meaning: You can go tomorrow, or else you'll have to go the day after
+        why: >-
+          illāTTā is "if not", from illa: "otherwise, or else". pōgalām is "can
+          go", pōgaNum "have to go".
+        register: colloquial
+        formality: casual
+        status: source_checked
+        sources:
+          - Schiffman
+        tokens:
+          - word: nī
+            gloss: you (casual)
+          - word: nāLaikku
+            gloss: tomorrow
+          - word: pōgalām
+            gloss: (you) can go
+          - word: illāTTā
+            gloss: or else, otherwise
+            breakdown: illa (not) + -āTTā (if)
+          - word: nāLannaikku
+            gloss: the day after tomorrow
+          - word: pōgaNum
+            gloss: have to go
+  - slug: but
+    title: But
+    sentences:
+      - id: ate-but-headache
+        roman: sāpTēn, ānā tala valikkudu
+        script: சாப்டேன், ஆனா தல வலிக்குது
+        meaning: I've eaten, but I have a headache
+        why: >-
+          ānā is "but" (books: ānāl). It starts the second half, just like
+          English. tala valikkudu is "the head aches".
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLT-Office
+          - MSU
+        tokens:
+          - word: sāpTēn
+            gloss: I ate
+          - word: ānā
+            gloss: but
+          - word: tala
+            gloss: head
+          - word: valikkudu
+            gloss: aches
+      - id: work-but-its-okay
+        roman: enakku vēla irukku, ānā paravāyilla
+        script: எனக்கு வேல இருக்கு, ஆனா பரவாயில்ல
+        meaning: I have work, but it's fine
+        why: >-
+          Unit 1's enakku vēla irukku + ānā + paravāyilla from Level 1. After ānā,
+          paravāyilla means "but I can manage".
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+          - Preply
+          - MSU
+        tokens:
+          - word: enakku
+            gloss: to me
+          - word: vēla
+            gloss: work
+          - word: irukku
+            gloss: is there
+          - word: ānā
+            gloss: but
+          - word: paravāyilla
+            gloss: it's okay
+      - id: but-i-really-want-it
+        roman: ānā enakku āsaiyā irukkumē!
+        script: ஆனா எனக்கு ஆசையா இருக்குமே!
+        meaning: But I'd really want it!
+        why: >-
+          A sentence can open with ānā to push back. āsai is "longing", so
+          enakku āsaiyā irukkum is "I'll be longing for it". The -ē adds feeling.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLT-Dentist
+        tokens:
+          - word: ānā
+            gloss: but
+          - word: enakku
+            gloss: to me
+          - word: āsaiyā
+            gloss: longing, wanting
+            breakdown: āsai (longing) + -ā (as)
+          - word: irukkumē
+            gloss: will be (so)!
+            breakdown: irukkum (will be) + -ē (emphasis)

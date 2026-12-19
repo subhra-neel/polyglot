@@ -1,0 +1,145 @@
+# Tamil · Level 4 · Unit 6: Sorting it out: firm but calm
+#
+# Spoken Chennai Tamil, written the way it is said (இருக்கேன், not the book
+# form இருக்கிறேன்). `roman` is what learners read; `script` is used by speech
+# services and to check `roman`. Tamil script does not mark k/g, t/d, T/D, p/b
+# or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   Bhashafy-Auto    bhashafy.com/blogs/how-to-talk-to-your-auto-driver-in-tamil-practical-guide-for-daily-commutes
+#                    ("Meter podunga", "Illa anna, extra thara mudiyaadhu"; English verb +
+#                    pannunga: "Wait pannunga", "Adjust pannunga", "Cancel pannunga")
+#   Bhashafy-Slang   bhashafy.com/blogs/chennai-local-slang-explained-a-beginner-s-guide
+#                    ("Bus-la Idam illa, konjam adjust pannunga")
+#   Tanglish-Wiki    en.wikipedia.org/wiki/Tanglish (English verb + paṇṇu: drive paṇṇu,
+#                    handwash paṇṇuṅga)
+#   iLearnTamil      ilearntamil.com spoken Tamil lessons 1–3 (pirachchanai illa)
+#   Preply           preply.com/en/blog/basic-words-in-tamil-75-essential-terms-with-pronunciation
+#                    (paravāyilla)
+#   MSU              Mohan and Ranjan, Basic Tamil (openbooks.lib.msu.edu/basictamil), 2.1
+#                    greetings, 2.7 notes on spoken Tamil (paravāyilla)
+#
+# Not used: a sentence for "there's been a mistake" (தப்பு). No teaching source opened
+# for this unit showed one, so it is left out.
+
+language: ta
+level: 4
+unit: sorting-it-out
+unit_title: "Sorting it out: firm but calm"
+unit_position: 6
+lessons:
+  - slug: standing-firm
+    title: Standing firm
+    sentences:
+      - id: please-put-the-meter-on
+        roman: mīTTar pōDunga
+        script: மீட்டர் போடுங்க
+        meaning: Please put the meter on
+        why: >-
+          pōDu (put) with -nga. Calm and clear: you aren't arguing, you're asking
+          for the fair way. Say it before the auto moves.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - Bhashafy-Auto
+        tokens:
+          - word: mīTTar
+            gloss: meter (English word)
+          - word: pōDunga
+            gloss: please put
+      - id: cant-pay-extra
+        roman: illa aNNā, eksTrā tara muDiyādu
+        script: இல்ல அண்ணா, எக்ஸ்ட்ரா தர முடியாது
+        meaning: No, anna, I can't pay extra
+        why: >-
+          tara is "to give", muDiyādu "can't (and won't)". Firm, but aNNā keeps
+          it friendly.
+        register: colloquial
+        status: source_checked
+        sources:
+          - Bhashafy-Auto
+        tokens:
+          - word: illa
+            gloss: no
+          - word: aNNā
+            gloss: elder brother (polite address)
+          - word: eksTrā
+            gloss: extra (English word)
+          - word: tara
+            gloss: to give
+          - word: muDiyādu
+            gloss: can't
+      - id: please-give-a-refund
+        roman: rīfaND paNNunga
+        script: ரீஃபண்ட் பண்ணுங்க
+        meaning: Please refund it
+        why: >-
+          Any English verb + paNNunga makes a polite request: veyiT paNNunga,
+          kēnsal paNNunga, rīfaND paNNunga. For an order that went wrong.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - Bhashafy-Auto
+          - Tanglish-Wiki
+        tokens:
+          - word: rīfaND
+            gloss: refund (English word)
+          - word: paNNunga
+            gloss: please do
+  - slug: calming-it-down
+    title: Calming it down
+    sentences:
+      - id: no-room-please-adjust
+        roman: basla iDam illa, konjam aDjasT paNNunga
+        script: பஸ்ல இடம் இல்ல, கொஞ்சம் அட்ஜஸ்ட் பண்ணுங்க
+        meaning: There's no room on the bus, please shift a little
+        why: >-
+          konjam aDjasT paNNunga is the Chennai way to ask someone to give a
+          little: on a seat, on a price, on time. iDam is "space, room".
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - Bhashafy-Slang
+          - Bhashafy-Auto
+        tokens:
+          - word: basla
+            gloss: on the bus
+            breakdown: bas (bus) + -la (in)
+          - word: iDam
+            gloss: space, room
+          - word: illa
+            gloss: there isn't
+          - word: konjam
+            gloss: a little
+          - word: aDjasT
+            gloss: adjust (English word)
+          - word: paNNunga
+            gloss: please do
+      - id: its-fine-no-problem
+        roman: paravāyilla, pirachchanai illa
+        script: பரவாயில்ல, பிரச்சனை இல்ல
+        meaning: It's fine, no problem
+        why: >-
+          Two Level 1 phrases together. They end small arguments: a bump in the
+          lift, a late delivery. Said with a smile.
+        register: colloquial
+        status: source_checked
+        sources:
+          - Preply
+          - MSU
+          - iLearnTamil
+        tokens:
+          - word: paravāyilla
+            gloss: it's okay
+          - word: pirachchanai
+            gloss: problem
+          - word: illa
+            gloss: there isn't

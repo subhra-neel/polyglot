@@ -35,5 +35,72 @@
       "is-there",
       "repair"
     ]
+  },
+  {
+    "slug": "weekend-chat",
+    "title": "What did you do yesterday?",
+    "min_level": 2,
+    "uses_units": [
+      "yesterday",
+      "have-to",
+      "my-day"
+    ]
+  },
+  {
+    "slug": "neighbour-family",
+    "title": "Meenakshi asks about your family",
+    "min_level": 2,
+    "uses_units": [
+      "family",
+      "likes"
+    ]
+  },
+  {
+    "slug": "pharmacy",
+    "title": "At the pharmacy",
+    "min_level": 3,
+    "uses_units": [
+      "health",
+      "numbers-money"
+    ]
+  },
+  {
+    "slug": "flat-hunting",
+    "title": "Looking at a flat to rent",
+    "min_level": 3,
+    "uses_units": [
+      "home-problems",
+      "bargaining",
+      "describing"
+    ]
+  },
+  {
+    "slug": "colleague-needs-help",
+    "title": "A colleague needs a hand",
+    "min_level": 4,
+    "uses_units": [
+      "at-work",
+      "and-but-or",
+      "because-so",
+      "if"
+    ]
+  },
+  {
+    "slug": "lost-delivery-rider",
+    "title": "The delivery rider can't find you",
+    "min_level": 4,
+    "uses_units": [
+      "deliveries",
+      "sorting-it-out",
+      "because-so"
+    ]
+  },
+  {
+    "slug": "old-friend-at-the-tea-shop",
+    "title": "Bumping into an old friend",
+    "min_level": 5,
+    "uses_units": [
+      "chennai-slang"
+    ]
   }
 ]

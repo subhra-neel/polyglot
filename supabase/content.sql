@@ -6141,6 +6141,2946 @@ insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_
 insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
   values ('921fbab6-e797-54e7-88c4-718139cc3033', 3, 'teriyumā', null, 'is (it) known?', null, array[]::text[]);
 
+-- ta level 2, unit my-day
+insert into public.units (level_id, position, slug, title)
+  select l.id, 1, 'my-day', 'Now, later, tomorrow: my day' from public.levels l
+   where l.language_code = 'ta' and l.number = 2
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'my-day') is null then raise exception 'unit my-day (level 2, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'my-day'), 1, 'time-words', 'What time is it? Now, later')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'my-day'), 2, 'what-i-do', 'I go, I''ll do it: one form for now and next')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('39f18ed0-ddc6-5899-89c3-759515ec2fc0', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'my-day') and le.slug = 'time-words'), 1,
+    'nēram enna?', 'நேரம் என்ன?', 'What time is it?', '"Time what?". nēram is time (you met it in nēram irukkā?, "do you have time?"), and enna is the "what" from Level 1. Many people also say maNi enna? with maNi (hour, o''clock).', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Ling · Omniglot')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('513fbe9a-4d2c-5ecc-9785-ea12d501ed6a', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'my-day') and le.slug = 'time-words'), 2,
+    'kālaila eTTu maNi', 'காலைல எட்டு மணி', 'Eight in the morning (8 a.m.)', 'Part of the day first, then the number, then maNi (o''clock). kālaila is kālai (morning) with the spoken -la (in), the same -la as in chennaiyila. eTTu is the eight you learned with the numbers.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('94539508-916f-56be-9b1e-1348e0b11375', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'my-day') and le.slug = 'time-words'), 3,
+    'eTTu maNi āchchu', 'எட்டு மணி ஆச்சு', 'It''s eight o''clock already (it got to eight)', 'āchchu means "it became", the same word as in enna āchchu? (what happened?). Number + maNi + āchchu tells someone the time, often with a hint that it''s getting late.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('bf565624-3a44-559e-a9dc-5f2f08b8d314', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'my-day') and le.slug = 'time-words'), 4,
+    'ippō vānga', 'இப்போ வாங்க', 'Come now, please', 'ippō is "now". Notice the i again: ippō (now), appō (then), eppō (when?), just like inga (here), anga (there), enga (where?). i is near, a is far, e asks.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('b38351b4-4155-5894-84b8-273c55e8327e', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'my-day') and le.slug = 'time-words'), 5,
+    'appuram vānga', 'அப்புறம் வாங்க', 'Come later, please', 'appuram means "later" or "afterwards", as in appuram pākkalām (see you later). A soft way to say "not now".', null,
+    'colloquial', 'respectful', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('033b57a7-5d49-528b-af54-9c859370620d', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'my-day') and le.slug = 'time-words'), 6,
+    'innaikku līvu', 'இன்னைக்கு லீவு', 'Today is a holiday / I''m off today', '"Today, leave". līvu is the English word "leave", used for any day off. No word for "is", as usual. innaikku (today), nēttu (yesterday), nāLaikku (tomorrow).', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('d30b0c2b-2d24-5d7d-a790-ab2775128fb5', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'my-day') and le.slug = 'what-i-do'), 1,
+    'nān ippō pōrēn', 'நான் இப்போ போறேன்', 'I''m going now / I''ll go now', 'pōrēn = pō (go) + -r- + -ēn (I), the spoken form of pōgirēn. In spoken Tamil this one form covers "I go", "I''m going" and "I''ll go": one tool that points at now or next. The time word does the rest.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('fd66e2a9-8703-59f1-b1f2-e5af58626ca8', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'my-day') and le.slug = 'what-i-do'), 2,
+    'nāLaikku seyrēn', 'நாளைக்கு செய்றேன்', 'I''ll do it tomorrow', 'Same ending, and nāLaikku (tomorrow) makes it future. You know seyrēn from vēla seyrēn (I work). No nān needed: -ēn already says "I".', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('d0eef11f-153d-5a72-96d9-941488d2f54c', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'my-day') and le.slug = 'what-i-do'), 3,
+    'nān āfīsukku pōrēn', 'நான் ஆபீஸுக்கு போறேன்', 'I go to the office / I''m going to the office', '-kku means "to" a place, the same -kku as in enakku (to me). The English "office" takes it as āfīsukku. Place + kku, then the verb.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('126dc20d-6b5c-5525-b5ec-8cf715a43931', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'my-day') and le.slug = 'what-i-do'), 4,
+    'nān vīTTukku pōrēn', 'நான் வீட்டுக்கு போறேன்', 'I''m going home', 'vīDu (house, home) becomes vīTTu before -kku (to). Swap the place, keep the rest.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('0f632f72-6088-5c0d-ab4d-3b4568059bf1', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'my-day') and le.slug = 'what-i-do'), 5,
+    'sāyangālam vānga', 'சாயங்காலம் வாங்க', 'Please come in the evening', 'sāyangālam is the evening (after four, before dark). It works like nāLaikku vānga (come tomorrow) from Level 1. Handy for plumbers and deliveries.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('39f18ed0-ddc6-5899-89c3-759515ec2fc0', '513fbe9a-4d2c-5ecc-9785-ea12d501ed6a', '94539508-916f-56be-9b1e-1348e0b11375', 'bf565624-3a44-559e-a9dc-5f2f08b8d314', 'b38351b4-4155-5894-84b8-273c55e8327e', '033b57a7-5d49-528b-af54-9c859370620d', 'd30b0c2b-2d24-5d7d-a790-ab2775128fb5', 'fd66e2a9-8703-59f1-b1f2-e5af58626ca8', 'd0eef11f-153d-5a72-96d9-941488d2f54c', '126dc20d-6b5c-5525-b5ec-8cf715a43931', '0f632f72-6088-5c0d-ab4d-3b4568059bf1');
+delete from public.sentence_variants where sentence_id in ('39f18ed0-ddc6-5899-89c3-759515ec2fc0', '513fbe9a-4d2c-5ecc-9785-ea12d501ed6a', '94539508-916f-56be-9b1e-1348e0b11375', 'bf565624-3a44-559e-a9dc-5f2f08b8d314', 'b38351b4-4155-5894-84b8-273c55e8327e', '033b57a7-5d49-528b-af54-9c859370620d', 'd30b0c2b-2d24-5d7d-a790-ab2775128fb5', 'fd66e2a9-8703-59f1-b1f2-e5af58626ca8', 'd0eef11f-153d-5a72-96d9-941488d2f54c', '126dc20d-6b5c-5525-b5ec-8cf715a43931', '0f632f72-6088-5c0d-ab4d-3b4568059bf1');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('39f18ed0-ddc6-5899-89c3-759515ec2fc0', 1, 'nēram', null, 'time', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('39f18ed0-ddc6-5899-89c3-759515ec2fc0', 2, 'enna', null, 'what', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('513fbe9a-4d2c-5ecc-9785-ea12d501ed6a', 1, 'kālaila', null, 'in the morning', 'kālai (morning) + -la (in)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('513fbe9a-4d2c-5ecc-9785-ea12d501ed6a', 2, 'eTTu', null, 'eight', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('513fbe9a-4d2c-5ecc-9785-ea12d501ed6a', 3, 'maNi', null, 'o''clock, hour', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('94539508-916f-56be-9b1e-1348e0b11375', 1, 'eTTu', null, 'eight', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('94539508-916f-56be-9b1e-1348e0b11375', 2, 'maNi', null, 'o''clock', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('94539508-916f-56be-9b1e-1348e0b11375', 3, 'āchchu', null, 'it became, it''s (already)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('bf565624-3a44-559e-a9dc-5f2f08b8d314', 1, 'ippō', null, 'now', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('bf565624-3a44-559e-a9dc-5f2f08b8d314', 2, 'vānga', null, 'come (polite)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('b38351b4-4155-5894-84b8-273c55e8327e', 1, 'appuram', null, 'later', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('b38351b4-4155-5894-84b8-273c55e8327e', 2, 'vānga', null, 'come (polite)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('033b57a7-5d49-528b-af54-9c859370620d', 1, 'innaikku', null, 'today', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('033b57a7-5d49-528b-af54-9c859370620d', 2, 'līvu', null, 'holiday, day off (English "leave")', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d30b0c2b-2d24-5d7d-a790-ab2775128fb5', 1, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d30b0c2b-2d24-5d7d-a790-ab2775128fb5', 2, 'ippō', null, 'now', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d30b0c2b-2d24-5d7d-a790-ab2775128fb5', 3, 'pōrēn', null, 'I go, I''ll go', 'pō (go) + -r- + -ēn (I)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('fd66e2a9-8703-59f1-b1f2-e5af58626ca8', 1, 'nāLaikku', null, 'tomorrow', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('fd66e2a9-8703-59f1-b1f2-e5af58626ca8', 2, 'seyrēn', null, 'I''ll do', 'sey (do) + -r- + -ēn (I)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d0eef11f-153d-5a72-96d9-941488d2f54c', 1, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d0eef11f-153d-5a72-96d9-941488d2f54c', 2, 'āfīsukku', null, 'to the office', 'āfīs (office) + -ukku (to)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d0eef11f-153d-5a72-96d9-941488d2f54c', 3, 'pōrēn', null, 'I go', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('126dc20d-6b5c-5525-b5ec-8cf715a43931', 1, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('126dc20d-6b5c-5525-b5ec-8cf715a43931', 2, 'vīTTukku', null, 'to home', 'vīDu (home) + -kku (to)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('126dc20d-6b5c-5525-b5ec-8cf715a43931', 3, 'pōrēn', null, 'I go', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0f632f72-6088-5c0d-ab4d-3b4568059bf1', 1, 'sāyangālam', null, 'in the evening', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0f632f72-6088-5c0d-ab4d-3b4568059bf1', 2, 'vānga', null, 'come (polite)', null, array[]::text[]);
+
+-- ta level 2, unit yesterday
+insert into public.units (level_id, position, slug, title)
+  select l.id, 2, 'yesterday', 'Yesterday: what I did' from public.levels l
+   where l.language_code = 'ta' and l.number = 2
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'yesterday') is null then raise exception 'unit yesterday (level 2, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'yesterday'), 1, 'i-went-i-came', 'I went, I came, I did')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'yesterday'), 2, 'what-did-you-do', 'What did you do? I didn''t go')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('f1066cba-d903-53fa-bf5e-2ffe3fef69da', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'yesterday') and le.slug = 'i-went-i-came'), 1,
+    'nān nēttu vīTTukku pōnēn', 'நான் நேத்து வீட்டுக்கு போனேன்', 'I went home yesterday', 'The past "I" ending is -ēn after a past stem: pōnēn (I went), vandēn (I came), pāttēn (I saw). Think of pōrēn as an arrow pointing forward and pōnēn as a full stop: done. nēttu is yesterday (books: nētru).', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Preply-past · UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('003c626b-d1b8-5b9a-ac4a-721ce224a8f3', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'yesterday') and le.slug = 'i-went-i-came'), 2,
+    'āmā, vandēn', 'ஆமா, வந்தேன்', 'Yes, I came', 'vandēn = vā (come), past, I. The verb changes shape in the past (vā → vand-), like "come" → "came" in English.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Preply-past')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('0cbcaae0-82cb-5c44-8685-0907fdc8b6fc', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'yesterday') and le.slug = 'i-went-i-came'), 3,
+    'nān nēttu paDam pāttēn', 'நான் நேத்து படம் பாத்தேன்', 'Yesterday I watched a film', 'pāru (see, watch) → pāttēn (I saw). Books write pārttēn; speech drops the r. paDam is a film (or a picture).', null,
+    'colloquial', 'neutral', null, 'source_checked', 'MSU · Sublearn')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('d0c1d27e-dc34-5a6e-b5e4-8e06bedddc7b', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'yesterday') and le.slug = 'i-went-i-came'), 4,
+    'nān parichchaikku nallā paDichchēn', 'நான் பரிச்சைக்கு நல்லா படிச்சேன்', 'I studied hard for the exam', 'paDi (study, read) → paDichchēn (I studied); books write paDittēn, speech says chch. parichchai (exam) + -kku (for), and nallā (well), the same nallā as in nallā irukkēn.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('fd2074bd-ed90-5332-8727-b5991b6bf8fb', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'yesterday') and le.slug = 'i-went-i-came'), 5,
+    'nān maduraikku pōyirukkēn', 'நான் மதுரைக்கு போயிருக்கேன்', 'I''ve been to Madurai', 'pōyi (having gone) + irukkēn (I am): "I am, having gone". It''s how you say you have been somewhere. madurai + -kku (to).', null,
+    'colloquial', 'neutral', null, 'source_checked', 'MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('365cef3c-4b39-50ce-a1e0-a0e7d1669f1f', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'yesterday') and le.slug = 'i-went-i-came'), 6,
+    'avanga nēttu vandānga', 'அவங்க நேத்து வந்தாங்க', 'They came yesterday / She or he came yesterday (respectful)', '-ānga is the "they" or respectful "he/she" ending: vandānga. Books write vandārgaL. Use it for your mother too: ammā vandānga.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'UChicago · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('4d6c0190-bdc8-5ce5-8427-1454512f434d', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'yesterday') and le.slug = 'what-did-you-do'), 1,
+    'nīnga nēttu enna senjīnga?', 'நீங்க நேத்து என்ன செஞ்சீங்க?', 'What did you do yesterday?', 'The past "you" (respectful) ends in -īnga: senjīnga, from sey (do). Ask with -īnga, answer with -ēn: enna senjīnga? → paDam pāttēn.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('aa98afc4-97f5-58d8-b5a9-7632ec8b773f', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'yesterday') and le.slug = 'what-did-you-do'), 2,
+    'nān varala', 'நான் வரல', 'I didn''t come', 'The past negative is simpler than the positive: verb + la, the same for everyone. vā → varala, pō → pōgala. One switch for "didn''t", the same -la as in puriyala (I didn''t understand).', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago · Schiffman')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('0f7bb196-2abb-5816-84f1-c43b1b3de210', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'yesterday') and le.slug = 'what-did-you-do'), 3,
+    'nānga anga pōgala', 'நாங்க அங்க போகல', 'We didn''t go there', 'nānga is "we" (books: nāngaL). Same -la ending as for "I": the negative doesn''t change with the person, so there is nothing to remember.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Schiffman · UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('7eaca114-820a-592b-8094-1a72aa43e72a', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'yesterday') and le.slug = 'what-did-you-do'), 4,
+    'rājā nēttu rāttiri sāppiDala', 'ராஜா நேத்து ராத்திரி சாப்பிடல', 'Raja didn''t eat last night', '"Raja, yesterday, night, didn''t eat". sāppiDu (eat) + la. Raja is a "he", and the ending is still -la: one negative for everyone.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago · Preply-past')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('f1066cba-d903-53fa-bf5e-2ffe3fef69da', '003c626b-d1b8-5b9a-ac4a-721ce224a8f3', '0cbcaae0-82cb-5c44-8685-0907fdc8b6fc', 'd0c1d27e-dc34-5a6e-b5e4-8e06bedddc7b', 'fd2074bd-ed90-5332-8727-b5991b6bf8fb', '365cef3c-4b39-50ce-a1e0-a0e7d1669f1f', '4d6c0190-bdc8-5ce5-8427-1454512f434d', 'aa98afc4-97f5-58d8-b5a9-7632ec8b773f', '0f7bb196-2abb-5816-84f1-c43b1b3de210', '7eaca114-820a-592b-8094-1a72aa43e72a');
+delete from public.sentence_variants where sentence_id in ('f1066cba-d903-53fa-bf5e-2ffe3fef69da', '003c626b-d1b8-5b9a-ac4a-721ce224a8f3', '0cbcaae0-82cb-5c44-8685-0907fdc8b6fc', 'd0c1d27e-dc34-5a6e-b5e4-8e06bedddc7b', 'fd2074bd-ed90-5332-8727-b5991b6bf8fb', '365cef3c-4b39-50ce-a1e0-a0e7d1669f1f', '4d6c0190-bdc8-5ce5-8427-1454512f434d', 'aa98afc4-97f5-58d8-b5a9-7632ec8b773f', '0f7bb196-2abb-5816-84f1-c43b1b3de210', '7eaca114-820a-592b-8094-1a72aa43e72a');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('f1066cba-d903-53fa-bf5e-2ffe3fef69da', 1, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('f1066cba-d903-53fa-bf5e-2ffe3fef69da', 2, 'nēttu', null, 'yesterday', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('f1066cba-d903-53fa-bf5e-2ffe3fef69da', 3, 'vīTTukku', null, 'to home', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('f1066cba-d903-53fa-bf5e-2ffe3fef69da', 4, 'pōnēn', null, 'I went', 'pō (go) + -n- (past) + -ēn (I)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('003c626b-d1b8-5b9a-ac4a-721ce224a8f3', 1, 'āmā', null, 'yes', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('003c626b-d1b8-5b9a-ac4a-721ce224a8f3', 2, 'vandēn', null, 'I came', 'vā (come), past vand- + -ēn (I)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0cbcaae0-82cb-5c44-8685-0907fdc8b6fc', 1, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0cbcaae0-82cb-5c44-8685-0907fdc8b6fc', 2, 'nēttu', null, 'yesterday', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0cbcaae0-82cb-5c44-8685-0907fdc8b6fc', 3, 'paDam', null, 'film', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0cbcaae0-82cb-5c44-8685-0907fdc8b6fc', 4, 'pāttēn', null, 'I watched, I saw', 'pāru (see), past pātt- + -ēn (I)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d0c1d27e-dc34-5a6e-b5e4-8e06bedddc7b', 1, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d0c1d27e-dc34-5a6e-b5e4-8e06bedddc7b', 2, 'parichchaikku', null, 'for the exam', 'parichchai (exam) + -kku (for)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d0c1d27e-dc34-5a6e-b5e4-8e06bedddc7b', 3, 'nallā', null, 'well', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d0c1d27e-dc34-5a6e-b5e4-8e06bedddc7b', 4, 'paDichchēn', null, 'I studied', 'paDi (study), past paDichch- + -ēn (I)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('fd2074bd-ed90-5332-8727-b5991b6bf8fb', 1, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('fd2074bd-ed90-5332-8727-b5991b6bf8fb', 2, 'maduraikku', null, 'to Madurai', 'madurai + -kku (to)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('fd2074bd-ed90-5332-8727-b5991b6bf8fb', 3, 'pōyirukkēn', null, 'I have gone, I''ve been', 'pōyi (having gone) + irukkēn (I am)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('365cef3c-4b39-50ce-a1e0-a0e7d1669f1f', 1, 'avanga', null, 'they, she or he (respectful)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('365cef3c-4b39-50ce-a1e0-a0e7d1669f1f', 2, 'nēttu', null, 'yesterday', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('365cef3c-4b39-50ce-a1e0-a0e7d1669f1f', 3, 'vandānga', null, 'came (they)', 'vand- (came) + -ānga (they)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('4d6c0190-bdc8-5ce5-8427-1454512f434d', 1, 'nīnga', null, 'you (respectful)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('4d6c0190-bdc8-5ce5-8427-1454512f434d', 2, 'nēttu', null, 'yesterday', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('4d6c0190-bdc8-5ce5-8427-1454512f434d', 3, 'enna', null, 'what', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('4d6c0190-bdc8-5ce5-8427-1454512f434d', 4, 'senjīnga', null, 'did you do (respectful)', 'sey (do), past senj- + -īnga (you)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('aa98afc4-97f5-58d8-b5a9-7632ec8b773f', 1, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('aa98afc4-97f5-58d8-b5a9-7632ec8b773f', 2, 'varala', null, 'didn''t come', 'vara (come) + -la (not)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0f7bb196-2abb-5816-84f1-c43b1b3de210', 1, 'nānga', null, 'we', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0f7bb196-2abb-5816-84f1-c43b1b3de210', 2, 'anga', null, 'there', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0f7bb196-2abb-5816-84f1-c43b1b3de210', 3, 'pōgala', null, 'didn''t go', 'pōga (go) + -la (not)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7eaca114-820a-592b-8094-1a72aa43e72a', 1, 'rājā', null, 'Raja (a name)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7eaca114-820a-592b-8094-1a72aa43e72a', 2, 'nēttu', null, 'yesterday', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7eaca114-820a-592b-8094-1a72aa43e72a', 3, 'rāttiri', null, 'night', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7eaca114-820a-592b-8094-1a72aa43e72a', 4, 'sāppiDala', null, 'didn''t eat', 'sāppiDa (eat) + -la (not)', array[]::text[]);
+
+-- ta level 2, unit likes
+insert into public.units (level_id, position, slug, title)
+  select l.id, 3, 'likes', 'What I like' from public.levels l
+   where l.language_code = 'ta' and l.number = 2
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'likes') is null then raise exception 'unit likes (level 2, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'likes'), 1, 'do-you-like', 'Do you like it?')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('6f550cdc-ae8e-54e8-a315-694461682392', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'likes') and le.slug = 'do-you-like'), 1,
+    'ungaLukku kāppi piDikkumā?', 'உங்களுக்கு காப்பி பிடிக்குமா?', 'Do you like coffee?', 'Same frame as vēNum and teriyum: "to you, is coffee liked?". The person who likes takes ungaLukku / enakku (to you / to me). piDikkum (is liked) + ā (question).', null,
+    'colloquial', 'respectful', null, 'source_checked', 'Schiffman · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('9af39f47-0455-52ba-a61d-0d9fcdf0aafb', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'likes') and le.slug = 'do-you-like'), 2,
+    'āmā, kāppi piDikkum', 'ஆமா, காப்பி பிடிக்கும்', 'Yes, I like coffee', 'The answer drops enakku: it''s clear who you mean. Thing + piDikkum.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Schiffman · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('c58592f0-66a9-533c-bb6a-54a28b387b58', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'likes') and le.slug = 'do-you-like'), 3,
+    'enakku Tī piDikkādu', 'எனக்கு டீ பிடிக்காது', 'I don''t like tea', 'piDikkādu, "isn''t liked". The same -ādu as in teriyādu (I don''t know) from Level 1: piDikkum / piDikkādu, teriyum / teriyādu.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Schiffman · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('ad31a9ee-4210-584c-8d37-e444135152d2', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'likes') and le.slug = 'do-you-like'), 4,
+    'enakku pāl romba piDikkum', 'எனக்கு பால் ரொம்ப பிடிக்கும்', 'I really like milk', 'romba (very) goes just before the word it boosts, as in romba nandri.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Schiffman · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('0bf722b7-6a30-5de8-ba28-cc4bf4e1fc26', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'likes') and le.slug = 'do-you-like'), 5,
+    'ungaLukku inda paDam piDikkudā?', 'உங்களுக்கு இந்த படம் பிடிக்குதா?', 'Are you enjoying this film? (Do you like it?)', 'piDikkudu is "liking it right now", for something in front of you. piDikkum is "liking it in general". inda is "this" before a noun (idu stands alone).', null,
+    'colloquial', 'respectful', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('6f550cdc-ae8e-54e8-a315-694461682392', '9af39f47-0455-52ba-a61d-0d9fcdf0aafb', 'c58592f0-66a9-533c-bb6a-54a28b387b58', 'ad31a9ee-4210-584c-8d37-e444135152d2', '0bf722b7-6a30-5de8-ba28-cc4bf4e1fc26');
+delete from public.sentence_variants where sentence_id in ('6f550cdc-ae8e-54e8-a315-694461682392', '9af39f47-0455-52ba-a61d-0d9fcdf0aafb', 'c58592f0-66a9-533c-bb6a-54a28b387b58', 'ad31a9ee-4210-584c-8d37-e444135152d2', '0bf722b7-6a30-5de8-ba28-cc4bf4e1fc26');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('6f550cdc-ae8e-54e8-a315-694461682392', 1, 'ungaLukku', null, 'to you (respectful)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('6f550cdc-ae8e-54e8-a315-694461682392', 2, 'kāppi', null, 'coffee', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('6f550cdc-ae8e-54e8-a315-694461682392', 3, 'piDikkumā', null, 'is it liked?', 'piDikkum (is liked) + -ā (question)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('9af39f47-0455-52ba-a61d-0d9fcdf0aafb', 1, 'āmā', null, 'yes', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('9af39f47-0455-52ba-a61d-0d9fcdf0aafb', 2, 'kāppi', null, 'coffee', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('9af39f47-0455-52ba-a61d-0d9fcdf0aafb', 3, 'piDikkum', null, 'is liked', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c58592f0-66a9-533c-bb6a-54a28b387b58', 1, 'enakku', null, 'to me', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c58592f0-66a9-533c-bb6a-54a28b387b58', 2, 'Tī', null, 'tea', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c58592f0-66a9-533c-bb6a-54a28b387b58', 3, 'piDikkādu', null, 'isn''t liked', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('ad31a9ee-4210-584c-8d37-e444135152d2', 1, 'enakku', null, 'to me', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('ad31a9ee-4210-584c-8d37-e444135152d2', 2, 'pāl', null, 'milk', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('ad31a9ee-4210-584c-8d37-e444135152d2', 3, 'romba', null, 'very, a lot', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('ad31a9ee-4210-584c-8d37-e444135152d2', 4, 'piDikkum', null, 'is liked', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0bf722b7-6a30-5de8-ba28-cc4bf4e1fc26', 1, 'ungaLukku', null, 'to you (respectful)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0bf722b7-6a30-5de8-ba28-cc4bf4e1fc26', 2, 'inda', null, 'this', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0bf722b7-6a30-5de8-ba28-cc4bf4e1fc26', 3, 'paDam', null, 'film', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0bf722b7-6a30-5de8-ba28-cc4bf4e1fc26', 4, 'piDikkudā', null, 'is it liked (now)?', 'piDikkudu (is being liked) + -ā (question)', array[]::text[]);
+
+-- ta level 2, unit family
+insert into public.units (level_id, position, slug, title)
+  select l.id, 4, 'family', 'My family' from public.levels l
+   where l.language_code = 'ta' and l.number = 2
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'family') is null then raise exception 'unit family (level 2, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'family'), 1, 'this-is-my-mother', 'This is my mother')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'family'), 2, 'how-are-your-parents', 'How are your parents?')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('58f8c551-eadf-5269-a662-1462c471de61', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'family') and le.slug = 'this-is-my-mother'), 1,
+    'ivanga en ammā', 'இவங்க என் அம்மா', 'This is my mother', 'The introduction frame from Level 1: ivanga (this person, respectful) + en (my) + who. ivanga is the spoken plural-respect form, like ivaru; use one of them, not idu, for family.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'Preply-family · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('bbb2c24f-7b15-5dc3-aa40-550338d03fcf', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'family') and le.slug = 'this-is-my-mother'), 2,
+    'en appā', 'என் அப்பா', 'My father', 'ammā and appā, easy to remember as a pair. You will also hear enga appā (our father) for your own family.', null,
+    'neutral', 'neutral', null, 'source_checked', 'MSU · Preply-family')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('19c9401c-83b6-5017-8b4e-bfdabdedef05', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'family') and le.slug = 'this-is-my-mother'), 3,
+    'avaru en aNNan', 'அவரு என் அண்ணன்', 'That is my elder brother', 'ivaru en aNNan from Level 1, with avaru (that person) for someone over there. Strangers also call a man aNNā as a friendly "brother", e.g. an auto driver.', 'The NN is made with the tongue curled back.',
+    'colloquial', 'respectful', null, 'source_checked', 'Preply-family · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('bd0bf7aa-9e50-5009-b7af-3adc633e53f5', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'family') and le.slug = 'this-is-my-mother'), 4,
+    'enakku oru tambi irukkān', 'எனக்கு ஒரு தம்பி இருக்கான்', 'I have a younger brother', '"To me, a younger brother is (there)". Having family uses enakku and iru (be), not a verb "have". irukkān is "he is", for a younger brother.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('052b6131-c2e9-518f-b334-f34e0e4d0d70', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'family') and le.slug = 'this-is-my-mother'), 5,
+    'en akkā', 'என் அக்கா', 'My elder sister', 'akkā is also a friendly, respectful way to address a woman a bit older than you, like a shopkeeper.', null,
+    'neutral', 'neutral', null, 'source_checked', 'MSU · Preply-family')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('59479d5f-073e-522c-8890-48db814fea7a', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'family') and le.slug = 'this-is-my-mother'), 6,
+    'enakku reNDu tangachchi irukkānga', 'எனக்கு ரெண்டு தங்கச்சி இருக்காங்க', 'I have two younger sisters', 'Older sister akkā, younger sister tangachchi (books: tangai). Two of them, so irukkānga (they are). Four words, two pairs: aNNan / tambi, akkā / tangachchi.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('4fe5f574-c4cd-5e1b-bab0-d8204e9e3c7d', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'family') and le.slug = 'how-are-your-parents'), 1,
+    'unga appā ammā eppaDi irukkānga?', 'உங்க அப்பா அம்மா எப்படி இருக்காங்க?', 'How are your parents?', 'eppaDi irukkīnga (how are you) changes its ending for "they": -ānga. eppaDi irukkānga? asks after anyone you speak of respectfully. A very common, warm question.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'Sublearn · UChicago · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('53a06337-c765-5b07-b76f-f21f73be0033', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'family') and le.slug = 'how-are-your-parents'), 2,
+    'avanga nallā irukkānga', 'அவங்க நல்லா இருக்காங்க', 'They''re fine', 'nallā irukkēn (I''m fine) with the "they" ending: nallā irukkānga. Same stem, new ending: the ending always tells you who.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'UChicago · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('ffea589d-4d5d-504a-a1cd-4c1e2ac3e761', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'family') and le.slug = 'how-are-your-parents'), 3,
+    'tāttā', 'தாத்தா', 'Grandfather', 'tāttā and pāTTi, grandfather and grandmother. Both have a long double consonant in the middle.', null,
+    'neutral', 'neutral', null, 'source_checked', 'MSU · Preply-family')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('cd1d2ce6-e03f-5ef6-8358-7930fb8f297b', 'ta', null, null,
+    'pāTTi', 'பாட்டி', 'Grandmother', 'pāTTi, the female pair of tāttā.', null,
+    'neutral', 'neutral', null, 'source_checked', 'MSU · Preply-family')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('58f8c551-eadf-5269-a662-1462c471de61', 'bbb2c24f-7b15-5dc3-aa40-550338d03fcf', '19c9401c-83b6-5017-8b4e-bfdabdedef05', 'bd0bf7aa-9e50-5009-b7af-3adc633e53f5', '052b6131-c2e9-518f-b334-f34e0e4d0d70', '59479d5f-073e-522c-8890-48db814fea7a', '4fe5f574-c4cd-5e1b-bab0-d8204e9e3c7d', '53a06337-c765-5b07-b76f-f21f73be0033', 'ffea589d-4d5d-504a-a1cd-4c1e2ac3e761', 'cd1d2ce6-e03f-5ef6-8358-7930fb8f297b');
+delete from public.sentence_variants where sentence_id in ('58f8c551-eadf-5269-a662-1462c471de61', 'bbb2c24f-7b15-5dc3-aa40-550338d03fcf', '19c9401c-83b6-5017-8b4e-bfdabdedef05', 'bd0bf7aa-9e50-5009-b7af-3adc633e53f5', '052b6131-c2e9-518f-b334-f34e0e4d0d70', '59479d5f-073e-522c-8890-48db814fea7a', '4fe5f574-c4cd-5e1b-bab0-d8204e9e3c7d', '53a06337-c765-5b07-b76f-f21f73be0033', 'ffea589d-4d5d-504a-a1cd-4c1e2ac3e761', 'cd1d2ce6-e03f-5ef6-8358-7930fb8f297b');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('58f8c551-eadf-5269-a662-1462c471de61', 1, 'ivanga', null, 'this person (respectful)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('58f8c551-eadf-5269-a662-1462c471de61', 2, 'en', null, 'my', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('58f8c551-eadf-5269-a662-1462c471de61', 3, 'ammā', null, 'mother', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('bbb2c24f-7b15-5dc3-aa40-550338d03fcf', 1, 'en', null, 'my', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('bbb2c24f-7b15-5dc3-aa40-550338d03fcf', 2, 'appā', null, 'father', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('19c9401c-83b6-5017-8b4e-bfdabdedef05', 1, 'avaru', null, 'that person (respectful)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('19c9401c-83b6-5017-8b4e-bfdabdedef05', 2, 'en', null, 'my', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('19c9401c-83b6-5017-8b4e-bfdabdedef05', 3, 'aNNan', null, 'elder brother', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('bd0bf7aa-9e50-5009-b7af-3adc633e53f5', 1, 'enakku', null, 'to me', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('bd0bf7aa-9e50-5009-b7af-3adc633e53f5', 2, 'oru', null, 'one, a', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('bd0bf7aa-9e50-5009-b7af-3adc633e53f5', 3, 'tambi', null, 'younger brother', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('bd0bf7aa-9e50-5009-b7af-3adc633e53f5', 4, 'irukkān', null, 'he is (there)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('052b6131-c2e9-518f-b334-f34e0e4d0d70', 1, 'en', null, 'my', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('052b6131-c2e9-518f-b334-f34e0e4d0d70', 2, 'akkā', null, 'elder sister', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('59479d5f-073e-522c-8890-48db814fea7a', 1, 'enakku', null, 'to me', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('59479d5f-073e-522c-8890-48db814fea7a', 2, 'reNDu', null, 'two', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('59479d5f-073e-522c-8890-48db814fea7a', 3, 'tangachchi', null, 'younger sister', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('59479d5f-073e-522c-8890-48db814fea7a', 4, 'irukkānga', null, 'they are (there)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('4fe5f574-c4cd-5e1b-bab0-d8204e9e3c7d', 1, 'unga', null, 'your (respectful)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('4fe5f574-c4cd-5e1b-bab0-d8204e9e3c7d', 2, 'appā ammā', null, 'father and mother, parents', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('4fe5f574-c4cd-5e1b-bab0-d8204e9e3c7d', 3, 'eppaDi', null, 'how', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('4fe5f574-c4cd-5e1b-bab0-d8204e9e3c7d', 4, 'irukkānga', null, 'are they', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('53a06337-c765-5b07-b76f-f21f73be0033', 1, 'avanga', null, 'they', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('53a06337-c765-5b07-b76f-f21f73be0033', 2, 'nallā', null, 'well', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('53a06337-c765-5b07-b76f-f21f73be0033', 3, 'irukkānga', null, 'they are', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('ffea589d-4d5d-504a-a1cd-4c1e2ac3e761', 1, 'tāttā', null, 'grandfather', null, array[]::text[]);
+insert into public.sentence_variants (sentence_id, variant_sentence_id, relation)
+  values ('ffea589d-4d5d-504a-a1cd-4c1e2ac3e761', 'cd1d2ce6-e03f-5ef6-8358-7930fb8f297b', 'alternative');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('cd1d2ce6-e03f-5ef6-8358-7930fb8f297b', 1, 'pāTTi', null, 'grandmother', null, array[]::text[]);
+
+-- ta level 2, unit languages
+insert into public.units (level_id, position, slug, title)
+  select l.id, 5, 'languages', 'Languages: I can speak a little' from public.levels l
+   where l.language_code = 'ta' and l.number = 2
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'languages') is null then raise exception 'unit languages (level 2, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'languages'), 1, 'a-little-tamil', 'I speak a little Tamil')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'languages'), 2, 'known-not-known', 'Do you know Hindi?')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('5266bc53-d9a8-5c05-a934-6f2aff7708e1', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'languages') and le.slug = 'a-little-tamil'), 1,
+    'āmā, konjam teriyum', 'ஆமா, கொஞ்சம் தெரியும்', 'Yes, I know a little', 'The answer to tamizh teriyumā? from Level 1. "Yes, a little is known": no enakku needed, it''s clear who you mean. teriyum (is known) vs teriyādu (isn''t known): one switch.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Schiffman-L4 · Schiffman')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('b25075f1-31bf-5571-9d3a-6323e9e89e6d', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'languages') and le.slug = 'a-little-tamil'), 2,
+    'nān konjam tamizh pēsuvēn', 'நான் கொஞ்சம் தமிழ் பேசுவேன்', 'I (can) speak a little Tamil', 'pēsuvēn is "I speak" as a habit: pēsu (speak) + -v- + -ēn (I). This form says what you usually do or can do, so it sounds modest and friendly. Books say pēsugirēn.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Ling · UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('5c592ac3-91f0-5275-824d-83748eb0740d', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'languages') and le.slug = 'a-little-tamil'), 3,
+    'enakku tamizh nallā teriyādu', 'எனக்கு தமிழ் நல்லா தெரியாது', 'I don''t know Tamil well', 'nallā (well) softens the no: "not known well" sounds less final than plain teriyādu, and invites people to keep trying with you.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('65bddb69-08a7-5da8-a015-8fa9022c7dfb', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'languages') and le.slug = 'known-not-known'), 1,
+    'enakku ingilīsh teriyum', 'எனக்கு இங்கிலீஷ் தெரியும்', 'I know English', 'enakku teriyum (I know) from Level 1, with the language in the middle. The answer to ungaLukku ingilīsh teriyumā?', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Schiffman-L4 · Schiffman')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('fd637aa6-510a-54da-8717-1a7e2b902732', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'languages') and le.slug = 'known-not-known'), 2,
+    'hindi teriyumā?', 'ஹிந்தி தெரியுமா?', 'Do you know Hindi?', 'Swap in any language: hindi, telungu, kannaDam. A useful question in Chennai when your Tamil runs out.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Schiffman-L4 · Schiffman')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('5266bc53-d9a8-5c05-a934-6f2aff7708e1', 'b25075f1-31bf-5571-9d3a-6323e9e89e6d', '5c592ac3-91f0-5275-824d-83748eb0740d', '65bddb69-08a7-5da8-a015-8fa9022c7dfb', 'fd637aa6-510a-54da-8717-1a7e2b902732');
+delete from public.sentence_variants where sentence_id in ('5266bc53-d9a8-5c05-a934-6f2aff7708e1', 'b25075f1-31bf-5571-9d3a-6323e9e89e6d', '5c592ac3-91f0-5275-824d-83748eb0740d', '65bddb69-08a7-5da8-a015-8fa9022c7dfb', 'fd637aa6-510a-54da-8717-1a7e2b902732');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5266bc53-d9a8-5c05-a934-6f2aff7708e1', 1, 'āmā', null, 'yes', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5266bc53-d9a8-5c05-a934-6f2aff7708e1', 2, 'konjam', null, 'a little', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5266bc53-d9a8-5c05-a934-6f2aff7708e1', 3, 'teriyum', null, 'is known', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('b25075f1-31bf-5571-9d3a-6323e9e89e6d', 1, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('b25075f1-31bf-5571-9d3a-6323e9e89e6d', 2, 'konjam', null, 'a little', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('b25075f1-31bf-5571-9d3a-6323e9e89e6d', 3, 'tamizh', null, 'Tamil', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('b25075f1-31bf-5571-9d3a-6323e9e89e6d', 4, 'pēsuvēn', null, 'I speak (usually, can)', 'pēsu (speak) + -v- + -ēn (I)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5c592ac3-91f0-5275-824d-83748eb0740d', 1, 'enakku', null, 'to me', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5c592ac3-91f0-5275-824d-83748eb0740d', 2, 'tamizh', null, 'Tamil', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5c592ac3-91f0-5275-824d-83748eb0740d', 3, 'nallā', null, 'well', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5c592ac3-91f0-5275-824d-83748eb0740d', 4, 'teriyādu', null, 'isn''t known', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('65bddb69-08a7-5da8-a015-8fa9022c7dfb', 1, 'enakku', null, 'to me', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('65bddb69-08a7-5da8-a015-8fa9022c7dfb', 2, 'ingilīsh', null, 'English', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('65bddb69-08a7-5da8-a015-8fa9022c7dfb', 3, 'teriyum', null, 'is known', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('fd637aa6-510a-54da-8717-1a7e2b902732', 1, 'hindi', null, 'Hindi', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('fd637aa6-510a-54da-8717-1a7e2b902732', 2, 'teriyumā', null, 'is it known?', 'teriyum + -ā (question)', array[]::text[]);
+
+-- ta level 2, unit directions
+insert into public.units (level_id, position, slug, title)
+  select l.id, 6, 'directions', 'Left, right, near, far: directions' from public.levels l
+   where l.language_code = 'ta' and l.number = 2
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'directions') is null then raise exception 'unit directions (level 2, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'directions'), 1, 'left-right', 'Go straight, turn right')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'directions'), 2, 'near-far', 'Is it near? Is it far?')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('e4d20dfa-8641-5545-82a8-63e12237c032', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'directions') and le.slug = 'left-right'), 1,
+    'nērā pōnga', 'நேரா போங்க', 'Go straight, please', 'nērā is "straight" (books: nērāga), and pōnga is the polite "go" from Level 1. The first thing an auto driver needs to hear.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'LiveChennai-dir')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('49e60471-9a42-585d-b54f-d53499ab6c3a', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'directions') and le.slug = 'left-right'), 2,
+    'valadu pakkam tirumbunga', 'வலது பக்கம் திரும்புங்க', 'Turn right, please', 'valadu is right, iDadu is left, and pakkam means "side". Picture the words as "right-side, turn". tirumbunga is tirumbu (turn) + -nga (polite), like pōnga.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'LiveChennai-dir · Preply-dir')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('f158720a-79d1-53a3-9207-652034abfcdf', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'directions') and le.slug = 'left-right'), 3,
+    'iDadu pakkam tirumbunga', 'இடது பக்கம் திரும்புங்க', 'Turn left, please', 'iDadu (left) + pakkam (side). Many people simply say lefT and raiT.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'LiveChennai-dir · Preply-dir')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('9769cae3-d2ab-5a01-a652-ed68188bbe39', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'directions') and le.slug = 'left-right'), 4,
+    'inda vazhi sariyā?', 'இந்த வழி சரியா?', 'Is this the right way?', 'inda (this) + vazhi (way, road) + sariyā (right?). sari is the "okay" from Level 1, with the question ā.', 'The zh in vazhi is the same curled-back sound as in tamizh.',
+    'colloquial', 'neutral', null, 'source_checked', 'LiveChennai-dir')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('015c01ab-8b9e-56ea-ad2c-1f6dffe49767', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'directions') and le.slug = 'near-far'), 1,
+    'kaDai pakkattula irukku', 'கடை பக்கத்துல இருக்கு', 'The shop is nearby', 'pakkattula is "at the side", so "nearby". The irukku you know, with a place word: it''s near.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Sublearn')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('8d8bb6d9-4492-5624-a5f3-89c8e4dbfbbd', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'directions') and le.slug = 'near-far'), 2,
+    'romba dūramā?', 'ரொம்ப தூரமா?', 'Is it very far?', 'dūram (far, distance) with romba (very) and the question ā. A typical answer is pakkattuladān (just nearby).', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Sublearn')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('0a1dac28-b718-53f3-a0ff-f519530350af', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'directions') and le.slug = 'near-far'), 3,
+    'evvaLavu dūram?', 'எவ்வளவு தூரம்?', 'How far is it?', 'evvaLavu (how much) from Level 1 also asks distance.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'LiveChennai-dir · Preply-dir')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('54040f4e-d356-5600-ae1f-ac01f705a865', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'directions') and le.slug = 'near-far'), 4,
+    'naDandu pōgalāmā?', 'நடந்து போகலாமா?', 'Can I walk there?', 'naDandu (walking, on foot) + pōgalāmā (may one go?). -lām is "may" or "let''s", as in appuram pākkalām; with ā it asks.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'LiveChennai-dir')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('271b179b-46cc-526d-848b-ecf7bbe13c95', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'directions') and le.slug = 'near-far'), 5,
+    'bas sTāND enga irukku?', 'பஸ் ஸ்டாண்ட் எங்க இருக்கு?', 'Where is the bus stand?', 'The place (in English), then enga irukku? from Level 1. Swap in any place: rayilvē sTēshan, hāspiTal.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'LiveChennai-dir')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('e4d20dfa-8641-5545-82a8-63e12237c032', '49e60471-9a42-585d-b54f-d53499ab6c3a', 'f158720a-79d1-53a3-9207-652034abfcdf', '9769cae3-d2ab-5a01-a652-ed68188bbe39', '015c01ab-8b9e-56ea-ad2c-1f6dffe49767', '8d8bb6d9-4492-5624-a5f3-89c8e4dbfbbd', '0a1dac28-b718-53f3-a0ff-f519530350af', '54040f4e-d356-5600-ae1f-ac01f705a865', '271b179b-46cc-526d-848b-ecf7bbe13c95');
+delete from public.sentence_variants where sentence_id in ('e4d20dfa-8641-5545-82a8-63e12237c032', '49e60471-9a42-585d-b54f-d53499ab6c3a', 'f158720a-79d1-53a3-9207-652034abfcdf', '9769cae3-d2ab-5a01-a652-ed68188bbe39', '015c01ab-8b9e-56ea-ad2c-1f6dffe49767', '8d8bb6d9-4492-5624-a5f3-89c8e4dbfbbd', '0a1dac28-b718-53f3-a0ff-f519530350af', '54040f4e-d356-5600-ae1f-ac01f705a865', '271b179b-46cc-526d-848b-ecf7bbe13c95');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('e4d20dfa-8641-5545-82a8-63e12237c032', 1, 'nērā', null, 'straight', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('e4d20dfa-8641-5545-82a8-63e12237c032', 2, 'pōnga', null, 'go (polite)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('49e60471-9a42-585d-b54f-d53499ab6c3a', 1, 'valadu', null, 'right', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('49e60471-9a42-585d-b54f-d53499ab6c3a', 2, 'pakkam', null, 'side', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('49e60471-9a42-585d-b54f-d53499ab6c3a', 3, 'tirumbunga', null, 'please turn', 'tirumbu (turn) + -nga (polite)', array[]::text[]);
+insert into public.sentence_variants (sentence_id, variant_sentence_id, relation)
+  values ('49e60471-9a42-585d-b54f-d53499ab6c3a', 'f158720a-79d1-53a3-9207-652034abfcdf', 'alternative');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('f158720a-79d1-53a3-9207-652034abfcdf', 1, 'iDadu', null, 'left', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('f158720a-79d1-53a3-9207-652034abfcdf', 2, 'pakkam', null, 'side', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('f158720a-79d1-53a3-9207-652034abfcdf', 3, 'tirumbunga', null, 'please turn', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('9769cae3-d2ab-5a01-a652-ed68188bbe39', 1, 'inda', null, 'this', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('9769cae3-d2ab-5a01-a652-ed68188bbe39', 2, 'vazhi', null, 'way, road', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('9769cae3-d2ab-5a01-a652-ed68188bbe39', 3, 'sariyā', null, 'right?, correct?', 'sari (right) + -ā (question)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('015c01ab-8b9e-56ea-ad2c-1f6dffe49767', 1, 'kaDai', null, 'shop', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('015c01ab-8b9e-56ea-ad2c-1f6dffe49767', 2, 'pakkattula', null, 'nearby', 'pakkam (side) + -la (at)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('015c01ab-8b9e-56ea-ad2c-1f6dffe49767', 3, 'irukku', null, 'is', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('8d8bb6d9-4492-5624-a5f3-89c8e4dbfbbd', 1, 'romba', null, 'very', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('8d8bb6d9-4492-5624-a5f3-89c8e4dbfbbd', 2, 'dūramā', null, 'far?', 'dūram (far) + -ā (question)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0a1dac28-b718-53f3-a0ff-f519530350af', 1, 'evvaLavu', null, 'how much', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0a1dac28-b718-53f3-a0ff-f519530350af', 2, 'dūram', null, 'distance, far', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('54040f4e-d356-5600-ae1f-ac01f705a865', 1, 'naDandu', null, 'on foot, walking', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('54040f4e-d356-5600-ae1f-ac01f705a865', 2, 'pōgalāmā', null, 'can one go?', 'pōga (go) + -lām (may) + -ā (question)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('271b179b-46cc-526d-848b-ecf7bbe13c95', 1, 'bas', null, 'bus (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('271b179b-46cc-526d-848b-ecf7bbe13c95', 2, 'sTāND', null, 'stand (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('271b179b-46cc-526d-848b-ecf7bbe13c95', 3, 'enga', null, 'where', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('271b179b-46cc-526d-848b-ecf7bbe13c95', 4, 'irukku', null, 'is', null, array[]::text[]);
+
+-- ta level 2, unit have-to
+insert into public.units (level_id, position, slug, title)
+  select l.id, 7, 'have-to', 'I have to; please don''t' from public.levels l
+   where l.language_code = 'ta' and l.number = 2
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'have-to') is null then raise exception 'unit have-to (level 2, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'have-to'), 1, 'i-have-to', 'I have to go')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'have-to'), 2, 'please-dont', 'Please don''t')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('c6fb109d-bf7a-59be-9412-a4af0dabfb86', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'have-to') and le.slug = 'i-have-to'), 1,
+    'nān pōgaNum', 'நான் போகணும்', 'I have to go', 'The verb + aNum = "have to". It''s the vēNum you know (wanted) joined to a verb: pōga + vēNum → pōgaNum. A polite way to leave a conversation.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago · Schiffman · Ling')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('87e8b0a8-5f7f-50a6-9388-98b6d57e43dd', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'have-to') and le.slug = 'i-have-to'), 2,
+    'nān āfīsukku pōgaNum', 'நான் ஆபீஸுக்கு போகணும்', 'I have to go to the office', 'Place + kku (to), then pōgaNum. Swap the place for vīTTukku (home).', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago · Ling')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('cae671f2-2f14-5e11-b477-6978be9d6a89', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'have-to') and le.slug = 'i-have-to'), 3,
+    'nān paDikkaNum', 'நான் படிக்கணும்', 'I have to study / read', 'paDi (study, read) → paDikka + Num. Any verb works the same way.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('991c1864-d29c-506b-8c47-d78c221bf620', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'have-to') and le.slug = 'please-dont'), 1,
+    'pōgādīnga', 'போகாதீங்க', 'Please don''t go', 'pōga + ādīnga (please don''t) flips pōnga (please go). ādīnga is the polite form; ādē is casual, for friends and children: pōgādē.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'Schiffman · UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('fd5bbfb9-3647-5a5d-b503-9cce67c99856', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 2 and u.slug = 'have-to') and le.slug = 'please-dont'), 2,
+    'inga tūngādīnga', 'இங்க தூங்காதீங்க', 'Please don''t sleep here', 'tūngu (sleep) + ādīnga. Put the place first: inga (here), the same inga as in inga niruttunga.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'Schiffman')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('c6fb109d-bf7a-59be-9412-a4af0dabfb86', '87e8b0a8-5f7f-50a6-9388-98b6d57e43dd', 'cae671f2-2f14-5e11-b477-6978be9d6a89', '991c1864-d29c-506b-8c47-d78c221bf620', 'fd5bbfb9-3647-5a5d-b503-9cce67c99856');
+delete from public.sentence_variants where sentence_id in ('c6fb109d-bf7a-59be-9412-a4af0dabfb86', '87e8b0a8-5f7f-50a6-9388-98b6d57e43dd', 'cae671f2-2f14-5e11-b477-6978be9d6a89', '991c1864-d29c-506b-8c47-d78c221bf620', 'fd5bbfb9-3647-5a5d-b503-9cce67c99856');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c6fb109d-bf7a-59be-9412-a4af0dabfb86', 1, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c6fb109d-bf7a-59be-9412-a4af0dabfb86', 2, 'pōgaNum', null, 'have to go', 'pōga (go) + -Num (must, from vēNum)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('87e8b0a8-5f7f-50a6-9388-98b6d57e43dd', 1, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('87e8b0a8-5f7f-50a6-9388-98b6d57e43dd', 2, 'āfīsukku', null, 'to the office', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('87e8b0a8-5f7f-50a6-9388-98b6d57e43dd', 3, 'pōgaNum', null, 'have to go', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('cae671f2-2f14-5e11-b477-6978be9d6a89', 1, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('cae671f2-2f14-5e11-b477-6978be9d6a89', 2, 'paDikkaNum', null, 'have to study', 'paDikka (study) + -Num (must)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('991c1864-d29c-506b-8c47-d78c221bf620', 1, 'pōgādīnga', null, 'please don''t go', 'pōga (go) + -ādīnga (don''t, polite)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('fd5bbfb9-3647-5a5d-b503-9cce67c99856', 1, 'inga', null, 'here', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('fd5bbfb9-3647-5a5d-b503-9cce67c99856', 2, 'tūngādīnga', null, 'please don''t sleep', 'tūnga (sleep) + -ādīnga (don''t, polite)', array[]::text[]);
+
+-- ta level 3, unit describing
+insert into public.units (level_id, position, slug, title)
+  select l.id, 1, 'describing', 'Big, new, hot, tasty: describing things' from public.levels l
+   where l.language_code = 'ta' and l.number = 3
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'describing') is null then raise exception 'unit describing (level 3, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'describing'), 1, 'big-small-new-old', 'Big, small, new, nice')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'describing'), 2, 'taste-and-temperature', 'Tasty, hot, spicy, cold')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('0a4c39ac-86df-5708-b256-12584a1e42f9', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'describing') and le.slug = 'big-small-new-old'), 1,
+    'inda periya vīDu', 'இந்த பெரிய வீடு', 'This big house', 'Describing words go before the thing, as in English, and never change their ending: periya (big) vīDu (house). inda is "this" in front of a noun; on its own it is idu, as in idu enna? from Level 1.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Preply · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('7bba2cc0-774a-5fdc-b41f-7bb3e72781bb', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'describing') and le.slug = 'big-small-new-old'), 2,
+    'pakkattu chinna kaDai', 'பக்கத்து சின்ன கடை', 'The small shop next door', 'chinna is small, the everyday word (books: siriya). pakkattu, "of the side", means next door or nearby: you met it in Level 1''s romba pakkattulēdān irukku.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago · Preply')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('f714bf94-2fd6-51a8-8e87-a275f5e10754', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'describing') and le.slug = 'big-small-new-old'), 3,
+    'pudu vīDu', 'புது வீடு', 'A new house', 'pudu is new; its partner is pazhaya (old): pazhaya vīDu, an old house. Books say pudiya, but you will hear pudu everywhere.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Preply · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('6a227da4-eea6-5c07-893d-3d2e63d6e291', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'describing') and le.slug = 'big-small-new-old'), 4,
+    'idu romba nallā irukku', 'இது ரொம்ப நல்லா இருக்கு', 'This is really nice', 'The frame for describing anything: thing + romba (very) + describing word with -ā + irukku (is). nallā is nalla (good) with -ā, the same word as in nallā irukkēn (I''m fine). It works for food, clothes, a film or a flat.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago · iLearnTamil · Preply')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('a958e59e-1017-5034-a79f-c9ff4d67ad78', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'describing') and le.slug = 'taste-and-temperature'), 1,
+    'inda kāppi rusiyā irukku', 'இந்த காப்பி ருசியா இருக்கு', 'This coffee is tasty', 'rusi is taste; rusiyā irukku is "is tasty". The same -ā + irukku frame as nallā irukku.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('a9367bf2-d459-5c7e-b8eb-fa23368f184b', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'describing') and le.slug = 'taste-and-temperature'), 2,
+    'kāppi romba sūDā irukku', 'காப்பி ரொம்ப சூடா இருக்கு', 'The coffee is very hot', 'sūDu is heat; sūDā irukku, "is hot", for food and drinks. Swap in other words the same way: kāramā (spicy), rusiyā (tasty).', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago · Preply')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('73490b09-cdcd-5ddb-ae4d-bc0a0d6132fa', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'describing') and le.slug = 'taste-and-temperature'), 3,
+    'sāmbār kāramā irukkā?', 'சாம்பார் காரமா இருக்கா?', 'Is the sambar spicy?', 'kāram is the chilli heat; kāramā irukku is "is spicy". Add the question ā to irukku, as in Level 1''s taNNi irukkā?', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLearnTamil · UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('7a6834cd-dd3e-5d75-af19-ec0a24f3e6f4', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'describing') and le.slug = 'taste-and-temperature'), 4,
+    'inda arai romba kuLirudu', 'இந்த அறை ரொம்ப குளிருது', 'This room is very cold', 'Some describing is done with a verb: kuLirudu, "it is being cold", for a room, the AC or the weather. arai is a room; most people also say the English rūm.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('c736d819-c127-5d39-a0d9-632e38a6d006', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'describing') and le.slug = 'taste-and-temperature'), 5,
+    'sāppāDu kāramā irunduchchu', 'சாப்பாடு காரமா இருந்துச்சு', 'The food was spicy', 'For the past, irukku becomes irunduchchu, "it was". Chennai says irunduchchu; you will also hear irundudu, and books write irundadu. The -chchu ending is the same one as in enna āchchu? (what happened?).', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('0a4c39ac-86df-5708-b256-12584a1e42f9', '7bba2cc0-774a-5fdc-b41f-7bb3e72781bb', 'f714bf94-2fd6-51a8-8e87-a275f5e10754', '6a227da4-eea6-5c07-893d-3d2e63d6e291', 'a958e59e-1017-5034-a79f-c9ff4d67ad78', 'a9367bf2-d459-5c7e-b8eb-fa23368f184b', '73490b09-cdcd-5ddb-ae4d-bc0a0d6132fa', '7a6834cd-dd3e-5d75-af19-ec0a24f3e6f4', 'c736d819-c127-5d39-a0d9-632e38a6d006');
+delete from public.sentence_variants where sentence_id in ('0a4c39ac-86df-5708-b256-12584a1e42f9', '7bba2cc0-774a-5fdc-b41f-7bb3e72781bb', 'f714bf94-2fd6-51a8-8e87-a275f5e10754', '6a227da4-eea6-5c07-893d-3d2e63d6e291', 'a958e59e-1017-5034-a79f-c9ff4d67ad78', 'a9367bf2-d459-5c7e-b8eb-fa23368f184b', '73490b09-cdcd-5ddb-ae4d-bc0a0d6132fa', '7a6834cd-dd3e-5d75-af19-ec0a24f3e6f4', 'c736d819-c127-5d39-a0d9-632e38a6d006');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0a4c39ac-86df-5708-b256-12584a1e42f9', 1, 'inda', null, 'this (before a noun)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0a4c39ac-86df-5708-b256-12584a1e42f9', 2, 'periya', null, 'big', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0a4c39ac-86df-5708-b256-12584a1e42f9', 3, 'vīDu', null, 'house', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7bba2cc0-774a-5fdc-b41f-7bb3e72781bb', 1, 'pakkattu', null, 'next door, nearby', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7bba2cc0-774a-5fdc-b41f-7bb3e72781bb', 2, 'chinna', null, 'small', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7bba2cc0-774a-5fdc-b41f-7bb3e72781bb', 3, 'kaDai', null, 'shop', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('f714bf94-2fd6-51a8-8e87-a275f5e10754', 1, 'pudu', null, 'new', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('f714bf94-2fd6-51a8-8e87-a275f5e10754', 2, 'vīDu', null, 'house', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('6a227da4-eea6-5c07-893d-3d2e63d6e291', 1, 'idu', null, 'this', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('6a227da4-eea6-5c07-893d-3d2e63d6e291', 2, 'romba', null, 'very', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('6a227da4-eea6-5c07-893d-3d2e63d6e291', 3, 'nallā', null, 'good, well', 'nalla (good) + -ā (in a … way)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('6a227da4-eea6-5c07-893d-3d2e63d6e291', 4, 'irukku', null, 'is', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a958e59e-1017-5034-a79f-c9ff4d67ad78', 1, 'inda', null, 'this', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a958e59e-1017-5034-a79f-c9ff4d67ad78', 2, 'kāppi', null, 'coffee', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a958e59e-1017-5034-a79f-c9ff4d67ad78', 3, 'rusiyā', null, 'tasty', 'rusi (taste) + -ā', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a958e59e-1017-5034-a79f-c9ff4d67ad78', 4, 'irukku', null, 'is', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a9367bf2-d459-5c7e-b8eb-fa23368f184b', 1, 'kāppi', null, 'coffee', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a9367bf2-d459-5c7e-b8eb-fa23368f184b', 2, 'romba', null, 'very', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a9367bf2-d459-5c7e-b8eb-fa23368f184b', 3, 'sūDā', null, 'hot', 'sūDu (heat) + -ā', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a9367bf2-d459-5c7e-b8eb-fa23368f184b', 4, 'irukku', null, 'is', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('73490b09-cdcd-5ddb-ae4d-bc0a0d6132fa', 1, 'sāmbār', null, 'sambar', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('73490b09-cdcd-5ddb-ae4d-bc0a0d6132fa', 2, 'kāramā', null, 'spicy', 'kāram (chilli heat) + -ā', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('73490b09-cdcd-5ddb-ae4d-bc0a0d6132fa', 3, 'irukkā', null, 'is it?', 'irukku + -ā (question)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7a6834cd-dd3e-5d75-af19-ec0a24f3e6f4', 1, 'inda', null, 'this', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7a6834cd-dd3e-5d75-af19-ec0a24f3e6f4', 2, 'arai', null, 'room', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7a6834cd-dd3e-5d75-af19-ec0a24f3e6f4', 3, 'romba', null, 'very', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7a6834cd-dd3e-5d75-af19-ec0a24f3e6f4', 4, 'kuLirudu', null, 'it is cold', 'kuLir (be cold) + -udu (it does)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c736d819-c127-5d39-a0d9-632e38a6d006', 1, 'sāppāDu', null, 'food, meal', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c736d819-c127-5d39-a0d9-632e38a6d006', 2, 'kāramā', null, 'spicy', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c736d819-c127-5d39-a0d9-632e38a6d006', 3, 'irunduchchu', null, 'it was', 'irundu (was) + -chchu (it)', array[]::text[]);
+
+-- ta level 3, unit bargaining
+insert into public.units (level_id, position, slug, title)
+  select l.id, 2, 'bargaining', 'Too much! Bargaining' from public.levels l
+   where l.language_code = 'ta' and l.number = 3
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'bargaining') is null then raise exception 'unit bargaining (level 3, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'bargaining'), 1, 'thats-too-much', 'That''s too much')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'bargaining'), 2, 'make-a-deal', 'Make a deal')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('02dca5c8-4dfe-53d0-aeae-9941e61d8bd1', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'bargaining') and le.slug = 'thats-too-much'), 1,
+    'romba kāsTliyā irukku', 'ரொம்ப காஸ்ட்லியா இருக்கு', 'It''s very expensive', 'Chennai borrows the English "costly" and gives it the -ā + irukku frame you used for nallā irukku. A friendlier opener than Level 1''s vilai adigamā irukku.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'LiveChennai')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('a34a7d70-3d35-5159-8b8b-f7ee18e70294', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'bargaining') and le.slug = 'thats-too-much'), 2,
+    'kaDaisiyā evvaLavu?', 'கடைசியா எவ்வளவு?', 'What''s your final price?', 'kaDaisi is last; kaDaisiyā, "lastly", with evvaLavu (how much) from Level 1: "at the last, how much?".', null,
+    'colloquial', 'neutral', null, 'source_checked', 'LiveChennai')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('7715a701-ac7c-5689-bf02-79b5546d5b11', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'bargaining') and le.slug = 'thats-too-much'), 3,
+    'inda vilai tān', 'இந்த விலை தான்', 'This is the price (final, no less)', 'What the seller says when they will not go lower. tān puts weight on the word before it: "this very price". In quick speech vilai sounds like vila.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLearnTamil')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('1cca849b-60e7-5e0d-be3c-9d0af4ea9fd5', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'bargaining') and le.slug = 'make-a-deal'), 1,
+    'konjam kammi paNNunga', 'கொஞ்சம் கம்மி பண்ணுங்க', 'Bring it down a bit, please', 'kammi is less; paNNunga is "please do". The Chennai market version of Level 1''s konjam kuraiyunga.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'LiveChennai')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('dfd2181a-1df7-57ee-8742-12b63bc5d66f', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'bargaining') and le.slug = 'make-a-deal'), 2,
+    'konjam DiskavuNT paNNunga', 'கொஞ்சம் டிஸ்கவுண்ட் பண்ணுங்க', 'Give me a little discount, please', 'paNNunga turns an English word into a request: DiskavuNT paNNunga, "please do a discount". You will hear the same trick everywhere in Chennai.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'LiveChennai')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('db6f74b7-ffba-5ca7-b216-573c1ac1b625', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'bargaining') and le.slug = 'make-a-deal'), 3,
+    'nūru rūbā koraivā kuDunga', 'நூறு ரூபா கொறைவா குடுங்க', 'Give it for a hundred rupees less', 'koraivā is "less" (books: kuraivāga), with kuDunga (please give). Name your number: aimbadu rūbā koraivā, fifty less.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('18cac980-873f-5d2e-b79f-6295a2f06371', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'bargaining') and le.slug = 'make-a-deal'), 4,
+    'eranūrukku mēla kuDukka muDiyādu', 'எரநூறுக்கு மேல குடுக்க முடியாது', 'I can''t give more than two hundred', 'Your ceiling: number + -kku mēla (above) + kuDukka muDiyādu (can''t give). eranūru is how two hundred is said (books: irunūru). Calm and firm, then wait.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('02dca5c8-4dfe-53d0-aeae-9941e61d8bd1', 'a34a7d70-3d35-5159-8b8b-f7ee18e70294', '7715a701-ac7c-5689-bf02-79b5546d5b11', '1cca849b-60e7-5e0d-be3c-9d0af4ea9fd5', 'dfd2181a-1df7-57ee-8742-12b63bc5d66f', 'db6f74b7-ffba-5ca7-b216-573c1ac1b625', '18cac980-873f-5d2e-b79f-6295a2f06371');
+delete from public.sentence_variants where sentence_id in ('02dca5c8-4dfe-53d0-aeae-9941e61d8bd1', 'a34a7d70-3d35-5159-8b8b-f7ee18e70294', '7715a701-ac7c-5689-bf02-79b5546d5b11', '1cca849b-60e7-5e0d-be3c-9d0af4ea9fd5', 'dfd2181a-1df7-57ee-8742-12b63bc5d66f', 'db6f74b7-ffba-5ca7-b216-573c1ac1b625', '18cac980-873f-5d2e-b79f-6295a2f06371');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('02dca5c8-4dfe-53d0-aeae-9941e61d8bd1', 1, 'romba', null, 'very', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('02dca5c8-4dfe-53d0-aeae-9941e61d8bd1', 2, 'kāsTliyā', null, 'expensive', 'kāsTli (English "costly") + -ā', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('02dca5c8-4dfe-53d0-aeae-9941e61d8bd1', 3, 'irukku', null, 'is', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a34a7d70-3d35-5159-8b8b-f7ee18e70294', 1, 'kaDaisiyā', null, 'finally, at the last', 'kaDaisi (last) + -ā', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a34a7d70-3d35-5159-8b8b-f7ee18e70294', 2, 'evvaLavu', null, 'how much', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7715a701-ac7c-5689-bf02-79b5546d5b11', 1, 'inda', null, 'this', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7715a701-ac7c-5689-bf02-79b5546d5b11', 2, 'vilai', null, 'price', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7715a701-ac7c-5689-bf02-79b5546d5b11', 3, 'tān', null, 'only, this very (emphasis)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1cca849b-60e7-5e0d-be3c-9d0af4ea9fd5', 1, 'konjam', null, 'a little', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1cca849b-60e7-5e0d-be3c-9d0af4ea9fd5', 2, 'kammi', null, 'less', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1cca849b-60e7-5e0d-be3c-9d0af4ea9fd5', 3, 'paNNunga', null, 'please do', 'paNNu (do) + -nga (polite)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('dfd2181a-1df7-57ee-8742-12b63bc5d66f', 1, 'konjam', null, 'a little', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('dfd2181a-1df7-57ee-8742-12b63bc5d66f', 2, 'DiskavuNT', null, 'discount (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('dfd2181a-1df7-57ee-8742-12b63bc5d66f', 3, 'paNNunga', null, 'please do', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('db6f74b7-ffba-5ca7-b216-573c1ac1b625', 1, 'nūru', null, 'one hundred', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('db6f74b7-ffba-5ca7-b216-573c1ac1b625', 2, 'rūbā', null, 'rupees', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('db6f74b7-ffba-5ca7-b216-573c1ac1b625', 3, 'koraivā', null, 'less', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('db6f74b7-ffba-5ca7-b216-573c1ac1b625', 4, 'kuDunga', null, 'please give', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('18cac980-873f-5d2e-b79f-6295a2f06371', 1, 'eranūrukku', null, 'than two hundred', 'eranūru (200) + -kku (to)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('18cac980-873f-5d2e-b79f-6295a2f06371', 2, 'mēla', null, 'above, more than', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('18cac980-873f-5d2e-b79f-6295a2f06371', 3, 'kuDukka', null, 'to give', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('18cac980-873f-5d2e-b79f-6295a2f06371', 4, 'muDiyādu', null, 'can''t', null, array[]::text[]);
+
+-- ta level 3, unit market
+insert into public.units (level_id, position, slug, title)
+  select l.id, 3, 'market', 'Per kilo, half a kilo: at the market' from public.levels l
+   where l.language_code = 'ta' and l.number = 3
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'market') is null then raise exception 'unit market (level 3, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'market'), 1, 'per-kilo', 'How much a kilo?')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'market'), 2, 'paying', 'That''s enough. How much?')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('0dffdca2-a50d-5910-9d72-5bead6309d12', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'market') and le.slug = 'per-kilo'), 1,
+    'idu kilōkku evvaLavu?', 'இது கிலோக்கு எவ்வளவு?', 'How much is this per kilo?', 'kilōkku is "for a kilo": kilō + -kku, the same "to, for" ending as enakku. Vegetables in Chennai are priced by the kilo.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Preply')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('1284d73a-35d3-5176-9e46-7d7f54f7b537', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'market') and le.slug = 'per-kilo'), 2,
+    'kilō aruvadu ruvā', 'கிலோ அறுவது ருவா', 'Sixty rupees a kilo', 'The seller''s answer: kilō, then the price. aruvadu is sixty, and ruvā is how rūbāy (rupees) sounds at the market.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLearnTamil')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('6deb00c5-ec48-55fb-abe5-e33db95d27b2', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'market') and le.slug = 'per-kilo'), 3,
+    'arai kilō pōDunga', 'அரை கிலோ போடுங்க', 'Give me half a kilo, please', 'arai is half. At a stall you ask the seller to pōDunga, "please put", into the scale or the bag; kuDunga (please give) also works.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'iLearnTamil · Preply')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('5740e7ea-d3b2-55dc-8d64-b6b5f8c8d44b', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'market') and le.slug = 'paying'), 1,
+    'enakku oru kilō pōdum', 'எனக்கு ஒரு கிலோ போதும்', 'One kilo is enough for me', 'Level 1''s pōdum (enough) with enakku: "to me, one kilo is enough". Stops the seller adding more.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('37d612f0-59be-57ce-994b-a1412b0ff3e9', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'market') and le.slug = 'paying'), 2,
+    'evvaLavu āchchunga?', 'எவ்வளவு ஆச்சுங்க?', 'How much did it come to?', 'āchchu (it became) from Level 1''s enna āchchu?, here "how much has it become?". The -nga on the end makes it polite.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'iLearnTamil · UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('d83888ad-c4cd-5b22-be19-cc2d3d3b1669', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'market') and le.slug = 'paying'), 3,
+    'bēlans tānga', 'பேலன்ஸ் தாங்க', 'Give me the change, please', 'Chennai calls change the balance, from English. tānga is another "please give", used for things handed back to you.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'iLearnTamil')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('0dffdca2-a50d-5910-9d72-5bead6309d12', '1284d73a-35d3-5176-9e46-7d7f54f7b537', '6deb00c5-ec48-55fb-abe5-e33db95d27b2', '5740e7ea-d3b2-55dc-8d64-b6b5f8c8d44b', '37d612f0-59be-57ce-994b-a1412b0ff3e9', 'd83888ad-c4cd-5b22-be19-cc2d3d3b1669');
+delete from public.sentence_variants where sentence_id in ('0dffdca2-a50d-5910-9d72-5bead6309d12', '1284d73a-35d3-5176-9e46-7d7f54f7b537', '6deb00c5-ec48-55fb-abe5-e33db95d27b2', '5740e7ea-d3b2-55dc-8d64-b6b5f8c8d44b', '37d612f0-59be-57ce-994b-a1412b0ff3e9', 'd83888ad-c4cd-5b22-be19-cc2d3d3b1669');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0dffdca2-a50d-5910-9d72-5bead6309d12', 1, 'idu', null, 'this', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0dffdca2-a50d-5910-9d72-5bead6309d12', 2, 'kilōkku', null, 'per kilo', 'kilō + -kku (for)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0dffdca2-a50d-5910-9d72-5bead6309d12', 3, 'evvaLavu', null, 'how much', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1284d73a-35d3-5176-9e46-7d7f54f7b537', 1, 'kilō', null, 'a kilo', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1284d73a-35d3-5176-9e46-7d7f54f7b537', 2, 'aruvadu', null, 'sixty', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1284d73a-35d3-5176-9e46-7d7f54f7b537', 3, 'ruvā', null, 'rupees', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('6deb00c5-ec48-55fb-abe5-e33db95d27b2', 1, 'arai', null, 'half', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('6deb00c5-ec48-55fb-abe5-e33db95d27b2', 2, 'kilō', null, 'kilo', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('6deb00c5-ec48-55fb-abe5-e33db95d27b2', 3, 'pōDunga', null, 'please put (in)', 'pōDu (put) + -nga (polite)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5740e7ea-d3b2-55dc-8d64-b6b5f8c8d44b', 1, 'enakku', null, 'to me, for me', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5740e7ea-d3b2-55dc-8d64-b6b5f8c8d44b', 2, 'oru', null, 'one', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5740e7ea-d3b2-55dc-8d64-b6b5f8c8d44b', 3, 'kilō', null, 'kilo', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5740e7ea-d3b2-55dc-8d64-b6b5f8c8d44b', 4, 'pōdum', null, 'is enough', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('37d612f0-59be-57ce-994b-a1412b0ff3e9', 1, 'evvaLavu', null, 'how much', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('37d612f0-59be-57ce-994b-a1412b0ff3e9', 2, 'āchchunga', null, 'did it come to (polite)', 'āchchu (it became) + -nga (polite)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d83888ad-c4cd-5b22-be19-cc2d3d3b1669', 1, 'bēlans', null, 'change (English "balance")', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d83888ad-c4cd-5b22-be19-cc2d3d3b1669', 2, 'tānga', null, 'please give (me)', 'tā (give to me) + -nga (polite)', array[]::text[]);
+
+-- ta level 3, unit eating-out
+insert into public.units (level_id, position, slug, title)
+  select l.id, 4, 'eating-out', 'Parcel, not spicy: eating out' from public.levels l
+   where l.language_code = 'ta' and l.number = 3
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'eating-out') is null then raise exception 'unit eating-out (level 3, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'eating-out'), 1, 'ordering', 'Two dosas, and pack it')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'eating-out'), 2, 'how-you-like-it', 'Not spicy, and it was good')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('69039360-2146-5cef-a1df-e8a41dbec237', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'eating-out') and le.slug = 'ordering'), 1,
+    'reNDu dōsai kuDunga', 'ரெண்டு தோசை குடுங்க', 'Two dosas, please', 'Number + dish + kuDunga, as in Level 1''s oru kāppi kuDunga. The noun stays the same after a number: reNDu dōsai, not "dosais".', null,
+    'colloquial', 'respectful', null, 'source_checked', 'LiveChennai')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('07967de8-66b2-50d4-afee-ed18ea3b71d2', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'eating-out') and le.slug = 'ordering'), 2,
+    'pārsal paNNunga', 'பார்சல் பண்ணுங்க', 'Pack it to take away, please', 'Take-away is parcel in Chennai. English word + paNNunga (please do), the same pattern as DiskavuNT paNNunga.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'LiveChennai')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('939fa833-9150-5b0b-87b5-39c91fb3e0cd', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'eating-out') and le.slug = 'how-you-like-it'), 1,
+    'kāram jāstiyā?', 'காரம் ஜாஸ்தியா?', 'Is it very spicy?', 'jāsti is "a lot, too much"; the question ā goes on the end. Worth asking before you order anything red.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'LiveChennai')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('1d42dbcf-9b7b-5010-a392-9568cad14f60', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'eating-out') and le.slug = 'how-you-like-it'), 2,
+    'kāram vēNām', 'காரம் வேணாம்', 'Not spicy, please', 'Level 1''s vēNām (not wanted): "spiciness, don''t want". Put any food word in the same slot to turn it down.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'LiveChennai')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('2660729e-6566-550c-a239-daa0f79f6fbe', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'eating-out') and le.slug = 'how-you-like-it'), 3,
+    'sāppāDu romba nallā irunduchchu', 'சாப்பாடு ரொம்ப நல்லா இருந்துச்சு', 'The food was really good', 'The nicest thing to say to a host or a mess owner. Unit 1''s nallā irukku in the past: irunduchchu, "it was". Then ask for the bill with Level 1''s bil kuDunga.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLearnTamil · UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('69039360-2146-5cef-a1df-e8a41dbec237', '07967de8-66b2-50d4-afee-ed18ea3b71d2', '939fa833-9150-5b0b-87b5-39c91fb3e0cd', '1d42dbcf-9b7b-5010-a392-9568cad14f60', '2660729e-6566-550c-a239-daa0f79f6fbe');
+delete from public.sentence_variants where sentence_id in ('69039360-2146-5cef-a1df-e8a41dbec237', '07967de8-66b2-50d4-afee-ed18ea3b71d2', '939fa833-9150-5b0b-87b5-39c91fb3e0cd', '1d42dbcf-9b7b-5010-a392-9568cad14f60', '2660729e-6566-550c-a239-daa0f79f6fbe');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('69039360-2146-5cef-a1df-e8a41dbec237', 1, 'reNDu', null, 'two', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('69039360-2146-5cef-a1df-e8a41dbec237', 2, 'dōsai', null, 'dosa', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('69039360-2146-5cef-a1df-e8a41dbec237', 3, 'kuDunga', null, 'please give', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('07967de8-66b2-50d4-afee-ed18ea3b71d2', 1, 'pārsal', null, 'parcel, take-away', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('07967de8-66b2-50d4-afee-ed18ea3b71d2', 2, 'paNNunga', null, 'please do', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('939fa833-9150-5b0b-87b5-39c91fb3e0cd', 1, 'kāram', null, 'chilli heat, spiciness', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('939fa833-9150-5b0b-87b5-39c91fb3e0cd', 2, 'jāstiyā', null, 'a lot?', 'jāsti (a lot) + -ā (question)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1d42dbcf-9b7b-5010-a392-9568cad14f60', 1, 'kāram', null, 'spiciness', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1d42dbcf-9b7b-5010-a392-9568cad14f60', 2, 'vēNām', null, 'is not wanted', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('2660729e-6566-550c-a239-daa0f79f6fbe', 1, 'sāppāDu', null, 'food, meal', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('2660729e-6566-550c-a239-daa0f79f6fbe', 2, 'romba', null, 'very', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('2660729e-6566-550c-a239-daa0f79f6fbe', 3, 'nallā', null, 'good', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('2660729e-6566-550c-a239-daa0f79f6fbe', 4, 'irunduchchu', null, 'it was', null, array[]::text[]);
+
+-- ta level 3, unit health
+insert into public.units (level_id, position, slug, title)
+  select l.id, 5, 'health', 'I have a fever: feeling unwell' from public.levels l
+   where l.language_code = 'ta' and l.number = 3
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'health') is null then raise exception 'unit health (level 3, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'health'), 1, 'im-not-well', 'I''m not well')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'health'), 2, 'doctor-and-medicine', 'Doctor and medicine')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('8175af32-6396-5d20-9a68-f627c46f7cc3', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'health') and le.slug = 'im-not-well'), 1,
+    'enakku uDambu sari illa', 'எனக்கு உடம்பு சரி இல்ல', 'I''m not feeling well', '"To me, the body is not right." uDambu is the body, sari is right, okay, and illa is Level 1''s "isn''t". Many people say oDambu. It is also the usual reason given for missing work.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLearnTamil · UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('a4dfad1a-3d6d-5050-ae30-fe74bd62d754', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'health') and le.slug = 'im-not-well'), 2,
+    'reNDu nāLā kāychchal', 'ரெண்டு நாளா காய்ச்சல்', 'I''ve had a fever for two days', 'What you tell the doctor first. nāLā is "for … days" (nāL, day, + -ā); kāychchal is fever. No verb is needed.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLearnTamil · Preply')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('8daf4e55-2f56-5056-9bbf-7607f1d78fa5', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'health') and le.slug = 'im-not-well'), 3,
+    'enakku talai valikkudu', 'எனக்கு தலை வலிக்குது', 'I have a headache', '"To me, the head is aching." talai is head and valikkudu is "it aches". The noun for a headache is talaivali, one word.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLearnTamil')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('b5a858ef-ade8-5b03-bcf1-77501b799ddf', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'health') and le.slug = 'im-not-well'), 4,
+    'enakku vayittu vali', 'எனக்கு வயித்து வலி', 'I have a stomach ache', 'vayittu vali is "stomach pain" (vayiru, stomach; vali, pain). Same enakku + noun frame as enakku taNNi vēNum.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('5fb55832-6280-58c4-809b-b5feb052c597', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'health') and le.slug = 'doctor-and-medicine'), 1,
+    'pakkattula DākTar irukkārā?', 'பக்கத்துல டாக்டர் இருக்காரா?', 'Is there a doctor nearby?', 'irukkārā? is the respectful "is he or she there?": a doctor gets the respectful -ār ending, not irukkā. Everyone says DākTar.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('762f7193-9e06-5070-95b9-4f894bde56ab', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'health') and le.slug = 'doctor-and-medicine'), 2,
+    'talaivali marundu vēNum', 'தலைவலி மருந்து வேணும்', 'I need something for a headache', 'marundu is medicine. Ask at the medical shop with Level 1''s vēNum. To ask whether they stock it: marundu irukkā?', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Preply · UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('eabc8f27-36df-53f7-872b-57900b39266a', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'health') and le.slug = 'doctor-and-medicine'), 3,
+    'inda māttiraiya sāppāTTukku appuram sāppiDaNum', 'இந்த மாத்திரைய சாப்பாட்டுக்கு அப்புறம் சாப்பிடணும்', 'You should take this tablet after food', 'What the doctor tells you. Tablets are "eaten": sāppiDaNum, "must eat". māttiraiya is māttirai (tablet) marked as the thing taken; sāppāTTukku appuram is "after food".', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLearnTamil')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('8175af32-6396-5d20-9a68-f627c46f7cc3', 'a4dfad1a-3d6d-5050-ae30-fe74bd62d754', '8daf4e55-2f56-5056-9bbf-7607f1d78fa5', 'b5a858ef-ade8-5b03-bcf1-77501b799ddf', '5fb55832-6280-58c4-809b-b5feb052c597', '762f7193-9e06-5070-95b9-4f894bde56ab', 'eabc8f27-36df-53f7-872b-57900b39266a');
+delete from public.sentence_variants where sentence_id in ('8175af32-6396-5d20-9a68-f627c46f7cc3', 'a4dfad1a-3d6d-5050-ae30-fe74bd62d754', '8daf4e55-2f56-5056-9bbf-7607f1d78fa5', 'b5a858ef-ade8-5b03-bcf1-77501b799ddf', '5fb55832-6280-58c4-809b-b5feb052c597', '762f7193-9e06-5070-95b9-4f894bde56ab', 'eabc8f27-36df-53f7-872b-57900b39266a');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('8175af32-6396-5d20-9a68-f627c46f7cc3', 1, 'enakku', null, 'to me', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('8175af32-6396-5d20-9a68-f627c46f7cc3', 2, 'uDambu', null, 'body, health', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('8175af32-6396-5d20-9a68-f627c46f7cc3', 3, 'sari', null, 'right, okay', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('8175af32-6396-5d20-9a68-f627c46f7cc3', 4, 'illa', null, 'is not', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a4dfad1a-3d6d-5050-ae30-fe74bd62d754', 1, 'reNDu', null, 'two', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a4dfad1a-3d6d-5050-ae30-fe74bd62d754', 2, 'nāLā', null, 'for (… days)', 'nāL (day) + -ā', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a4dfad1a-3d6d-5050-ae30-fe74bd62d754', 3, 'kāychchal', null, 'fever', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('8daf4e55-2f56-5056-9bbf-7607f1d78fa5', 1, 'enakku', null, 'to me', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('8daf4e55-2f56-5056-9bbf-7607f1d78fa5', 2, 'talai', null, 'head', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('8daf4e55-2f56-5056-9bbf-7607f1d78fa5', 3, 'valikkudu', null, 'it aches', 'vali (ache) + -kkudu (it does)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('b5a858ef-ade8-5b03-bcf1-77501b799ddf', 1, 'enakku', null, 'to me', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('b5a858ef-ade8-5b03-bcf1-77501b799ddf', 2, 'vayittu', null, 'stomach (of the)', 'vayiru (stomach), joined form', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('b5a858ef-ade8-5b03-bcf1-77501b799ddf', 3, 'vali', null, 'pain, ache', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5fb55832-6280-58c4-809b-b5feb052c597', 1, 'pakkattula', null, 'nearby', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5fb55832-6280-58c4-809b-b5feb052c597', 2, 'DākTar', null, 'doctor', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5fb55832-6280-58c4-809b-b5feb052c597', 3, 'irukkārā', null, 'is (he or she) there? (respectful)', 'irukk (be) + -ār (respectful) + -ā (question)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('762f7193-9e06-5070-95b9-4f894bde56ab', 1, 'talaivali', null, 'headache', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('762f7193-9e06-5070-95b9-4f894bde56ab', 2, 'marundu', null, 'medicine', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('762f7193-9e06-5070-95b9-4f894bde56ab', 3, 'vēNum', null, 'is needed', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('eabc8f27-36df-53f7-872b-57900b39266a', 1, 'inda', null, 'this', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('eabc8f27-36df-53f7-872b-57900b39266a', 2, 'māttiraiya', null, 'tablet (object)', 'māttirai (tablet) + -a (object)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('eabc8f27-36df-53f7-872b-57900b39266a', 3, 'sāppāTTukku', null, 'to food, food', 'sāppāDu (food) + -kku', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('eabc8f27-36df-53f7-872b-57900b39266a', 4, 'appuram', null, 'after', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('eabc8f27-36df-53f7-872b-57900b39266a', 5, 'sāppiDaNum', null, 'must take (must eat)', 'sāppiDu (eat) + -aNum (must)', array[]::text[]);
+
+-- ta level 3, unit home-problems
+insert into public.units (level_id, position, slug, title)
+  select l.id, 6, 'home-problems', 'Not working, no water: problems at home' from public.levels l
+   where l.language_code = 'ta' and l.number = 3
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'home-problems') is null then raise exception 'unit home-problems (level 3, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'home-problems'), 1, 'its-not-working', 'It''s not working')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'home-problems'), 2, 'renting', 'Renting a flat')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('4c026f4c-6a16-5ae1-a690-33221d0123e6', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'home-problems') and le.slug = 'its-not-working'), 1,
+    'fēn ōDala', 'ஃபேன் ஓடல', 'The fan isn''t working', 'A fan "runs" (ōDu) in Tamil; ōDala is "didn''t run, isn''t running". The -ala ending is the everyday "didn''t" (books: ōDavillai).', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLearnTamil · Tanglish · UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('11d105ee-7f61-545e-b7de-9d2c11ea61c4', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'home-problems') and le.slug = 'its-not-working'), 2,
+    'taNNi varala', 'தண்ணி வரல', 'There''s no water in the taps', '"Water didn''t come": varala is the -ala form of vā (come). Level 1''s taNNi illa means there is none; taNNi varala means the supply has stopped.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Tanglish · iLearnTamil')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('53d64443-6939-5293-a73c-6c8d0a3a3f63', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'home-problems') and le.slug = 'its-not-working'), 3,
+    'elekTrīshiyana vara sonnēn', 'எலெக்ட்ரீஷியன வர சொன்னேன்', 'I''ve asked the electrician to come', 'Person + -a, then vara sonnēn, "told to come". The -a marks who you told, as in māttiraiya.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLearnTamil')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('981cafcb-443d-54a1-a0d6-4c55bedafaac', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'home-problems') and le.slug = 'its-not-working'), 4,
+    'plambara vara sollunga', 'ப்லம்பர வர சொல்லுங்க', 'Please ask the plumber to come', 'The same frame as a request to the owner or the watchman: plumber + -a, vara (to come), sollunga (please tell), as in Level 1''s tirumba sollunga.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'iLearnTamil')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('a8b1379f-d5c8-5b39-9999-9e11a28838c2', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'home-problems') and le.slug = 'its-not-working'), 5,
+    'fēna sari senjānā?', 'ஃபேன சரி செஞ்சானா?', 'Did he fix the fan?', 'sari senjān, "made it right", is fixed. The question ā goes on the end. sari is the same word as in uDambu sari illa.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLearnTamil')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('99e2c366-7e7f-5b08-90a6-dc2574e5db82', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'home-problems') and le.slug = 'renting'), 1,
+    'vīDu kāliyā irukkā?', 'வீடு காலியா இருக்கா?', 'Is the house vacant?', 'kāli is empty; kāliyā irukku is "is empty", the -ā + irukku frame from Unit 1, with the question ā.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLearnTamil')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('40b81e7d-81f6-5a42-bca8-7ff09e00cb9b', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'home-problems') and le.slug = 'renting'), 2,
+    'vāDagai evvaLavu?', 'வாடகை எவ்வளவு?', 'How much is the rent?', 'vāDagai is rent. Ask about the advance the same way: aDvāns evvaLavu?', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Ling · iLearnTamil')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('6b1b2a75-5955-50c7-9be7-6669080b465e', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'home-problems') and le.slug = 'renting'), 3,
+    'taNNi vasadi eppaDi?', 'தண்ணி வசதி எப்படி?', 'How''s the water supply?', 'vasadi is a facility or convenience; eppaDi is how. The question every Chennai tenant asks before signing.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLearnTamil')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('4c026f4c-6a16-5ae1-a690-33221d0123e6', '11d105ee-7f61-545e-b7de-9d2c11ea61c4', '53d64443-6939-5293-a73c-6c8d0a3a3f63', '981cafcb-443d-54a1-a0d6-4c55bedafaac', 'a8b1379f-d5c8-5b39-9999-9e11a28838c2', '99e2c366-7e7f-5b08-90a6-dc2574e5db82', '40b81e7d-81f6-5a42-bca8-7ff09e00cb9b', '6b1b2a75-5955-50c7-9be7-6669080b465e');
+delete from public.sentence_variants where sentence_id in ('4c026f4c-6a16-5ae1-a690-33221d0123e6', '11d105ee-7f61-545e-b7de-9d2c11ea61c4', '53d64443-6939-5293-a73c-6c8d0a3a3f63', '981cafcb-443d-54a1-a0d6-4c55bedafaac', 'a8b1379f-d5c8-5b39-9999-9e11a28838c2', '99e2c366-7e7f-5b08-90a6-dc2574e5db82', '40b81e7d-81f6-5a42-bca8-7ff09e00cb9b', '6b1b2a75-5955-50c7-9be7-6669080b465e');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('4c026f4c-6a16-5ae1-a690-33221d0123e6', 1, 'fēn', null, 'fan', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('4c026f4c-6a16-5ae1-a690-33221d0123e6', 2, 'ōDala', null, 'isn''t running', 'ōDu (run) + -ala (didn''t)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('11d105ee-7f61-545e-b7de-9d2c11ea61c4', 1, 'taNNi', null, 'water', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('11d105ee-7f61-545e-b7de-9d2c11ea61c4', 2, 'varala', null, 'didn''t come, isn''t coming', 'vā (come) + -ala (didn''t)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('53d64443-6939-5293-a73c-6c8d0a3a3f63', 1, 'elekTrīshiyana', null, 'the electrician (object)', 'elekTrīshiyan + -a (object)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('53d64443-6939-5293-a73c-6c8d0a3a3f63', 2, 'vara', null, 'to come', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('53d64443-6939-5293-a73c-6c8d0a3a3f63', 3, 'sonnēn', null, 'I told', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('981cafcb-443d-54a1-a0d6-4c55bedafaac', 1, 'plambara', null, 'the plumber (object)', 'plambar + -a (object)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('981cafcb-443d-54a1-a0d6-4c55bedafaac', 2, 'vara', null, 'to come', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('981cafcb-443d-54a1-a0d6-4c55bedafaac', 3, 'sollunga', null, 'please tell', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a8b1379f-d5c8-5b39-9999-9e11a28838c2', 1, 'fēna', null, 'the fan (object)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a8b1379f-d5c8-5b39-9999-9e11a28838c2', 2, 'sari', null, 'right, fixed', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a8b1379f-d5c8-5b39-9999-9e11a28838c2', 3, 'senjānā', null, 'did he do?', 'senjān (he did) + -ā (question)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('99e2c366-7e7f-5b08-90a6-dc2574e5db82', 1, 'vīDu', null, 'house', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('99e2c366-7e7f-5b08-90a6-dc2574e5db82', 2, 'kāliyā', null, 'empty, vacant', 'kāli (empty) + -ā', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('99e2c366-7e7f-5b08-90a6-dc2574e5db82', 3, 'irukkā', null, 'is it?', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('40b81e7d-81f6-5a42-bca8-7ff09e00cb9b', 1, 'vāDagai', null, 'rent', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('40b81e7d-81f6-5a42-bca8-7ff09e00cb9b', 2, 'evvaLavu', null, 'how much', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('6b1b2a75-5955-50c7-9be7-6669080b465e', 1, 'taNNi', null, 'water', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('6b1b2a75-5955-50c7-9be7-6669080b465e', 2, 'vasadi', null, 'facility, supply', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('6b1b2a75-5955-50c7-9be7-6669080b465e', 3, 'eppaDi', null, 'how', null, array[]::text[]);
+
+-- ta level 3, unit chores-and-salon
+insert into public.units (level_id, position, slug, title)
+  select l.id, 7, 'chores-and-salon', 'Chores and haircuts' from public.levels l
+   where l.language_code = 'ta' and l.number = 3
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'chores-and-salon') is null then raise exception 'unit chores-and-salon (level 3, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'chores-and-salon'), 1, 'around-the-house', 'Around the house')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'chores-and-salon'), 2, 'at-the-salon', 'At the salon')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('7ea81ec0-8ea5-548c-864c-47f796f01230', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'chores-and-salon') and le.slug = 'around-the-house'), 1,
+    'pāttiram kazhuvunga', 'பாத்திரம் கழுவுங்க', 'Please wash the dishes', 'pāttiram is the pots, pans and plates; kazhuvunga is "please wash", kazhuvu + -nga, like Level 1''s kuDunga.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'MSU · Tanglish')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('3395f1a2-0875-5596-abcd-aa389eaa769d', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'chores-and-salon') and le.slug = 'around-the-house'), 2,
+    'tuNi tuvainga', 'துணி துவைங்க', 'Please wash the clothes', 'Clothes have their own washing verb, tuvai (wash by beating, scrubbing); kazhuvu is for dishes, hands and floors.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'MSU · Schiffman')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('7f8162bd-94ae-53ef-86a7-38db050a8e7a', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'chores-and-salon') and le.slug = 'around-the-house'), 3,
+    'rūma klīn paNNunga', 'ரூம க்லீன் பண்ணுங்க', 'Please clean the room', 'English words + paNNunga again: klīn paNNunga, "please do clean". rūma is rūm with -a, the thing to be cleaned.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'iLearnTamil')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('79c41666-c918-509a-9bfd-d5baba10c845', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'chores-and-salon') and le.slug = 'around-the-house'), 4,
+    'ēzhu maNikku vānga', 'ஏழு மணிக்கு வாங்க', 'Please come at seven', 'Settling the time with a maid or cook: number + maNikku (at … o''clock), then Level 1''s vānga.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'MSU · iLearnTamil · Schiffman')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('5ed9cb09-900b-5bd2-b835-5cd9cfcfac4a', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'chores-and-salon') and le.slug = 'around-the-house'), 5,
+    'nāLaikku vara vēNām', 'நாளைக்கு வர வேணாம்', 'No need to come tomorrow', 'vara (to come) + vēNām: "coming is not wanted", a polite day off. Swap in vēNum and it becomes "you need to come".', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago · iLearnTamil')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('311d460d-6e65-57ed-943a-4b6a4182d21c', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'chores-and-salon') and le.slug = 'at-the-salon'), 1,
+    'muDi romba nīLamā irukku', 'முடி ரொம்ப நீளமா இருக்கு', 'My hair has got very long', 'The describing frame from Unit 1: muDi (hair) + romba + nīLamā (long) + irukku.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLearnTamil · Preply · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('5f032d15-9a01-5037-bb64-8dcbbce7a0b8', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'chores-and-salon') and le.slug = 'at-the-salon'), 2,
+    'konjam veTTunga', 'கொஞ்சம் வெட்டுங்க', 'Just cut a little, please', 'veTTu is cut; konjam (a little) in front keeps it a trim.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'iLearnTamil · LiveChennai')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('2662c67f-7512-5f64-978d-f35782c985bd', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'chores-and-salon') and le.slug = 'at-the-salon'), 3,
+    'shārTTā veTTunga', 'ஷார்ட்டா வெட்டுங்க', 'Cut it short, please', 'English "short" + -ā, the way kāsTliyā is made from "costly". Point at a photo if you want something exact.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'LiveChennai · iLearnTamil')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('2025d0d9-6d2c-5c0f-a6cb-97007f2b3961', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 3 and u.slug = 'chores-and-salon') and le.slug = 'at-the-salon'), 4,
+    'tāDiya konjam veTTunga', 'தாடிய கொஞ்சம் வெட்டுங்க', 'Trim the beard a little, please', 'tāDi is beard; tāDiya is tāDi marked as the thing to cut, like rūma and fēna.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'iLearnTamil · LiveChennai')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('7ea81ec0-8ea5-548c-864c-47f796f01230', '3395f1a2-0875-5596-abcd-aa389eaa769d', '7f8162bd-94ae-53ef-86a7-38db050a8e7a', '79c41666-c918-509a-9bfd-d5baba10c845', '5ed9cb09-900b-5bd2-b835-5cd9cfcfac4a', '311d460d-6e65-57ed-943a-4b6a4182d21c', '5f032d15-9a01-5037-bb64-8dcbbce7a0b8', '2662c67f-7512-5f64-978d-f35782c985bd', '2025d0d9-6d2c-5c0f-a6cb-97007f2b3961');
+delete from public.sentence_variants where sentence_id in ('7ea81ec0-8ea5-548c-864c-47f796f01230', '3395f1a2-0875-5596-abcd-aa389eaa769d', '7f8162bd-94ae-53ef-86a7-38db050a8e7a', '79c41666-c918-509a-9bfd-d5baba10c845', '5ed9cb09-900b-5bd2-b835-5cd9cfcfac4a', '311d460d-6e65-57ed-943a-4b6a4182d21c', '5f032d15-9a01-5037-bb64-8dcbbce7a0b8', '2662c67f-7512-5f64-978d-f35782c985bd', '2025d0d9-6d2c-5c0f-a6cb-97007f2b3961');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7ea81ec0-8ea5-548c-864c-47f796f01230', 1, 'pāttiram', null, 'vessels, dishes', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7ea81ec0-8ea5-548c-864c-47f796f01230', 2, 'kazhuvunga', null, 'please wash', 'kazhuvu (wash) + -nga (polite)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('3395f1a2-0875-5596-abcd-aa389eaa769d', 1, 'tuNi', null, 'clothes, cloth', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('3395f1a2-0875-5596-abcd-aa389eaa769d', 2, 'tuvainga', null, 'please wash (clothes)', 'tuvai (wash clothes) + -nga (polite)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7f8162bd-94ae-53ef-86a7-38db050a8e7a', 1, 'rūma', null, 'the room (object)', 'rūm + -a (object)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7f8162bd-94ae-53ef-86a7-38db050a8e7a', 2, 'klīn', null, 'clean (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('7f8162bd-94ae-53ef-86a7-38db050a8e7a', 3, 'paNNunga', null, 'please do', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('79c41666-c918-509a-9bfd-d5baba10c845', 1, 'ēzhu', null, 'seven', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('79c41666-c918-509a-9bfd-d5baba10c845', 2, 'maNikku', null, 'at … o''clock', 'maNi (hour) + -kku (at)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('79c41666-c918-509a-9bfd-d5baba10c845', 3, 'vānga', null, 'please come', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5ed9cb09-900b-5bd2-b835-5cd9cfcfac4a', 1, 'nāLaikku', null, 'tomorrow', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5ed9cb09-900b-5bd2-b835-5cd9cfcfac4a', 2, 'vara', null, 'to come', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5ed9cb09-900b-5bd2-b835-5cd9cfcfac4a', 3, 'vēNām', null, 'is not needed', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('311d460d-6e65-57ed-943a-4b6a4182d21c', 1, 'muDi', null, 'hair', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('311d460d-6e65-57ed-943a-4b6a4182d21c', 2, 'romba', null, 'very', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('311d460d-6e65-57ed-943a-4b6a4182d21c', 3, 'nīLamā', null, 'long', 'nīLam (length) + -ā', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('311d460d-6e65-57ed-943a-4b6a4182d21c', 4, 'irukku', null, 'is', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5f032d15-9a01-5037-bb64-8dcbbce7a0b8', 1, 'konjam', null, 'a little', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5f032d15-9a01-5037-bb64-8dcbbce7a0b8', 2, 'veTTunga', null, 'please cut', 'veTTu (cut) + -nga (polite)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('2662c67f-7512-5f64-978d-f35782c985bd', 1, 'shārTTā', null, 'short (English word + -ā)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('2662c67f-7512-5f64-978d-f35782c985bd', 2, 'veTTunga', null, 'please cut', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('2025d0d9-6d2c-5c0f-a6cb-97007f2b3961', 1, 'tāDiya', null, 'the beard (object)', 'tāDi (beard) + -a (object)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('2025d0d9-6d2c-5c0f-a6cb-97007f2b3961', 2, 'konjam', null, 'a little', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('2025d0d9-6d2c-5c0f-a6cb-97007f2b3961', 3, 'veTTunga', null, 'please cut', null, array[]::text[]);
+
+-- ta level 4, unit at-work
+insert into public.units (level_id, position, slug, title)
+  select l.id, 1, 'at-work', 'At work: busy, meetings, done' from public.levels l
+   where l.language_code = 'ta' and l.number = 4
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'at-work') is null then raise exception 'unit at-work (level 4, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'at-work'), 1, 'busy-or-free', 'Busy or free?')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'at-work'), 2, 'office-english', 'English words, Tamil endings')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('aab5c735-9982-5215-8361-a29d0d4b686f', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'at-work') and le.slug = 'busy-or-free'), 1,
+    'enakku vēla irukku', 'எனக்கு வேல இருக்கு', 'I have work (to do)', 'The same "to me, … is there" frame as enakku taNNi vēNum: Tamil has no verb "have". enakku (to me) + vēla (work) + irukku (is there). A gentle way to turn down a plan.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('dd227ef6-570a-5103-a445-55901dc34ef5', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'at-work') and le.slug = 'busy-or-free'), 2,
+    'nān vēlaiyā irukkēn', 'நான் வேலையா இருக்கேன்', 'I''m busy (with work)', 'vēlai (work) + -ā (as, in the state of) = "in work". With irukkēn (I am) it means you are tied up right now. The same -ā turns nouns into "being X".', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('fcb89f19-f717-59d8-9a38-d1da7fcdf863', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'at-work') and le.slug = 'busy-or-free'), 3,
+    'mīTTin muDinjiDuchchu', 'மீட்டிங் முடிஞ்சிடுச்சு', 'The meeting''s over', 'muDinjiDuchchu is "it got finished (and that''s that)", the spoken form of muDindu viTTadu. Anything can go in front: klās muDinjiDuchchu, the class is over.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Bhashafy-Family · Preply-Business')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('96a9ba30-7207-524f-8a33-2b955c0ba72d', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'at-work') and le.slug = 'busy-or-free'), 4,
+    'vēla muDinjiDuchchu', 'வேல முடிஞ்சிடுச்சு', 'Work''s done (I''m finished)', 'The same muDinjiDuchchu, with vēla. The best sentence of the day.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Bhashafy-Family')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('8e3e87b3-3eb6-56a3-b736-7db148c6eac8', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'at-work') and le.slug = 'office-english'), 1,
+    'nān mīTTinla irukkēn', 'நான் மீட்டிங்ல இருக்கேன்', 'I''m in a meeting', 'The English "meeting" takes the Tamil -la (in), just like chennaiyila. It is the same sentence as nān chennaiyila irukkēn, with a different place.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Preply-Business · iLearnTamil · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('a2a4f0a5-1940-5996-944c-baf2d62c58c0', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'at-work') and le.slug = 'office-english'), 2,
+    'īmeyil anuppunga', 'ஈமெயில் அனுப்புங்க', 'Please send the email', 'anuppu (send) with -nga, the polite request ending from Level 1. Office Tamil keeps the English word and puts a Tamil verb after it.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'Preply-Business')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('f22671a1-788d-517d-b6dc-6e200751119d', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'at-work') and le.slug = 'office-english'), 3,
+    'nānga romba bisi', 'நாங்க ரொம்ப பிஸி', 'We''re very busy', 'The English "busy", used as is, with romba (very). nānga is "we" (books: nāngaL). It is also the title of a 2020 Tamil comedy film.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Busy-Wiki · Tanglish-Wiki')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('aab5c735-9982-5215-8361-a29d0d4b686f', 'dd227ef6-570a-5103-a445-55901dc34ef5', 'fcb89f19-f717-59d8-9a38-d1da7fcdf863', '96a9ba30-7207-524f-8a33-2b955c0ba72d', '8e3e87b3-3eb6-56a3-b736-7db148c6eac8', 'a2a4f0a5-1940-5996-944c-baf2d62c58c0', 'f22671a1-788d-517d-b6dc-6e200751119d');
+delete from public.sentence_variants where sentence_id in ('aab5c735-9982-5215-8361-a29d0d4b686f', 'dd227ef6-570a-5103-a445-55901dc34ef5', 'fcb89f19-f717-59d8-9a38-d1da7fcdf863', '96a9ba30-7207-524f-8a33-2b955c0ba72d', '8e3e87b3-3eb6-56a3-b736-7db148c6eac8', 'a2a4f0a5-1940-5996-944c-baf2d62c58c0', 'f22671a1-788d-517d-b6dc-6e200751119d');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('aab5c735-9982-5215-8361-a29d0d4b686f', 1, 'enakku', null, 'to me', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('aab5c735-9982-5215-8361-a29d0d4b686f', 2, 'vēla', null, 'work', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('aab5c735-9982-5215-8361-a29d0d4b686f', 3, 'irukku', null, 'is there', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('dd227ef6-570a-5103-a445-55901dc34ef5', 1, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('dd227ef6-570a-5103-a445-55901dc34ef5', 2, 'vēlaiyā', null, 'busy with work', 'vēlai (work) + -ā (as, in)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('dd227ef6-570a-5103-a445-55901dc34ef5', 3, 'irukkēn', null, 'I am', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('fcb89f19-f717-59d8-9a38-d1da7fcdf863', 1, 'mīTTin', null, 'meeting (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('fcb89f19-f717-59d8-9a38-d1da7fcdf863', 2, 'muDinjiDuchchu', null, 'got finished', 'muDinju (having finished) + -iDuchchu (completely, it did)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('96a9ba30-7207-524f-8a33-2b955c0ba72d', 1, 'vēla', null, 'work', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('96a9ba30-7207-524f-8a33-2b955c0ba72d', 2, 'muDinjiDuchchu', null, 'got finished', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('8e3e87b3-3eb6-56a3-b736-7db148c6eac8', 1, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('8e3e87b3-3eb6-56a3-b736-7db148c6eac8', 2, 'mīTTinla', null, 'in a meeting', 'mīTTin (meeting) + -la (in)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('8e3e87b3-3eb6-56a3-b736-7db148c6eac8', 3, 'irukkēn', null, 'I am', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a2a4f0a5-1940-5996-944c-baf2d62c58c0', 1, 'īmeyil', null, 'email (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('a2a4f0a5-1940-5996-944c-baf2d62c58c0', 2, 'anuppunga', null, 'please send', 'anuppu (send) + -nga (polite)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('f22671a1-788d-517d-b6dc-6e200751119d', 1, 'nānga', null, 'we', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('f22671a1-788d-517d-b6dc-6e200751119d', 2, 'romba', null, 'very', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('f22671a1-788d-517d-b6dc-6e200751119d', 3, 'bisi', null, 'busy (English word)', null, array[]::text[]);
+
+-- ta level 4, unit and-but-or
+insert into public.units (level_id, position, slug, title)
+  select l.id, 2, 'and-but-or', 'And, but, or: joining ideas' from public.levels l
+   where l.language_code = 'ta' and l.number = 4
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'and-but-or') is null then raise exception 'unit and-but-or (level 4, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'and-but-or'), 1, 'and-or', 'And, or')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'and-but-or'), 2, 'but', 'But')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('12be6303-02bb-56c9-8a47-0b8c5a039452', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'and-but-or') and le.slug = 'and-or'), 1,
+    'iDliyum vaDaiyum', 'இட்லியும் வடையும்', 'Idli and vada', 'Tamil says "and" by adding -um to both things: iDli-yum vaDai-yum. The y slides in between two vowels. No separate word is needed.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Schiffman · Tanglish-Wiki · iLT-Dentist')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('b8a3e3c2-f0c3-583d-b653-cd46b9e782c7', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'and-but-or') and le.slug = 'and-or'), 2,
+    'avarum nānum pōrōm', 'அவரும் நானும் போறோம்', 'He and I are going', 'The same -um on people: avar-um nān-um. pōrōm is "we go" (the -ōm ending means "we", as in pāppōm).', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Schiffman')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('3699a9d2-0323-5746-8dba-9ca228142cdf', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'and-but-or') and le.slug = 'and-or'), 3,
+    'kāppiyā Tīyā?', 'காப்பியா டீயா?', 'Coffee or tea?', 'In Level 1 a long ā made a yes-or-no question: kāppiyā? Put it on both choices and it asks "which one?": kāppiyā Tīyā?', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Schiffman')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('d005c3ea-dd06-5d43-8736-1ddf8495a750', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'and-but-or') and le.slug = 'and-or'), 4,
+    'nī nāLaikku pōgalām, illāTTā nāLannaikku pōgaNum', 'நீ நாளைக்கு போகலாம், இல்லாட்டா நாளன்னைக்கு போகணும்', 'You can go tomorrow, or else you''ll have to go the day after', 'illāTTā is "if not", from illa: "otherwise, or else". pōgalām is "can go", pōgaNum "have to go".', null,
+    'colloquial', 'casual', null, 'source_checked', 'Schiffman')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('1076776d-350c-5a0c-a5af-cf5826321685', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'and-but-or') and le.slug = 'but'), 1,
+    'sāpTēn, ānā tala valikkudu', 'சாப்டேன், ஆனா தல வலிக்குது', 'I''ve eaten, but I have a headache', 'ānā is "but" (books: ānāl). It starts the second half, just like English. tala valikkudu is "the head aches".', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLT-Office · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('c36ec95f-ab40-5dd3-9f09-0943fc9e9971', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'and-but-or') and le.slug = 'but'), 2,
+    'enakku vēla irukku, ānā paravāyilla', 'எனக்கு வேல இருக்கு, ஆனா பரவாயில்ல', 'I have work, but it''s fine', 'Unit 1''s enakku vēla irukku + ānā + paravāyilla from Level 1. After ānā, paravāyilla means "but I can manage".', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago · Preply · MSU')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('1db427aa-b58d-57cb-84c1-550f8cdb2cf2', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'and-but-or') and le.slug = 'but'), 3,
+    'ānā enakku āsaiyā irukkumē!', 'ஆனா எனக்கு ஆசையா இருக்குமே!', 'But I''d really want it!', 'A sentence can open with ānā to push back. āsai is "longing", so enakku āsaiyā irukkum is "I''ll be longing for it". The -ē adds feeling.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLT-Dentist')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('12be6303-02bb-56c9-8a47-0b8c5a039452', 'b8a3e3c2-f0c3-583d-b653-cd46b9e782c7', '3699a9d2-0323-5746-8dba-9ca228142cdf', 'd005c3ea-dd06-5d43-8736-1ddf8495a750', '1076776d-350c-5a0c-a5af-cf5826321685', 'c36ec95f-ab40-5dd3-9f09-0943fc9e9971', '1db427aa-b58d-57cb-84c1-550f8cdb2cf2');
+delete from public.sentence_variants where sentence_id in ('12be6303-02bb-56c9-8a47-0b8c5a039452', 'b8a3e3c2-f0c3-583d-b653-cd46b9e782c7', '3699a9d2-0323-5746-8dba-9ca228142cdf', 'd005c3ea-dd06-5d43-8736-1ddf8495a750', '1076776d-350c-5a0c-a5af-cf5826321685', 'c36ec95f-ab40-5dd3-9f09-0943fc9e9971', '1db427aa-b58d-57cb-84c1-550f8cdb2cf2');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('12be6303-02bb-56c9-8a47-0b8c5a039452', 1, 'iDliyum', null, 'idli and', 'iDli + -um (and)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('12be6303-02bb-56c9-8a47-0b8c5a039452', 2, 'vaDaiyum', null, 'vada and', 'vaDai + -um (and)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('b8a3e3c2-f0c3-583d-b653-cd46b9e782c7', 1, 'avarum', null, 'he or she (respectful) and', 'avar + -um (and)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('b8a3e3c2-f0c3-583d-b653-cd46b9e782c7', 2, 'nānum', null, 'I and', 'nān + -um (and)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('b8a3e3c2-f0c3-583d-b653-cd46b9e782c7', 3, 'pōrōm', null, 'we are going', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('3699a9d2-0323-5746-8dba-9ca228142cdf', 1, 'kāppiyā', null, 'coffee?', 'kāppi + -ā (question)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('3699a9d2-0323-5746-8dba-9ca228142cdf', 2, 'Tīyā', null, 'tea?', 'Tī + -ā (question)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d005c3ea-dd06-5d43-8736-1ddf8495a750', 1, 'nī', null, 'you (casual)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d005c3ea-dd06-5d43-8736-1ddf8495a750', 2, 'nāLaikku', null, 'tomorrow', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d005c3ea-dd06-5d43-8736-1ddf8495a750', 3, 'pōgalām', null, '(you) can go', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d005c3ea-dd06-5d43-8736-1ddf8495a750', 4, 'illāTTā', null, 'or else, otherwise', 'illa (not) + -āTTā (if)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d005c3ea-dd06-5d43-8736-1ddf8495a750', 5, 'nāLannaikku', null, 'the day after tomorrow', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('d005c3ea-dd06-5d43-8736-1ddf8495a750', 6, 'pōgaNum', null, 'have to go', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1076776d-350c-5a0c-a5af-cf5826321685', 1, 'sāpTēn', null, 'I ate', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1076776d-350c-5a0c-a5af-cf5826321685', 2, 'ānā', null, 'but', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1076776d-350c-5a0c-a5af-cf5826321685', 3, 'tala', null, 'head', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1076776d-350c-5a0c-a5af-cf5826321685', 4, 'valikkudu', null, 'aches', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c36ec95f-ab40-5dd3-9f09-0943fc9e9971', 1, 'enakku', null, 'to me', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c36ec95f-ab40-5dd3-9f09-0943fc9e9971', 2, 'vēla', null, 'work', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c36ec95f-ab40-5dd3-9f09-0943fc9e9971', 3, 'irukku', null, 'is there', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c36ec95f-ab40-5dd3-9f09-0943fc9e9971', 4, 'ānā', null, 'but', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c36ec95f-ab40-5dd3-9f09-0943fc9e9971', 5, 'paravāyilla', null, 'it''s okay', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1db427aa-b58d-57cb-84c1-550f8cdb2cf2', 1, 'ānā', null, 'but', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1db427aa-b58d-57cb-84c1-550f8cdb2cf2', 2, 'enakku', null, 'to me', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1db427aa-b58d-57cb-84c1-550f8cdb2cf2', 3, 'āsaiyā', null, 'longing, wanting', 'āsai (longing) + -ā (as)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1db427aa-b58d-57cb-84c1-550f8cdb2cf2', 4, 'irukkumē', null, 'will be (so)!', 'irukkum (will be) + -ē (emphasis)', array[]::text[]);
+
+-- ta level 4, unit because-so
+insert into public.units (level_id, position, slug, title)
+  select l.id, 3, 'because-so', 'Because, so: giving reasons' from public.levels l
+   where l.language_code = 'ta' and l.number = 4
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'because-so') is null then raise exception 'unit because-so (level 4, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'because-so'), 1, 'so', 'So')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'because-so'), 2, 'thats-why', 'That''s why, because')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('ada84700-2057-57f9-a08c-4280496e38d4', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'because-so') and le.slug = 'so'), 1,
+    'innikku romba vēla irunduchchu, adanāla vara muDiyala', 'இன்னிக்கு ரொம்ப வேல இருந்துச்சு, அதனால வர முடியல', 'There was a lot of work today, so I couldn''t come', 'adanāla is "because of that": so. Reason first, then adanāla, then what happened. irunduchchu is "there was", the past of irukku. vara muDiyala is "couldn''t come".', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Bhashafy-Family · UChicago · iLT-Office')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('22a2985b-6255-5976-a2d7-b1560f00fa1e', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'because-so') and le.slug = 'so'), 2,
+    'adanāla sari paNNa lēT āyiruchchu', 'அதனால சரி பண்ண லேட் ஆயிருச்சு', 'So I got late fixing it', 'What you say after the reason (here, a flat tyre). sari paNNa is "to fix", lēT āyiruchchu "it became late": English late with Tamil āgu (become).', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLT-Office')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('c19c5352-61db-599b-85a6-01f8e16e2241', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'because-so') and le.slug = 'so'), 3,
+    'enakku vēla irukku, adanāla nāLaikku pāppōm', 'எனக்கு வேல இருக்கு, அதனால நாளைக்கு பாப்போம்', 'I''ve got work, so let''s meet tomorrow', 'Unit 1''s enakku vēla irukku + adanāla + nāLaikku pāppōm from Level 1. You move the plan and give the reason in one breath.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago · iLT-Office')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('64e86c8d-dd11-5c64-9aa1-fa86c2443fb4', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'because-so') and le.slug = 'thats-why'), 1,
+    'adanāladān vara muDiyala', 'அதனாலதான் வர முடியல', 'That''s why I couldn''t come', '-dān (exactly, just) on adanāla makes "that''s exactly why". You met -dān in ivandān en tambi.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'UChicago')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('499cce97-fc0b-5fcc-a33e-007f249b581d', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'because-so') and le.slug = 'thats-why'), 2,
+    'adanāladān nān līvu eDukkurēn', 'அதனாலதான் நான் லீவு எடுக்குறேன்', 'That''s why I''m taking leave', 'līvu is the English "leave", with a Tamil -u. eDukkurēn is "I take", as in "take leave".', null,
+    'colloquial', 'neutral', null, 'source_checked', 'iLT-Leave')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('baf68a18-f020-58fa-8f73-832a3584bf58', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'because-so') and le.slug = 'thats-why'), 3,
+    'avaru pēsunadanāla, nān pōgala', 'அவரு பேசுனதனால, நான் போகல', 'Because he was speaking, I didn''t go', '-nāla can also sit on a verb: pēsunadu (the speaking) + -nāla = "because he spoke". Reason first, as always. pōgala is "didn''t go".', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Schiffman')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('ada84700-2057-57f9-a08c-4280496e38d4', '22a2985b-6255-5976-a2d7-b1560f00fa1e', 'c19c5352-61db-599b-85a6-01f8e16e2241', '64e86c8d-dd11-5c64-9aa1-fa86c2443fb4', '499cce97-fc0b-5fcc-a33e-007f249b581d', 'baf68a18-f020-58fa-8f73-832a3584bf58');
+delete from public.sentence_variants where sentence_id in ('ada84700-2057-57f9-a08c-4280496e38d4', '22a2985b-6255-5976-a2d7-b1560f00fa1e', 'c19c5352-61db-599b-85a6-01f8e16e2241', '64e86c8d-dd11-5c64-9aa1-fa86c2443fb4', '499cce97-fc0b-5fcc-a33e-007f249b581d', 'baf68a18-f020-58fa-8f73-832a3584bf58');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('ada84700-2057-57f9-a08c-4280496e38d4', 1, 'innikku', null, 'today', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('ada84700-2057-57f9-a08c-4280496e38d4', 2, 'romba', null, 'a lot', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('ada84700-2057-57f9-a08c-4280496e38d4', 3, 'vēla', null, 'work', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('ada84700-2057-57f9-a08c-4280496e38d4', 4, 'irunduchchu', null, 'there was', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('ada84700-2057-57f9-a08c-4280496e38d4', 5, 'adanāla', null, 'so, because of that', 'adu (that) + -nāla (because of)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('ada84700-2057-57f9-a08c-4280496e38d4', 6, 'vara', null, 'to come', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('ada84700-2057-57f9-a08c-4280496e38d4', 7, 'muDiyala', null, 'couldn''t', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('22a2985b-6255-5976-a2d7-b1560f00fa1e', 1, 'adanāla', null, 'so', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('22a2985b-6255-5976-a2d7-b1560f00fa1e', 2, 'sari', null, 'right, fixed', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('22a2985b-6255-5976-a2d7-b1560f00fa1e', 3, 'paNNa', null, 'to do, to make', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('22a2985b-6255-5976-a2d7-b1560f00fa1e', 4, 'lēT', null, 'late (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('22a2985b-6255-5976-a2d7-b1560f00fa1e', 5, 'āyiruchchu', null, 'it became', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c19c5352-61db-599b-85a6-01f8e16e2241', 1, 'enakku', null, 'to me', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c19c5352-61db-599b-85a6-01f8e16e2241', 2, 'vēla', null, 'work', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c19c5352-61db-599b-85a6-01f8e16e2241', 3, 'irukku', null, 'is there', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c19c5352-61db-599b-85a6-01f8e16e2241', 4, 'adanāla', null, 'so', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c19c5352-61db-599b-85a6-01f8e16e2241', 5, 'nāLaikku', null, 'tomorrow', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c19c5352-61db-599b-85a6-01f8e16e2241', 6, 'pāppōm', null, 'we''ll see (each other)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('64e86c8d-dd11-5c64-9aa1-fa86c2443fb4', 1, 'adanāladān', null, 'that''s why', 'adanāla (because of that) + -dān (exactly)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('64e86c8d-dd11-5c64-9aa1-fa86c2443fb4', 2, 'vara', null, 'to come', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('64e86c8d-dd11-5c64-9aa1-fa86c2443fb4', 3, 'muDiyala', null, 'couldn''t', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('499cce97-fc0b-5fcc-a33e-007f249b581d', 1, 'adanāladān', null, 'that''s why', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('499cce97-fc0b-5fcc-a33e-007f249b581d', 2, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('499cce97-fc0b-5fcc-a33e-007f249b581d', 3, 'līvu', null, 'leave, a day off (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('499cce97-fc0b-5fcc-a33e-007f249b581d', 4, 'eDukkurēn', null, 'I take', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('baf68a18-f020-58fa-8f73-832a3584bf58', 1, 'avaru', null, 'he or she (respectful)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('baf68a18-f020-58fa-8f73-832a3584bf58', 2, 'pēsunadanāla', null, 'because (he) spoke', 'pēsunadu (the speaking) + -nāla (because of)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('baf68a18-f020-58fa-8f73-832a3584bf58', 3, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('baf68a18-f020-58fa-8f73-832a3584bf58', 4, 'pōgala', null, 'didn''t go', null, array[]::text[]);
+
+-- ta level 4, unit if
+insert into public.units (level_id, position, slug, title)
+  select l.id, 4, 'if', 'If you want, I''ll come: saying if' from public.levels l
+   where l.language_code = 'ta' and l.number = 4
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'if') is null then raise exception 'unit if (level 4, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'if'), 1, 'if', 'If …')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'if'), 2, 'in-that-case', 'In that case, even if')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('763df503-ba58-5781-a283-23950a15eb45', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'if') and le.slug = 'if'), 1,
+    'vēNumnā nān unnōDa kaDaikku varēn', 'வேணும்னா நான் உன்னோட கடைக்கு வரேன்', 'If you want, I''ll come to the shop with you', '-nā on a word means "if": vēNum (wanted) → vēNumnā, "if it''s wanted". unnōDa is "with you" (casual). varēn is "I''ll come", as in pōyiTTu varēn.', null,
+    'colloquial', 'casual', null, 'source_checked', 'UChicago · Schiffman')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('aa68f1da-d4b3-5559-89a4-b992e632fd54', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'if') and le.slug = 'if'), 2,
+    'nī pōga muDiyalannā nān pōrēn', 'நீ போக முடியலன்னா நான் போறேன்', 'If you can''t go, I''ll go', 'muDiyala (can''t) + -nnā (if) = "if (you) can''t". The "if" half always comes first, and the main verb last.', null,
+    'colloquial', 'casual', null, 'source_checked', 'Schiffman')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('dd52ee52-7802-5bd8-a30c-f6833050e1d6', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'if') and le.slug = 'if'), 3,
+    'nī sollāTTi nān solrēn', 'நீ சொல்லாட்டி நான் சொல்றேன்', 'If you don''t say it, I''ll say it', '-āTTi is "if not", put straight on the verb: sollu (say) → sollāTTi, "if (you) don''t say". You met it in illāTTā (or else).', null,
+    'colloquial', 'casual', null, 'source_checked', 'Schiffman')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('0a579e77-9e05-5d47-9dce-6be4de67b077', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'if') and le.slug = 'in-that-case'), 1,
+    'appaDinnā nān solrada nī kēkkaNum', 'அப்படின்னா நான் சொல்றத நீ கேக்கணும்', 'In that case, you have to listen to what I say', 'appaDi (like that) + -nnā (if) = "if so, in that case". Use it after someone tells you their plan. kēkkaNum is "have to listen".', null,
+    'colloquial', 'casual', null, 'source_checked', 'iLT-Dentist')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('5ea540b3-0180-5eec-9277-c10cc2bc8ba9', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'if') and le.slug = 'in-that-case'), 2,
+    'vēNāmnā sari', 'வேணாம்னா சரி', 'If you don''t want it, that''s fine', 'vēNām (not wanted, Level 1) + -nā (if) + sari (okay). An easy way to take back an offer without fuss.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Schiffman')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('0bbe16a5-7a09-5072-bd33-f825e5d929dc', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'if') and le.slug = 'in-that-case'), 3,
+    'avaru vandālum, nān pōrēn', 'அவரு வந்தாலும், நான் போறேன்', 'Even if he comes, I''ll go', 'vandā is "if (he) comes". Add -um and it becomes vandālum, "even if (he) comes". One small ending changes the meaning.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Schiffman')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('763df503-ba58-5781-a283-23950a15eb45', 'aa68f1da-d4b3-5559-89a4-b992e632fd54', 'dd52ee52-7802-5bd8-a30c-f6833050e1d6', '0a579e77-9e05-5d47-9dce-6be4de67b077', '5ea540b3-0180-5eec-9277-c10cc2bc8ba9', '0bbe16a5-7a09-5072-bd33-f825e5d929dc');
+delete from public.sentence_variants where sentence_id in ('763df503-ba58-5781-a283-23950a15eb45', 'aa68f1da-d4b3-5559-89a4-b992e632fd54', 'dd52ee52-7802-5bd8-a30c-f6833050e1d6', '0a579e77-9e05-5d47-9dce-6be4de67b077', '5ea540b3-0180-5eec-9277-c10cc2bc8ba9', '0bbe16a5-7a09-5072-bd33-f825e5d929dc');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('763df503-ba58-5781-a283-23950a15eb45', 1, 'vēNumnā', null, 'if (you) want', 'vēNum (wanted) + -nā (if)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('763df503-ba58-5781-a283-23950a15eb45', 2, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('763df503-ba58-5781-a283-23950a15eb45', 3, 'unnōDa', null, 'with you (casual)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('763df503-ba58-5781-a283-23950a15eb45', 4, 'kaDaikku', null, 'to the shop', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('763df503-ba58-5781-a283-23950a15eb45', 5, 'varēn', null, 'I''ll come', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('aa68f1da-d4b3-5559-89a4-b992e632fd54', 1, 'nī', null, 'you (casual)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('aa68f1da-d4b3-5559-89a4-b992e632fd54', 2, 'pōga', null, 'to go', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('aa68f1da-d4b3-5559-89a4-b992e632fd54', 3, 'muDiyalannā', null, 'if (you) can''t', 'muDiyala (can''t) + -nnā (if)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('aa68f1da-d4b3-5559-89a4-b992e632fd54', 4, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('aa68f1da-d4b3-5559-89a4-b992e632fd54', 5, 'pōrēn', null, 'I''ll go', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('dd52ee52-7802-5bd8-a30c-f6833050e1d6', 1, 'nī', null, 'you (casual)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('dd52ee52-7802-5bd8-a30c-f6833050e1d6', 2, 'sollāTTi', null, 'if (you) don''t say', 'sollu (say) + -āTTi (if not)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('dd52ee52-7802-5bd8-a30c-f6833050e1d6', 3, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('dd52ee52-7802-5bd8-a30c-f6833050e1d6', 4, 'solrēn', null, 'I''ll say', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0a579e77-9e05-5d47-9dce-6be4de67b077', 1, 'appaDinnā', null, 'in that case', 'appaDi (like that) + -nnā (if)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0a579e77-9e05-5d47-9dce-6be4de67b077', 2, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0a579e77-9e05-5d47-9dce-6be4de67b077', 3, 'solrada', null, 'what (I) say', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0a579e77-9e05-5d47-9dce-6be4de67b077', 4, 'nī', null, 'you (casual)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0a579e77-9e05-5d47-9dce-6be4de67b077', 5, 'kēkkaNum', null, 'have to listen', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5ea540b3-0180-5eec-9277-c10cc2bc8ba9', 1, 'vēNāmnā', null, 'if (it''s) not wanted', 'vēNām (not wanted) + -nā (if)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('5ea540b3-0180-5eec-9277-c10cc2bc8ba9', 2, 'sari', null, 'okay, fine', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0bbe16a5-7a09-5072-bd33-f825e5d929dc', 1, 'avaru', null, 'he or she (respectful)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0bbe16a5-7a09-5072-bd33-f825e5d929dc', 2, 'vandālum', null, 'even if (he) comes', 'vandā (if comes) + -um (even)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0bbe16a5-7a09-5072-bd33-f825e5d929dc', 3, 'nān', null, 'I', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0bbe16a5-7a09-5072-bd33-f825e5d929dc', 4, 'pōrēn', null, 'I''ll go', null, array[]::text[]);
+
+-- ta level 4, unit deliveries
+insert into public.units (level_id, position, slug, title)
+  select l.id, 5, 'deliveries', 'At the door: deliveries' from public.levels l
+   where l.language_code = 'ta' and l.number = 4
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'deliveries') is null then raise exception 'unit deliveries (level 4, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'deliveries'), 1, 'rider-calls', 'When the rider calls')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'deliveries'), 2, 'at-the-gate', 'At the gate')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('42a3ab53-e7d3-518d-93ba-aacff03f14c2', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'deliveries') and le.slug = 'rider-calls'), 1,
+    'lokēshan anuppunga', 'லொகேஷன் அனுப்புங்க', 'Please send the location', 'What the rider says when they can''t find you. The same anuppunga (please send) as īmeyil anuppunga, with the English "location".', null,
+    'colloquial', 'respectful', null, 'source_checked', 'Preply-Business · Tanglish-Wiki')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('49bccc56-9e16-5715-ae7a-cb0cc1a4db19', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'deliveries') and le.slug = 'rider-calls'), 2,
+    'anju nimishattula varēn', 'அஞ்சு நிமிஷத்துல வரேன்', 'I''ll be there in five minutes', 'anju (five, Level 1) + nimisham (minute) + -la (in). varēn is "I''m coming" or "I''ll come".', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Bhashafy-Auto')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('2509549e-0c28-5aae-b14f-83a6297bcfba', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'deliveries') and le.slug = 'rider-calls'), 3,
+    'veyiT paNNunga, varēn', 'வெயிட் பண்ணுங்க, வரேன்', 'Please wait, I''m coming', 'konjam veyiT paNNunga from Level 1, cut short, with varēn. Said into the phone on your way down the stairs.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'Bhashafy-Auto')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('55e5a89d-a8b7-5dea-8b31-f2d2a480773f', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'deliveries') and le.slug = 'rider-calls'), 4,
+    'aNNā, jīpē paNNavā?', 'அண்ணா, ஜீபே பண்ணவா?', 'Shall I pay by GPay, anna?', 'aNNā (elder brother) is the polite way to address a rider or driver. paNNavā? is "shall I do?": paNNa (to do) + -vā (shall I?).', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Bhashafy-Auto')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('24397bf6-beb2-5bb2-a8bd-044869539b37', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'deliveries') and le.slug = 'at-the-gate'), 1,
+    'meyin gēTTukku vānga', 'மெயின் கேட்டுக்கு வாங்க', 'Please come to the main gate', 'gēTTukku is the English "gate" with -ukku (to). vānga is the polite "come" from Level 1.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'Bhashafy-Auto')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('45b3ee86-b78b-54a5-a438-8410de38483e', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'deliveries') and le.slug = 'at-the-gate'), 2,
+    'gēT munnāDi niruttunga', 'கேட் முன்னாடி நிறுத்துங்க', 'Please stop in front of the gate', 'munnāDi is "in front of", and it comes after the thing, not before. niruttunga (please stop) is from Level 1.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'Bhashafy-Auto')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('42a3ab53-e7d3-518d-93ba-aacff03f14c2', '49bccc56-9e16-5715-ae7a-cb0cc1a4db19', '2509549e-0c28-5aae-b14f-83a6297bcfba', '55e5a89d-a8b7-5dea-8b31-f2d2a480773f', '24397bf6-beb2-5bb2-a8bd-044869539b37', '45b3ee86-b78b-54a5-a438-8410de38483e');
+delete from public.sentence_variants where sentence_id in ('42a3ab53-e7d3-518d-93ba-aacff03f14c2', '49bccc56-9e16-5715-ae7a-cb0cc1a4db19', '2509549e-0c28-5aae-b14f-83a6297bcfba', '55e5a89d-a8b7-5dea-8b31-f2d2a480773f', '24397bf6-beb2-5bb2-a8bd-044869539b37', '45b3ee86-b78b-54a5-a438-8410de38483e');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('42a3ab53-e7d3-518d-93ba-aacff03f14c2', 1, 'lokēshan', null, 'location (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('42a3ab53-e7d3-518d-93ba-aacff03f14c2', 2, 'anuppunga', null, 'please send', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('49bccc56-9e16-5715-ae7a-cb0cc1a4db19', 1, 'anju', null, 'five', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('49bccc56-9e16-5715-ae7a-cb0cc1a4db19', 2, 'nimishattula', null, 'in (… ) minutes', 'nimisham (minute) + -la (in)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('49bccc56-9e16-5715-ae7a-cb0cc1a4db19', 3, 'varēn', null, 'I''m coming', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('2509549e-0c28-5aae-b14f-83a6297bcfba', 1, 'veyiT', null, 'wait (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('2509549e-0c28-5aae-b14f-83a6297bcfba', 2, 'paNNunga', null, 'please do', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('2509549e-0c28-5aae-b14f-83a6297bcfba', 3, 'varēn', null, 'I''m coming', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('55e5a89d-a8b7-5dea-8b31-f2d2a480773f', 1, 'aNNā', null, 'elder brother (polite address)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('55e5a89d-a8b7-5dea-8b31-f2d2a480773f', 2, 'jīpē', null, 'GPay (payment app)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('55e5a89d-a8b7-5dea-8b31-f2d2a480773f', 3, 'paNNavā', null, 'shall I do?', 'paNNa (to do) + -vā (shall I?)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('24397bf6-beb2-5bb2-a8bd-044869539b37', 1, 'meyin', null, 'main (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('24397bf6-beb2-5bb2-a8bd-044869539b37', 2, 'gēTTukku', null, 'to the gate', 'gēT (gate) + -ukku (to)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('24397bf6-beb2-5bb2-a8bd-044869539b37', 3, 'vānga', null, 'please come', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('45b3ee86-b78b-54a5-a438-8410de38483e', 1, 'gēT', null, 'gate (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('45b3ee86-b78b-54a5-a438-8410de38483e', 2, 'munnāDi', null, 'in front of', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('45b3ee86-b78b-54a5-a438-8410de38483e', 3, 'niruttunga', null, 'please stop', null, array[]::text[]);
+
+-- ta level 4, unit sorting-it-out
+insert into public.units (level_id, position, slug, title)
+  select l.id, 6, 'sorting-it-out', 'Sorting it out: firm but calm' from public.levels l
+   where l.language_code = 'ta' and l.number = 4
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'sorting-it-out') is null then raise exception 'unit sorting-it-out (level 4, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'sorting-it-out'), 1, 'standing-firm', 'Standing firm')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'sorting-it-out'), 2, 'calming-it-down', 'Calming it down')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('0ce36e5f-76b6-5d91-8c54-e21c61583406', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'sorting-it-out') and le.slug = 'standing-firm'), 1,
+    'mīTTar pōDunga', 'மீட்டர் போடுங்க', 'Please put the meter on', 'pōDu (put) with -nga. Calm and clear: you aren''t arguing, you''re asking for the fair way. Say it before the auto moves.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'Bhashafy-Auto')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('c30f40ac-3b00-524b-b4e7-c60a746ba0b1', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'sorting-it-out') and le.slug = 'standing-firm'), 2,
+    'illa aNNā, eksTrā tara muDiyādu', 'இல்ல அண்ணா, எக்ஸ்ட்ரா தர முடியாது', 'No, anna, I can''t pay extra', 'tara is "to give", muDiyādu "can''t (and won''t)". Firm, but aNNā keeps it friendly.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Bhashafy-Auto')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('e885be97-49ce-5796-9e6c-2a0866cdc939', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'sorting-it-out') and le.slug = 'standing-firm'), 3,
+    'rīfaND paNNunga', 'ரீஃபண்ட் பண்ணுங்க', 'Please refund it', 'Any English verb + paNNunga makes a polite request: veyiT paNNunga, kēnsal paNNunga, rīfaND paNNunga. For an order that went wrong.', null,
+    'colloquial', 'respectful', null, 'source_checked', 'Bhashafy-Auto · Tanglish-Wiki')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('4d83c646-f8eb-574a-bbc6-85825f6567dd', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'sorting-it-out') and le.slug = 'calming-it-down'), 1,
+    'basla iDam illa, konjam aDjasT paNNunga', 'பஸ்ல இடம் இல்ல, கொஞ்சம் அட்ஜஸ்ட் பண்ணுங்க', 'There''s no room on the bus, please shift a little', 'konjam aDjasT paNNunga is the Chennai way to ask someone to give a little: on a seat, on a price, on time. iDam is "space, room".', null,
+    'colloquial', 'respectful', null, 'source_checked', 'Bhashafy-Slang · Bhashafy-Auto')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('e8aa9a24-f62a-501e-b2a4-9c88f177d872', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 4 and u.slug = 'sorting-it-out') and le.slug = 'calming-it-down'), 2,
+    'paravāyilla, pirachchanai illa', 'பரவாயில்ல, பிரச்சனை இல்ல', 'It''s fine, no problem', 'Two Level 1 phrases together. They end small arguments: a bump in the lift, a late delivery. Said with a smile.', null,
+    'colloquial', 'neutral', null, 'source_checked', 'Preply · MSU · iLearnTamil')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('0ce36e5f-76b6-5d91-8c54-e21c61583406', 'c30f40ac-3b00-524b-b4e7-c60a746ba0b1', 'e885be97-49ce-5796-9e6c-2a0866cdc939', '4d83c646-f8eb-574a-bbc6-85825f6567dd', 'e8aa9a24-f62a-501e-b2a4-9c88f177d872');
+delete from public.sentence_variants where sentence_id in ('0ce36e5f-76b6-5d91-8c54-e21c61583406', 'c30f40ac-3b00-524b-b4e7-c60a746ba0b1', 'e885be97-49ce-5796-9e6c-2a0866cdc939', '4d83c646-f8eb-574a-bbc6-85825f6567dd', 'e8aa9a24-f62a-501e-b2a4-9c88f177d872');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0ce36e5f-76b6-5d91-8c54-e21c61583406', 1, 'mīTTar', null, 'meter (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('0ce36e5f-76b6-5d91-8c54-e21c61583406', 2, 'pōDunga', null, 'please put', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c30f40ac-3b00-524b-b4e7-c60a746ba0b1', 1, 'illa', null, 'no', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c30f40ac-3b00-524b-b4e7-c60a746ba0b1', 2, 'aNNā', null, 'elder brother (polite address)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c30f40ac-3b00-524b-b4e7-c60a746ba0b1', 3, 'eksTrā', null, 'extra (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c30f40ac-3b00-524b-b4e7-c60a746ba0b1', 4, 'tara', null, 'to give', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('c30f40ac-3b00-524b-b4e7-c60a746ba0b1', 5, 'muDiyādu', null, 'can''t', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('e885be97-49ce-5796-9e6c-2a0866cdc939', 1, 'rīfaND', null, 'refund (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('e885be97-49ce-5796-9e6c-2a0866cdc939', 2, 'paNNunga', null, 'please do', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('4d83c646-f8eb-574a-bbc6-85825f6567dd', 1, 'basla', null, 'on the bus', 'bas (bus) + -la (in)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('4d83c646-f8eb-574a-bbc6-85825f6567dd', 2, 'iDam', null, 'space, room', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('4d83c646-f8eb-574a-bbc6-85825f6567dd', 3, 'illa', null, 'there isn''t', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('4d83c646-f8eb-574a-bbc6-85825f6567dd', 4, 'konjam', null, 'a little', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('4d83c646-f8eb-574a-bbc6-85825f6567dd', 5, 'aDjasT', null, 'adjust (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('4d83c646-f8eb-574a-bbc6-85825f6567dd', 6, 'paNNunga', null, 'please do', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('e8aa9a24-f62a-501e-b2a4-9c88f177d872', 1, 'paravāyilla', null, 'it''s okay', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('e8aa9a24-f62a-501e-b2a4-9c88f177d872', 2, 'pirachchanai', null, 'problem', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('e8aa9a24-f62a-501e-b2a4-9c88f177d872', 3, 'illa', null, 'there isn''t', null, array[]::text[]);
+
+-- ta level 5, unit chennai-slang
+insert into public.units (level_id, position, slug, title)
+  select l.id, 1, 'chennai-slang', 'Chennai street talk' from public.levels l
+   where l.language_code = 'ta' and l.number = 5
+  on conflict (level_id, slug) do update set title = excluded.title, position = excluded.position;
+do $$ begin if (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 5 and u.slug = 'chennai-slang') is null then raise exception 'unit chennai-slang (level 5, ta) is missing: run the migrations first'; end if; end $$;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 5 and u.slug = 'chennai-slang'), 1, 'talking-like-a-local', 'Talking like a local')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.lessons (unit_id, position, slug, title) values ((select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 5 and u.slug = 'chennai-slang'), 2, 'great-lame-teasing', 'Great, lame, teasing')
+  on conflict (unit_id, slug) do update set position = excluded.position, title = excluded.title;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('40513e01-0613-5785-bf94-e349050bcc5d', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 5 and u.slug = 'chennai-slang') and le.slug = 'talking-like-a-local'), 1,
+    'machchān, enga irukka?', 'மச்சான், எங்க இருக்க?', 'Bro, where are you?', 'machchān (brother-in-law) is Chennai''s "bro" for a close friend. enga irukka? is the casual "where are you?", the -īnga ending dropped.', null,
+    'colloquial', 'casual', null, 'source_checked', 'TypeTamil · Bhashafy-Slang · Preply-Slang')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('182ea624-77e3-5891-a422-c9e61dbdd148', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 5 and u.slug = 'chennai-slang') and le.slug = 'talking-like-a-local'), 2,
+    'machchi, innikku paDattukku varriyā?', 'மச்சி, இன்னிக்கு படத்துக்கு வர்றியா?', 'Dude, coming to the movie today?', 'machchi is machchān''s shorter twin. paDam is a film, paDattukku "to the film". varriyā? is "are you coming?" to a friend.', null,
+    'colloquial', 'casual', null, 'source_checked', 'TypeTamil')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('1550e2ef-b3be-5f0f-94ff-26ce5f7517c0', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 5 and u.slug = 'chennai-slang') and le.slug = 'talking-like-a-local'), 3,
+    'enna machchi, semma gujālā?', 'என்ன மச்சி, செம்ம குஜாலா?', 'What''s up, dude, having a great time?', 'gujāl is pure Madras Bashai for joy. semma (super) makes it big. Ask it when a friend can''t stop smiling.', null,
+    'colloquial', 'casual', null, 'source_checked', 'LBB · MadrasBashai')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('9dbc6464-7380-5618-80dd-981a2a4086df', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 5 and u.slug = 'chennai-slang') and le.slug = 'talking-like-a-local'), 4,
+    'gettu machchi!', 'கெத்து மச்சி!', 'So cool, dude!', 'gettu is swagger, style. Say it when a friend pulls off something cool.', null,
+    'colloquial', 'casual', null, 'source_checked', 'LBB · MadrasBashai · Bhashafy-Slang')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('aa53ce03-df96-580b-ab57-2b5566bd9007', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 5 and u.slug = 'chennai-slang') and le.slug = 'great-lame-teasing'), 1,
+    'paDam semma!', 'படம் செம்ம!', 'The film was awesome!', 'semma is Chennai''s all-purpose "super". No verb needed: just the thing, then semma. Stretch it out, semmmma, for extra feeling.', null,
+    'colloquial', 'casual', null, 'source_checked', 'TypeTamil · MadrasBashai · LBB')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('daa65070-eb1c-5b1a-be48-099ac8790bf6', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 5 and u.slug = 'chennai-slang') and le.slug = 'great-lame-teasing'), 2,
+    'paDam semma mokka', 'படம் செம்ம மொக்க', 'The film was so lame', 'mokka is lame, boring. Before another word semma just means "really", so it works for bad things too. A bad joke is a mokka joke.', null,
+    'colloquial', 'casual', null, 'source_checked', 'TypeTamil · MadrasBashai · LBB')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('59cd7ad0-4404-5657-a0c4-b57d0159ee77', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 5 and u.slug = 'chennai-slang') and le.slug = 'great-lame-teasing'), 3,
+    'un samaiyal vēra leval', 'உன் சமையல் வேற லெவல்', 'Your cooking is next level', 'vēra (other, different) + the English "level": something on another level. The highest praise a friend''s cooking can get.', null,
+    'colloquial', 'casual', null, 'source_checked', 'TypeTamil · LBB · Preply-Slang')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('f5833d0f-a321-5b5f-99c7-09dd1d5e675d', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 5 and u.slug = 'chennai-slang') and le.slug = 'great-lame-teasing'), 4,
+    'ellārum ennai kalāykkirānga', 'எல்லாரும் என்னை கலாய்க்கிறாங்க', 'Everyone''s teasing me', 'kalāy is to tease, to roast a friend for fun. It''s playful, never mean. ellārum is "everyone".', null,
+    'colloquial', 'casual', null, 'source_checked', 'TypeTamil · MadrasBashai')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+insert into public.sentences (id, language_code, lesson_id, position, text_roman, text_script, meaning_en, why_note,
+    pronunciation_note, register, formality, region, validation_status, source_ref)
+  values ('770392d4-e5ae-5eb3-aa8b-2624fb7fee20', 'ta', (select le.id from public.lessons le where le.unit_id = (select u.id from public.units u join public.levels l on l.id = u.level_id
+       where l.language_code = 'ta' and l.number = 5 and u.slug = 'chennai-slang') and le.slug = 'great-lame-teasing'), 5,
+    'romba sīn pōDāda', 'ரொம்ப சீன் போடாத', 'Stop showing off so much', 'sīn is the English "scene": sīn pōDu is "put on a scene", to show off or make a drama. pōDāda is "don''t put".', null,
+    'colloquial', 'casual', null, 'source_checked', 'TypeTamil · Preply-Slang')
+  on conflict (id) do update set lesson_id = excluded.lesson_id, position = excluded.position,
+    text_roman = excluded.text_roman, text_script = excluded.text_script, meaning_en = excluded.meaning_en,
+    why_note = excluded.why_note, pronunciation_note = excluded.pronunciation_note, register = excluded.register,
+    formality = excluded.formality, region = excluded.region, validation_status = excluded.validation_status,
+    source_ref = excluded.source_ref;
+delete from public.sentence_tokens where sentence_id in ('40513e01-0613-5785-bf94-e349050bcc5d', '182ea624-77e3-5891-a422-c9e61dbdd148', '1550e2ef-b3be-5f0f-94ff-26ce5f7517c0', '9dbc6464-7380-5618-80dd-981a2a4086df', 'aa53ce03-df96-580b-ab57-2b5566bd9007', 'daa65070-eb1c-5b1a-be48-099ac8790bf6', '59cd7ad0-4404-5657-a0c4-b57d0159ee77', 'f5833d0f-a321-5b5f-99c7-09dd1d5e675d', '770392d4-e5ae-5eb3-aa8b-2624fb7fee20');
+delete from public.sentence_variants where sentence_id in ('40513e01-0613-5785-bf94-e349050bcc5d', '182ea624-77e3-5891-a422-c9e61dbdd148', '1550e2ef-b3be-5f0f-94ff-26ce5f7517c0', '9dbc6464-7380-5618-80dd-981a2a4086df', 'aa53ce03-df96-580b-ab57-2b5566bd9007', 'daa65070-eb1c-5b1a-be48-099ac8790bf6', '59cd7ad0-4404-5657-a0c4-b57d0159ee77', 'f5833d0f-a321-5b5f-99c7-09dd1d5e675d', '770392d4-e5ae-5eb3-aa8b-2624fb7fee20');
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('40513e01-0613-5785-bf94-e349050bcc5d', 1, 'machchān', null, 'bro, mate', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('40513e01-0613-5785-bf94-e349050bcc5d', 2, 'enga', null, 'where', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('40513e01-0613-5785-bf94-e349050bcc5d', 3, 'irukka', null, 'are (you, casual)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('182ea624-77e3-5891-a422-c9e61dbdd148', 1, 'machchi', null, 'dude, mate', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('182ea624-77e3-5891-a422-c9e61dbdd148', 2, 'innikku', null, 'today', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('182ea624-77e3-5891-a422-c9e61dbdd148', 3, 'paDattukku', null, 'to the movie', 'paDam (film) + -ukku (to)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('182ea624-77e3-5891-a422-c9e61dbdd148', 4, 'varriyā', null, 'are you coming? (casual)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1550e2ef-b3be-5f0f-94ff-26ce5f7517c0', 1, 'enna', null, 'what', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1550e2ef-b3be-5f0f-94ff-26ce5f7517c0', 2, 'machchi', null, 'dude, mate', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1550e2ef-b3be-5f0f-94ff-26ce5f7517c0', 3, 'semma', null, 'super, really', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('1550e2ef-b3be-5f0f-94ff-26ce5f7517c0', 4, 'gujālā', null, 'happy, having fun?', 'gujāl (joy) + -ā (question)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('9dbc6464-7380-5618-80dd-981a2a4086df', 1, 'gettu', null, 'swagger, cool', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('9dbc6464-7380-5618-80dd-981a2a4086df', 2, 'machchi', null, 'dude, mate', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('aa53ce03-df96-580b-ab57-2b5566bd9007', 1, 'paDam', null, 'film', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('aa53ce03-df96-580b-ab57-2b5566bd9007', 2, 'semma', null, 'awesome', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('daa65070-eb1c-5b1a-be48-099ac8790bf6', 1, 'paDam', null, 'film', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('daa65070-eb1c-5b1a-be48-099ac8790bf6', 2, 'semma', null, 'really', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('daa65070-eb1c-5b1a-be48-099ac8790bf6', 3, 'mokka', null, 'lame, boring', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('59cd7ad0-4404-5657-a0c4-b57d0159ee77', 1, 'un', null, 'your (casual)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('59cd7ad0-4404-5657-a0c4-b57d0159ee77', 2, 'samaiyal', null, 'cooking', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('59cd7ad0-4404-5657-a0c4-b57d0159ee77', 3, 'vēra', null, 'other, different', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('59cd7ad0-4404-5657-a0c4-b57d0159ee77', 4, 'leval', null, 'level (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('f5833d0f-a321-5b5f-99c7-09dd1d5e675d', 1, 'ellārum', null, 'everyone', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('f5833d0f-a321-5b5f-99c7-09dd1d5e675d', 2, 'ennai', null, 'me', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('f5833d0f-a321-5b5f-99c7-09dd1d5e675d', 3, 'kalāykkirānga', null, '(they) are teasing', 'kalāy (tease) + -kkirānga (they are …ing)', array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('770392d4-e5ae-5eb3-aa8b-2624fb7fee20', 1, 'romba', null, 'too much', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('770392d4-e5ae-5eb3-aa8b-2624fb7fee20', 2, 'sīn', null, 'scene, drama (English word)', null, array[]::text[]);
+insert into public.sentence_tokens (sentence_id, position, surface_roman, lemma_roman, gloss_en, breakdown, grammar_tags)
+  values ('770392d4-e5ae-5eb3-aa8b-2624fb7fee20', 3, 'pōDāda', null, 'don''t put on', null, array[]::text[]);
+
 commit;
 
 -- kn tutor scenes
@@ -6171,7 +9111,14 @@ insert into public.scenarios (language_code, slug, title, persona, setting, goal
   ('ta', 'new-neighbour', 'Meeting a new neighbour', 'Meenakshi, a friendly woman in her fifties who lives in the flat opposite yours in a Chennai apartment building. Warm, curious, speaks simple everyday Chennai Tamil.', 'You have just moved in. She greets you at the stairs.', 'Greet each other, ask how each other are, say your name and where you are from, ask whether the learner has eaten, say goodbye politely.', 'Try: vaNakkam · eppaDi irukkīnga? · nallā irukkēn, nīnga?', 1, 1),
   ('ta', 'tea-stall', 'At a tea stall', 'Murugan, who runs a small tea and coffee stall near a bus stop in Chennai. Busy, quick, friendly, speaks casual Chennai Tamil.', 'You walk up to the stall in the morning.', 'Order coffee or tea, ask for water, ask how much it is, say thank you.', 'Try: oru kāppi kuDunga · taNNi irukkā? · evvaLavu?', 1, 2),
   ('ta', 'auto-ride', 'Taking an auto', 'Selvam, a Chennai auto-rickshaw driver. Direct, a little impatient, but helpful. Speaks casual Chennai Tamil and grumbles about traffic.', 'You wave down an auto on the main road.', 'Say where you want to go, ask how much, agree or refuse politely, ask him to go slowly or stop at the right place, say thank you at the end.', 'Try: evvaLavu? · konjam meduvā pōnga · inga niruttunga', 1, 3),
-  ('ta', 'asking-the-way', 'Asking the way', 'Kavitha, a college student waiting at a bus stop in Mylapore, Chennai. Helpful and patient, speaks everyday Chennai Tamil, slows down if asked.', 'You are looking for a place nearby and ask her for help.', 'Ask where a place is, understand that it is near or over there, ask her to repeat or speak slowly when needed, thank her.', 'Try: TāyleT enga irukku? · tirumba sollunga · romba nandri', 1, 4)
+  ('ta', 'asking-the-way', 'Asking the way', 'Kavitha, a college student waiting at a bus stop in Mylapore, Chennai. Helpful and patient, speaks everyday Chennai Tamil, slows down if asked.', 'You are looking for a place nearby and ask her for help.', 'Ask where a place is, understand that it is near or over there, ask her to repeat or speak slowly when needed, thank her.', 'Try: TāyleT enga irukku? · tirumba sollunga · romba nandri', 1, 4),
+  ('ta', 'weekend-chat', 'What did you do yesterday?', 'Priya, a cheerful colleague at a Chennai IT office in her late twenties. She wants to know what the learner did yesterday. Uses simple past tense (pōnēn, vandēn, pāttēn, senjīnga?) and talks about her own day too. Speaks casual Chennai Tamil.', 'Monday morning at the office coffee machine.', 'Say what you did yesterday (where you went, what you watched), ask what she did, say something you didn''t do, and say you have to go back to work.', 'Try: nīnga nēttu enna senjīnga? · nān nēttu paDam pāttēn · nān pōgaNum', 2, 5),
+  ('ta', 'neighbour-family', 'Meenakshi asks about your family', 'Meenakshi, the friendly neighbour in her fifties from the flat opposite. She meets the learner again a week later and asks about their family: parents, brothers and sisters, where they live. Talks about her own grandchildren. Simple everyday Chennai Tamil.', 'You meet her at the gate of your building in the evening.', 'Say who is in your family, ask how her family is, say what you like (coffee, tea or milk), and say goodbye politely.', 'Try: unga appā ammā eppaDi irukkānga? · enakku oru tambi irukkān · āmā, kāppi piDikkum', 2, 6),
+  ('ta', 'pharmacy', 'At the pharmacy', 'Ganesh, the pharmacist at a small neighbourhood medical shop in Chennai. Kind, practical, asks what the problem is and since when, suggests something simple, and says when to see a doctor. Never gives real medical advice beyond common over-the-counter care and always suggests a doctor for anything serious. Speaks simple Chennai Tamil.', 'You walk in feeling unwell in the evening.', 'Say you don''t feel well, describe one or two symptoms (fever, headache, stomach ache), ask for medicine, ask how much it is, ask if there is a doctor nearby, and say thank you.', 'Try: enakku uDambu sari illa · reNDu nāLā kāychchal · talaivali marundu vēNum', 3, 7),
+  ('ta', 'flat-hunting', 'Looking at a flat to rent', 'Ravi, a Chennai house owner showing a 1BHK flat to rent. Friendly but firm about rent and advance; proud of the flat; admits a small problem (the fan isn''t working, water comes only in the morning) when asked. Speaks casual Chennai Tamil.', 'He opens the door of the flat for you to see.', 'Ask if the flat is vacant, ask the rent, react to the price and ask for less, ask about the water supply, point out something that isn''t working, and say you''ll come back later or agree.', 'Try: vīDu kāliyā irukkā? · vāDagai evvaLavu? · romba kāsTliyā irukku', 3, 8),
+  ('ta', 'colleague-needs-help', 'A colleague needs a hand', 'Divya, a friendly colleague at a Chennai IT office, a little stressed about a deadline. Chatty, uses English work words (meeting, deadline, mail) inside casual Chennai Tamil, like real offices do.', 'She stops at your desk in the afternoon.', 'She asks if you have a moment and wants help with something. The learner says they have work but listens, gives a reason with adanāla, makes a plan with -nā (if you want, if you can''t), and agrees on when to meet.', 'Try: enakku vēla irukku, ānā paravāyilla · enakku vēla irukku, adanāla nāLaikku pāppōm · nān mīTTinla irukkēn', 4, 9),
+  ('ta', 'lost-delivery-rider', 'The delivery rider can''t find you', 'Karthik, a food-delivery rider phoning from his bike near your apartment. In a hurry, a bit lost, asks short questions. When he finally arrives he wants extra money for the long wait; he backs down if the learner stays calm and firm. Speaks fast, casual Chennai Tamil.', 'Your phone rings. It''s the rider, and he can''t find the building.', 'Tell him to come to the main gate, say you''re coming in five minutes, ask him to wait, refuse the extra charge politely, and end things calmly.', 'Try: meyin gēTTukku vānga · anju nimishattula varēn · illa aNNā, eksTrā tara muDiyādu', 4, 10),
+  ('ta', 'old-friend-at-the-tea-shop', 'Bumping into an old friend', 'Arun, your old college friend, delighted to run into you at a tea shop in Mylapore. Loud, warm, full of Chennai slang (machchi, machchān, semma, gettu, mokka, vēra leval, kalāy), jumps between topics: the food, a new film, a friend who keeps teasing everyone, and whether you''re coming to the movie tonight. Keeps it friendly and never crude.', 'Standing at a tea shop counter, glass of tea in hand.', 'Greet him like a local, talk about a film with semma or mokka, praise the food with vēra leval, react to his gossip, and say whether you''re coming to the movie.', 'Try: enna machchi, semma gujālā? · paDam semma! · gettu machchi!', 5, 11)
 on conflict (language_code, slug) do update set
   title = excluded.title, persona = excluded.persona, setting = excluded.setting, goals = excluded.goals,
   opening_hint = excluded.opening_hint, min_level = excluded.min_level, position = excluded.position;

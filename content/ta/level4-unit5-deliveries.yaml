@@ -1,0 +1,148 @@
+# Tamil · Level 4 · Unit 5: At the door: deliveries
+#
+# Spoken Chennai Tamil, written the way it is said (இருக்கேன், not the book
+# form இருக்கிறேன்). `roman` is what learners read; `script` is used by speech
+# services and to check `roman`. Tamil script does not mark k/g, t/d, T/D, p/b
+# or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   Bhashafy-Auto    bhashafy.com/blogs/how-to-talk-to-your-auto-driver-in-tamil-practical-guide-for-daily-commutes
+#                    (calling a driver to pick you up: "Anju nimishathula varen", "Wait
+#                    pannunga, varen", "Main gate-ku vaanga", "Gate munnaadi niruthunga",
+#                    "Anna, UPI/GPay pannavaa?")
+#   Preply-Business  preply.com/en/blog/tamil-business-vocabulary (ஈமெயில் அனுப்புங்க,
+#                    "send the email": English noun + anuppunga)
+#   Tanglish-Wiki    en.wikipedia.org/wiki/Tanglish (English words inside Tamil, with
+#                    paṇṇu "do": drive paṇṇu, open paṇṇi)
+
+language: ta
+level: 4
+unit: deliveries
+unit_title: "At the door: deliveries"
+unit_position: 5
+lessons:
+  - slug: rider-calls
+    title: When the rider calls
+    sentences:
+      - id: rider-asks-send-location
+        roman: lokēshan anuppunga
+        script: லொகேஷன் அனுப்புங்க
+        meaning: Please send the location
+        why: >-
+          What the rider says when they can't find you. The same anuppunga (please
+          send) as īmeyil anuppunga, with the English "location".
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - Preply-Business
+          - Tanglish-Wiki
+        tokens:
+          - word: lokēshan
+            gloss: location (English word)
+          - word: anuppunga
+            gloss: please send
+      - id: coming-in-five-minutes
+        roman: anju nimishattula varēn
+        script: அஞ்சு நிமிஷத்துல வரேன்
+        meaning: I'll be there in five minutes
+        why: >-
+          anju (five, Level 1) + nimisham (minute) + -la (in). varēn is "I'm
+          coming" or "I'll come".
+        register: colloquial
+        status: source_checked
+        sources:
+          - Bhashafy-Auto
+        tokens:
+          - word: anju
+            gloss: five
+          - word: nimishattula
+            gloss: in (… ) minutes
+            breakdown: nimisham (minute) + -la (in)
+          - word: varēn
+            gloss: I'm coming
+      - id: please-wait-im-coming
+        roman: veyiT paNNunga, varēn
+        script: வெயிட் பண்ணுங்க, வரேன்
+        meaning: Please wait, I'm coming
+        why: >-
+          konjam veyiT paNNunga from Level 1, cut short, with varēn. Said into
+          the phone on your way down the stairs.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - Bhashafy-Auto
+        tokens:
+          - word: veyiT
+            gloss: wait (English word)
+          - word: paNNunga
+            gloss: please do
+          - word: varēn
+            gloss: I'm coming
+      - id: anna-shall-i-gpay
+        roman: aNNā, jīpē paNNavā?
+        script: அண்ணா, ஜீபே பண்ணவா?
+        meaning: Shall I pay by GPay, anna?
+        why: >-
+          aNNā (elder brother) is the polite way to address a rider or driver.
+          paNNavā? is "shall I do?": paNNa (to do) + -vā (shall I?).
+        register: colloquial
+        status: source_checked
+        sources:
+          - Bhashafy-Auto
+        tokens:
+          - word: aNNā
+            gloss: elder brother (polite address)
+          - word: jīpē
+            gloss: GPay (payment app)
+          - word: paNNavā
+            gloss: shall I do?
+            breakdown: paNNa (to do) + -vā (shall I?)
+  - slug: at-the-gate
+    title: At the gate
+    sentences:
+      - id: come-to-the-main-gate
+        roman: meyin gēTTukku vānga
+        script: மெயின் கேட்டுக்கு வாங்க
+        meaning: Please come to the main gate
+        why: >-
+          gēTTukku is the English "gate" with -ukku (to). vānga is the polite
+          "come" from Level 1.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - Bhashafy-Auto
+        tokens:
+          - word: meyin
+            gloss: main (English word)
+          - word: gēTTukku
+            gloss: to the gate
+            breakdown: gēT (gate) + -ukku (to)
+          - word: vānga
+            gloss: please come
+      - id: stop-in-front-of-the-gate
+        roman: gēT munnāDi niruttunga
+        script: கேட் முன்னாடி நிறுத்துங்க
+        meaning: Please stop in front of the gate
+        why: >-
+          munnāDi is "in front of", and it comes after the thing, not before.
+          niruttunga (please stop) is from Level 1.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - Bhashafy-Auto
+        tokens:
+          - word: gēT
+            gloss: gate (English word)
+          - word: munnāDi
+            gloss: in front of
+          - word: niruttunga
+            gloss: please stop

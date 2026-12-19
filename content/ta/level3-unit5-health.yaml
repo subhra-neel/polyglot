@@ -1,0 +1,182 @@
+# Tamil · Level 3 · Unit 5: I have a fever: feeling unwell
+#
+# Spoken Chennai Tamil, written the way it is said (இருக்கு, வேணும், not the book
+# forms இருக்கிறது, வேண்டும்). `roman` is what learners read; `script` is used by
+# speech services and to check `roman`. Tamil script does not mark k/g, t/d, T/D,
+# p/b or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   iLearnTamil  ilearntamil.com spoken Tamil lesson 3 ("எனக்கு உடம்பு சரி இல்ல");
+#                …/survival-phrases-in-spoken-tamil ("எனக்கு தலை வலிக்குது");
+#                …/conversation-practice-in-tamil-and-english-1 (at the hospital: "ரெண்டு
+#                நாளா காய்ச்சல் டாக்டர்", "இந்த மாத்திரைய மூணு வேளை சாப்பாட்டுக்கு அப்புறம்
+#                மூணு நாளுக்கு சாப்பிடணும்")
+#   UChicago     tamilcourse.uchicago.edu (spoken Tamil in Tamil script): node/34 "ஒடம்பு
+#                சரியில்லை"; node/38 "எனக்கு வயித்து வலி", "… டாக்டர் யாராவது பக்கத்துலே
+#                இருக்காரா?"; node/122 வேணும் = written வேண்டும்; node/137 "மருந்து இருக்கா?"
+#   Preply       preply.com/en/blog/body-parts-in-tamil ("தலைவலி மருந்து வேண்டும்", I need
+#                headache medicine), …/tamil-medical-terminology (காய்ச்சல் fever,
+#                தலைவலி headache, மருந்து medicine)
+
+language: ta
+level: 3
+unit: health
+unit_title: "I have a fever: feeling unwell"
+unit_position: 5
+lessons:
+  - slug: im-not-well
+    title: I'm not well
+    sentences:
+      - id: im-not-feeling-well
+        roman: enakku uDambu sari illa
+        script: எனக்கு உடம்பு சரி இல்ல
+        meaning: I'm not feeling well
+        why: >-
+          "To me, the body is not right." uDambu is the body, sari is right, okay,
+          and illa is Level 1's "isn't". Many people say oDambu. It is also the
+          usual reason given for missing work.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - UChicago
+        tokens:
+          - word: enakku
+            gloss: to me
+          - word: uDambu
+            gloss: body, health
+          - word: sari
+            gloss: right, okay
+          - word: illa
+            gloss: is not
+      - id: fever-for-two-days
+        roman: reNDu nāLā kāychchal
+        script: ரெண்டு நாளா காய்ச்சல்
+        meaning: I've had a fever for two days
+        why: >-
+          What you tell the doctor first. nāLā is "for … days" (nāL, day, + -ā);
+          kāychchal is fever. No verb is needed.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - Preply
+        tokens:
+          - word: reNDu
+            gloss: two
+          - word: nāLā
+            gloss: for (… days)
+            breakdown: nāL (day) + -ā
+          - word: kāychchal
+            gloss: fever
+      - id: my-head-hurts
+        roman: enakku talai valikkudu
+        script: எனக்கு தலை வலிக்குது
+        meaning: I have a headache
+        why: >-
+          "To me, the head is aching." talai is head and valikkudu is "it aches".
+          The noun for a headache is talaivali, one word.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: enakku
+            gloss: to me
+          - word: talai
+            gloss: head
+          - word: valikkudu
+            gloss: it aches
+            breakdown: vali (ache) + -kkudu (it does)
+      - id: i-have-a-stomach-ache
+        roman: enakku vayittu vali
+        script: எனக்கு வயித்து வலி
+        meaning: I have a stomach ache
+        why: >-
+          vayittu vali is "stomach pain" (vayiru, stomach; vali, pain). Same
+          enakku + noun frame as enakku taNNi vēNum.
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: enakku
+            gloss: to me
+          - word: vayittu
+            gloss: stomach (of the)
+            breakdown: vayiru (stomach), joined form
+          - word: vali
+            gloss: pain, ache
+  - slug: doctor-and-medicine
+    title: Doctor and medicine
+    sentences:
+      - id: is-there-a-doctor-nearby
+        roman: pakkattula DākTar irukkārā?
+        script: பக்கத்துல டாக்டர் இருக்காரா?
+        meaning: Is there a doctor nearby?
+        why: >-
+          irukkārā? is the respectful "is he or she there?": a doctor gets the
+          respectful -ār ending, not irukkā. Everyone says DākTar.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: pakkattula
+            gloss: nearby
+          - word: DākTar
+            gloss: doctor
+          - word: irukkārā
+            gloss: is (he or she) there? (respectful)
+            breakdown: irukk (be) + -ār (respectful) + -ā (question)
+      - id: i-need-headache-medicine
+        roman: talaivali marundu vēNum
+        script: தலைவலி மருந்து வேணும்
+        meaning: I need something for a headache
+        why: >-
+          marundu is medicine. Ask at the medical shop with Level 1's vēNum.
+          To ask whether they stock it: marundu irukkā?
+        register: colloquial
+        status: source_checked
+        sources:
+          - Preply
+          - UChicago
+        tokens:
+          - word: talaivali
+            gloss: headache
+          - word: marundu
+            gloss: medicine
+          - word: vēNum
+            gloss: is needed
+      - id: take-this-tablet-after-food
+        roman: inda māttiraiya sāppāTTukku appuram sāppiDaNum
+        script: இந்த மாத்திரைய சாப்பாட்டுக்கு அப்புறம் சாப்பிடணும்
+        meaning: You should take this tablet after food
+        why: >-
+          What the doctor tells you. Tablets are "eaten": sāppiDaNum, "must eat".
+          māttiraiya is māttirai (tablet) marked as the thing taken;
+          sāppāTTukku appuram is "after food".
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: inda
+            gloss: this
+          - word: māttiraiya
+            gloss: tablet (object)
+            breakdown: māttirai (tablet) + -a (object)
+          - word: sāppāTTukku
+            gloss: to food, food
+            breakdown: sāppāDu (food) + -kku
+          - word: appuram
+            gloss: after
+          - word: sāppiDaNum
+            gloss: must take (must eat)
+            breakdown: sāppiDu (eat) + -aNum (must)

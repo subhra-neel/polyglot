@@ -1,0 +1,256 @@
+# Tamil · Level 2 · Unit 2: Yesterday: what I did
+#
+# Spoken Chennai Tamil, written the way it is said (போனேன், பாத்தேன், not the
+# book form பார்த்தேன்). `roman` is what learners read; `script` is used by speech
+# services and to check `roman`. Tamil script does not mark k/g, t/d, T/D, p/b
+# or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   Preply-past  preply.com/en/blog/tamil-past-tense (போனேன் I went, வந்தேன் I came,
+#                குடித்தேன், படித்தேன்; spoken negatives பார்க்கல, சாப்பிடல)
+#   UChicago     tamilcourse.uchicago.edu, Jim and Raja conversations: node/32 ("நீங்க
+#                நேத்து எத்தனை மணிக்கு வீட்டுக்கு போய் சேந்தீங்க?", "ராஜா நேத்து
+#                ராத்திரி சாப்பிடலை"), node/35 ("நான் பரிச்சைக்கு நல்லா படிச்சேன்",
+#                "அம்மா வீட்டுக்கு வந்தாங்க"), node/27 ("வரலை is pronounced as வரல"),
+#                node/116 past tense (செஞ்சான் he did, போனான் he went), node/122
+#                spoken ↔ written spelling (வந்தாங்க ← வந்தார்கள், நாங்க ← நாங்கள்,
+#                வரலை ← வரவில்லை)
+#   MSU          Mohan and Ranjan, Basic Tamil (openbooks.lib.msu.edu/basictamil,
+#                CC BY-NC 4.0): 2.5 "to be" (spoken "நா இந்திய போயிருக்கேன்" I have
+#                been to India; "அவங்க"), 2.7 notes on spoken Tamil (பார்த்தேன் →
+#                பாத்தேன், படித்தேன் → படிச்சேன்)
+#   Sublearn     sublearn.com/learn/ta/grammar/chapter/what-happened-yesterday-past-tense
+#                ("நான் படம் பார்த்தேன்" I watched a movie)
+#   Schiffman    H. Schiffman, A Grammar of Spoken Tamil (ccat.sas.upenn.edu/plc/tamilweb),
+#                ch. 6 §7 ordinary negatives: infinitive + -lle, "poohalle" didn't go,
+#                "varalle" didn't come
+
+language: ta
+level: 2
+unit: yesterday
+unit_title: "Yesterday: what I did"
+unit_position: 2
+lessons:
+  - slug: i-went-i-came
+    title: I went, I came, I did
+    sentences:
+      - id: i-went-home-yesterday
+        roman: nān nēttu vīTTukku pōnēn
+        script: நான் நேத்து வீட்டுக்கு போனேன்
+        meaning: I went home yesterday
+        why: >-
+          The past "I" ending is -ēn after a past stem: pōnēn (I went),
+          vandēn (I came), pāttēn (I saw). Think of pōrēn as an arrow
+          pointing forward and pōnēn as a full stop: done. nēttu is
+          yesterday (books: nētru).
+        register: colloquial
+        status: source_checked
+        sources:
+          - Preply-past
+          - UChicago
+        tokens:
+          - word: nān
+            gloss: I
+          - word: nēttu
+            gloss: yesterday
+          - word: vīTTukku
+            gloss: to home
+          - word: pōnēn
+            gloss: I went
+            breakdown: pō (go) + -n- (past) + -ēn (I)
+      - id: yes-i-came
+        roman: āmā, vandēn
+        script: ஆமா, வந்தேன்
+        meaning: Yes, I came
+        why: >-
+          vandēn = vā (come), past, I. The verb changes shape in the past (vā
+          → vand-), like "come" → "came" in English.
+        register: colloquial
+        status: source_checked
+        sources:
+          - Preply-past
+        tokens:
+          - word: āmā
+            gloss: yes
+          - word: vandēn
+            gloss: I came
+            breakdown: vā (come), past vand- + -ēn (I)
+      - id: i-watched-a-film
+        roman: nān nēttu paDam pāttēn
+        script: நான் நேத்து படம் பாத்தேன்
+        meaning: Yesterday I watched a film
+        why: >-
+          pāru (see, watch) → pāttēn (I saw). Books write pārttēn; speech
+          drops the r. paDam is a film (or a picture).
+        register: colloquial
+        status: source_checked
+        sources:
+          - MSU
+          - Sublearn
+        tokens:
+          - word: nān
+            gloss: I
+          - word: nēttu
+            gloss: yesterday
+          - word: paDam
+            gloss: film
+          - word: pāttēn
+            gloss: I watched, I saw
+            breakdown: pāru (see), past pātt- + -ēn (I)
+      - id: i-studied-for-the-exam
+        roman: nān parichchaikku nallā paDichchēn
+        script: நான் பரிச்சைக்கு நல்லா படிச்சேன்
+        meaning: I studied hard for the exam
+        why: >-
+          paDi (study, read) → paDichchēn (I studied); books write paDittēn,
+          speech says chch. parichchai (exam) + -kku (for), and nallā (well),
+          the same nallā as in nallā irukkēn.
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+          - MSU
+        tokens:
+          - word: nān
+            gloss: I
+          - word: parichchaikku
+            gloss: for the exam
+            breakdown: parichchai (exam) + -kku (for)
+          - word: nallā
+            gloss: well
+          - word: paDichchēn
+            gloss: I studied
+            breakdown: paDi (study), past paDichch- + -ēn (I)
+      - id: ive-been-to-madurai
+        roman: nān maduraikku pōyirukkēn
+        script: நான் மதுரைக்கு போயிருக்கேன்
+        meaning: I've been to Madurai
+        why: >-
+          pōyi (having gone) + irukkēn (I am): "I am, having gone". It's how
+          you say you have been somewhere. madurai + -kku (to).
+        register: colloquial
+        status: source_checked
+        sources:
+          - MSU
+        tokens:
+          - word: nān
+            gloss: I
+          - word: maduraikku
+            gloss: to Madurai
+            breakdown: madurai + -kku (to)
+          - word: pōyirukkēn
+            gloss: I have gone, I've been
+            breakdown: pōyi (having gone) + irukkēn (I am)
+      - id: they-came-yesterday
+        roman: avanga nēttu vandānga
+        script: அவங்க நேத்து வந்தாங்க
+        meaning: They came yesterday / She or he came yesterday (respectful)
+        why: >-
+          -ānga is the "they" or respectful "he/she" ending: vandānga. Books
+          write vandārgaL. Use it for your mother too: ammā vandānga.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - UChicago
+          - MSU
+        tokens:
+          - word: avanga
+            gloss: they, she or he (respectful)
+          - word: nēttu
+            gloss: yesterday
+          - word: vandānga
+            gloss: came (they)
+            breakdown: vand- (came) + -ānga (they)
+  - slug: what-did-you-do
+    title: What did you do? I didn't go
+    sentences:
+      - id: what-did-you-do-yesterday
+        roman: nīnga nēttu enna senjīnga?
+        script: நீங்க நேத்து என்ன செஞ்சீங்க?
+        meaning: What did you do yesterday?
+        why: >-
+          The past "you" (respectful) ends in -īnga: senjīnga, from sey (do).
+          Ask with -īnga, answer with -ēn: enna senjīnga? → paDam pāttēn.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: nīnga
+            gloss: you (respectful)
+          - word: nēttu
+            gloss: yesterday
+          - word: enna
+            gloss: what
+          - word: senjīnga
+            gloss: did you do (respectful)
+            breakdown: sey (do), past senj- + -īnga (you)
+      - id: i-didnt-come
+        roman: nān varala
+        script: நான் வரல
+        meaning: I didn't come
+        why: >-
+          The past negative is simpler than the positive: verb + la, the same
+          for everyone. vā → varala, pō → pōgala. One switch for "didn't",
+          the same -la as in puriyala (I didn't understand).
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+          - Schiffman
+        tokens:
+          - word: nān
+            gloss: I
+          - word: varala
+            gloss: didn't come
+            breakdown: vara (come) + -la (not)
+      - id: we-didnt-go-there
+        roman: nānga anga pōgala
+        script: நாங்க அங்க போகல
+        meaning: We didn't go there
+        why: >-
+          nānga is "we" (books: nāngaL). Same -la ending as for "I": the
+          negative doesn't change with the person, so there is nothing to
+          remember.
+        register: colloquial
+        status: source_checked
+        sources:
+          - Schiffman
+          - UChicago
+        tokens:
+          - word: nānga
+            gloss: we
+          - word: anga
+            gloss: there
+          - word: pōgala
+            gloss: didn't go
+            breakdown: pōga (go) + -la (not)
+      - id: raja-didnt-eat
+        roman: rājā nēttu rāttiri sāppiDala
+        script: ராஜா நேத்து ராத்திரி சாப்பிடல
+        meaning: Raja didn't eat last night
+        why: >-
+          "Raja, yesterday, night, didn't eat". sāppiDu (eat) + la. Raja is a
+          "he", and the ending is still -la: one negative for everyone.
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+          - Preply-past
+        tokens:
+          - word: rājā
+            gloss: Raja (a name)
+          - word: nēttu
+            gloss: yesterday
+          - word: rāttiri
+            gloss: night
+          - word: sāppiDala
+            gloss: didn't eat
+            breakdown: sāppiDa (eat) + -la (not)

@@ -1,0 +1,181 @@
+# Tamil · Level 4 · Unit 3: Because, so: giving reasons
+#
+# Spoken Chennai Tamil, written the way it is said (இருக்கேன், not the book
+# form இருக்கிறேன்). `roman` is what learners read; `script` is used by speech
+# services and to check `roman`. Tamil script does not mark k/g, t/d, T/D, p/b
+# or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   UChicago         tamilcourse.uchicago.edu, node/27 (lesson 9, காலேஜ் இல்லை):
+#                    "அதுனாலேதான் வரமுடியலை" (that's why I couldn't come), "எனக்கும் வேலை
+#                    இருக்கு. நாளைக்கு பாக்கிறேன்."; node/122 spoken ↔ written spellings
+#                    (அதுனாலே → அதனால்)
+#   iLT-Office       ilearntamil.com/conversation-practice-in-tamil-and-english-3 ("In the
+#                    office": "அதனால சரி பண்ண லேட் ஆயிருச்சு", so I got late fixing it)
+#   iLT-Leave        ilearntamil.com/conversation-practice-in-tamil-and-english-4 ("Kavin's
+#                    leave letter": "அதனால தான் நான் லீவு எடுக்குறேன்", that's why I'm taking
+#                    leave)
+#   Bhashafy-Family  bhashafy.com/blogs/top-30-phrases-to-talk-to-your-grandparents-in-tamil
+#                    ("Iniku rumba velai irundhuchu", there was a lot of work today)
+#   Schiffman        H. Schiffman, A Grammar of Spoken Tamil (ccat.sas.upenn.edu/plc/tamilweb),
+#                    ch. 6 node12: verbal noun + anaale "because" ("avaru peesinadanaale,
+#                    naan poohalle", because he was to speak, I didn't go)
+#
+# Not used: ஏன்னா (ēnnā, "because", said before the reason). No source opened for this
+# unit showed it in a sentence, so the unit teaches reasons with adanāla instead.
+
+language: ta
+level: 4
+unit: because-so
+unit_title: "Because, so: giving reasons"
+unit_position: 3
+lessons:
+  - slug: so
+    title: So
+    sentences:
+      - id: lots-of-work-so-couldnt-come
+        roman: innikku romba vēla irunduchchu, adanāla vara muDiyala
+        script: இன்னிக்கு ரொம்ப வேல இருந்துச்சு, அதனால வர முடியல
+        meaning: There was a lot of work today, so I couldn't come
+        why: >-
+          adanāla is "because of that": so. Reason first, then adanāla, then what
+          happened. irunduchchu is "there was", the past of irukku. vara muDiyala
+          is "couldn't come".
+        register: colloquial
+        status: source_checked
+        sources:
+          - Bhashafy-Family
+          - UChicago
+          - iLT-Office
+        tokens:
+          - word: innikku
+            gloss: today
+          - word: romba
+            gloss: a lot
+          - word: vēla
+            gloss: work
+          - word: irunduchchu
+            gloss: there was
+          - word: adanāla
+            gloss: so, because of that
+            breakdown: adu (that) + -nāla (because of)
+          - word: vara
+            gloss: to come
+          - word: muDiyala
+            gloss: couldn't
+      - id: so-i-got-late
+        roman: adanāla sari paNNa lēT āyiruchchu
+        script: அதனால சரி பண்ண லேட் ஆயிருச்சு
+        meaning: So I got late fixing it
+        why: >-
+          What you say after the reason (here, a flat tyre). sari paNNa is "to
+          fix", lēT āyiruchchu "it became late": English late with Tamil āgu
+          (become).
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLT-Office
+        tokens:
+          - word: adanāla
+            gloss: so
+          - word: sari
+            gloss: right, fixed
+          - word: paNNa
+            gloss: to do, to make
+          - word: lēT
+            gloss: late (English word)
+          - word: āyiruchchu
+            gloss: it became
+      - id: got-work-see-you-tomorrow
+        roman: enakku vēla irukku, adanāla nāLaikku pāppōm
+        script: எனக்கு வேல இருக்கு, அதனால நாளைக்கு பாப்போம்
+        meaning: I've got work, so let's meet tomorrow
+        why: >-
+          Unit 1's enakku vēla irukku + adanāla + nāLaikku pāppōm from Level 1.
+          You move the plan and give the reason in one breath.
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+          - iLT-Office
+        tokens:
+          - word: enakku
+            gloss: to me
+          - word: vēla
+            gloss: work
+          - word: irukku
+            gloss: is there
+          - word: adanāla
+            gloss: so
+          - word: nāLaikku
+            gloss: tomorrow
+          - word: pāppōm
+            gloss: we'll see (each other)
+  - slug: thats-why
+    title: That's why, because
+    sentences:
+      - id: thats-why-i-couldnt-come
+        roman: adanāladān vara muDiyala
+        script: அதனாலதான் வர முடியல
+        meaning: That's why I couldn't come
+        why: >-
+          -dān (exactly, just) on adanāla makes "that's exactly why". You met -dān
+          in ivandān en tambi.
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: adanāladān
+            gloss: that's why
+            breakdown: adanāla (because of that) + -dān (exactly)
+          - word: vara
+            gloss: to come
+          - word: muDiyala
+            gloss: couldn't
+      - id: thats-why-im-taking-leave
+        roman: adanāladān nān līvu eDukkurēn
+        script: அதனாலதான் நான் லீவு எடுக்குறேன்
+        meaning: That's why I'm taking leave
+        why: >-
+          līvu is the English "leave", with a Tamil -u. eDukkurēn is "I take", as
+          in "take leave".
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLT-Leave
+        tokens:
+          - word: adanāladān
+            gloss: that's why
+          - word: nān
+            gloss: I
+          - word: līvu
+            gloss: leave, a day off (English word)
+          - word: eDukkurēn
+            gloss: I take
+      - id: because-he-spoke-i-didnt-go
+        roman: avaru pēsunadanāla, nān pōgala
+        script: அவரு பேசுனதனால, நான் போகல
+        meaning: Because he was speaking, I didn't go
+        why: >-
+          -nāla can also sit on a verb: pēsunadu (the speaking) + -nāla =
+          "because he spoke". Reason first, as always. pōgala is "didn't go".
+        register: colloquial
+        status: source_checked
+        sources:
+          - Schiffman
+        tokens:
+          - word: avaru
+            gloss: he or she (respectful)
+          - word: pēsunadanāla
+            gloss: because (he) spoke
+            breakdown: pēsunadu (the speaking) + -nāla (because of)
+          - word: nān
+            gloss: I
+          - word: pōgala
+            gloss: didn't go

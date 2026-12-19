@@ -1,0 +1,174 @@
+# Tamil · Level 4 · Unit 4: If you want, I'll come: saying "if"
+#
+# Spoken Chennai Tamil, written the way it is said (இருக்கேன், not the book
+# form இருக்கிறேன்). `roman` is what learners read; `script` is used by speech
+# services and to check `roman`. Tamil script does not mark k/g, t/d, T/D, p/b
+# or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   UChicago      tamilcourse.uchicago.edu, node/56 (lesson 25, போய்ட்டு வர்றேன்):
+#                 "வேணும்னா நான் ஒன்னோடே கடைக்கு வர்றேன்" (I will come to the store with
+#                 you, if you wish); node/122 (வந்தா → வந்தால், the conditional loses its l)
+#   Schiffman     H. Schiffman, A Grammar of Spoken Tamil (ccat.sas.upenn.edu/plc/tamilweb),
+#                 ch. 6: node37 conditional -aa(l) ("avaru vandaa", if he comes);
+#                 node39 negative conditional ("nii sollaatti naan solreen", "nii
+#                 poohamudiyallennaa naan pooreen", "veendaamnnaa sari"); node42
+#                 concessive -aalum ("avaru vandaalum, naan pooreen", even if he comes,
+#                 I'll go)
+#   iLT-Dentist   ilearntamil.com/conversation-practice-in-tamil-and-english-21 ("அப்படின்னா
+#                 நான் சொல்றத நீ கேக்கணும்", in that case you must listen to what I say)
+#
+# Not used: நேரம் இருந்தா (if there's time) and மழை பெஞ்சா (if it rains). No source
+# opened for this unit showed them, so the unit uses the sourced sentences above.
+
+language: ta
+level: 4
+unit: if
+unit_title: "If you want, I'll come: saying if"
+unit_position: 4
+lessons:
+  - slug: if
+    title: If …
+    sentences:
+      - id: if-you-want-ill-come-along
+        roman: vēNumnā nān unnōDa kaDaikku varēn
+        script: வேணும்னா நான் உன்னோட கடைக்கு வரேன்
+        meaning: If you want, I'll come to the shop with you
+        why: >-
+          -nā on a word means "if": vēNum (wanted) → vēNumnā, "if it's wanted".
+          unnōDa is "with you" (casual). varēn is "I'll come", as in pōyiTTu
+          varēn.
+        register: colloquial
+        formality: casual
+        status: source_checked
+        sources:
+          - UChicago
+          - Schiffman
+        tokens:
+          - word: vēNumnā
+            gloss: if (you) want
+            breakdown: vēNum (wanted) + -nā (if)
+          - word: nān
+            gloss: I
+          - word: unnōDa
+            gloss: with you (casual)
+          - word: kaDaikku
+            gloss: to the shop
+          - word: varēn
+            gloss: I'll come
+      - id: if-you-cant-go-i-will
+        roman: nī pōga muDiyalannā nān pōrēn
+        script: நீ போக முடியலன்னா நான் போறேன்
+        meaning: If you can't go, I'll go
+        why: >-
+          muDiyala (can't) + -nnā (if) = "if (you) can't". The "if" half always
+          comes first, and the main verb last.
+        register: colloquial
+        formality: casual
+        status: source_checked
+        sources:
+          - Schiffman
+        tokens:
+          - word: nī
+            gloss: you (casual)
+          - word: pōga
+            gloss: to go
+          - word: muDiyalannā
+            gloss: if (you) can't
+            breakdown: muDiyala (can't) + -nnā (if)
+          - word: nān
+            gloss: I
+          - word: pōrēn
+            gloss: I'll go
+      - id: if-you-dont-say-it-i-will
+        roman: nī sollāTTi nān solrēn
+        script: நீ சொல்லாட்டி நான் சொல்றேன்
+        meaning: If you don't say it, I'll say it
+        why: >-
+          -āTTi is "if not", put straight on the verb: sollu (say) → sollāTTi,
+          "if (you) don't say". You met it in illāTTā (or else).
+        register: colloquial
+        formality: casual
+        status: source_checked
+        sources:
+          - Schiffman
+        tokens:
+          - word: nī
+            gloss: you (casual)
+          - word: sollāTTi
+            gloss: if (you) don't say
+            breakdown: sollu (say) + -āTTi (if not)
+          - word: nān
+            gloss: I
+          - word: solrēn
+            gloss: I'll say
+  - slug: in-that-case
+    title: In that case, even if
+    sentences:
+      - id: in-that-case-listen-to-me
+        roman: appaDinnā nān solrada nī kēkkaNum
+        script: அப்படின்னா நான் சொல்றத நீ கேக்கணும்
+        meaning: In that case, you have to listen to what I say
+        why: >-
+          appaDi (like that) + -nnā (if) = "if so, in that case". Use it after
+          someone tells you their plan. kēkkaNum is "have to listen".
+        register: colloquial
+        formality: casual
+        status: source_checked
+        sources:
+          - iLT-Dentist
+        tokens:
+          - word: appaDinnā
+            gloss: in that case
+            breakdown: appaDi (like that) + -nnā (if)
+          - word: nān
+            gloss: I
+          - word: solrada
+            gloss: what (I) say
+          - word: nī
+            gloss: you (casual)
+          - word: kēkkaNum
+            gloss: have to listen
+      - id: if-you-dont-want-its-fine
+        roman: vēNāmnā sari
+        script: வேணாம்னா சரி
+        meaning: If you don't want it, that's fine
+        why: >-
+          vēNām (not wanted, Level 1) + -nā (if) + sari (okay). An easy way to
+          take back an offer without fuss.
+        register: colloquial
+        status: source_checked
+        sources:
+          - Schiffman
+        tokens:
+          - word: vēNāmnā
+            gloss: if (it's) not wanted
+            breakdown: vēNām (not wanted) + -nā (if)
+          - word: sari
+            gloss: okay, fine
+      - id: even-if-he-comes-ill-go
+        roman: avaru vandālum, nān pōrēn
+        script: அவரு வந்தாலும், நான் போறேன்
+        meaning: Even if he comes, I'll go
+        why: >-
+          vandā is "if (he) comes". Add -um and it becomes vandālum, "even if
+          (he) comes". One small ending changes the meaning.
+        register: colloquial
+        status: source_checked
+        sources:
+          - Schiffman
+        tokens:
+          - word: avaru
+            gloss: he or she (respectful)
+          - word: vandālum
+            gloss: even if (he) comes
+            breakdown: vandā (if comes) + -um (even)
+          - word: nān
+            gloss: I
+          - word: pōrēn
+            gloss: I'll go

@@ -1,0 +1,131 @@
+# Tamil · Level 2 · Unit 3: What I like
+#
+# Spoken Chennai Tamil, written the way it is said (பிடிக்குதா, not the book
+# form பிடிக்கிறதா). `roman` is what learners read; `script` is used by speech
+# services and to check `roman`. Tamil script does not mark k/g, t/d, T/D, p/b
+# or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   Schiffman    H. Schiffman, spoken Tamil lessons (ccat.sas.upenn.edu/plc/tamilweb/lessons),
+#                lesson 5, dative-stative liking: "Do you like coffee?", "Yes, I like
+#                coffee.", "No, (I) don't like tea.", "I like milk."
+#   MSU          Mohan and Ranjan, Basic Tamil (openbooks.lib.msu.edu/basictamil,
+#                CC BY-NC 4.0): 5.2 likes and dislikes ("எனக்கு மிச்சிகன் ரொம்ப
+#                பிடிக்கும்", "எனக்கு பச்சை நிறம் பிடிக்காது")
+#   UChicago     tamilcourse.uchicago.edu, Jim and Raja conversations: node/25 "படம்
+#                பிடிக்குதா?" ("ஒங்களுக்கு இந்த படம் பிடிக்குதா?", "ரொம்ப பிடிக்குது")
+
+language: ta
+level: 2
+unit: likes
+unit_title: What I like
+unit_position: 3
+lessons:
+  - slug: do-you-like
+    title: Do you like it?
+    sentences:
+      - id: do-you-like-coffee
+        roman: ungaLukku kāppi piDikkumā?
+        script: உங்களுக்கு காப்பி பிடிக்குமா?
+        meaning: Do you like coffee?
+        why: >-
+          Same frame as vēNum and teriyum: "to you, is coffee liked?". The
+          person who likes takes ungaLukku / enakku (to you / to me).
+          piDikkum (is liked) + ā (question).
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - Schiffman
+          - MSU
+        tokens:
+          - word: ungaLukku
+            gloss: to you (respectful)
+          - word: kāppi
+            gloss: coffee
+          - word: piDikkumā
+            gloss: is it liked?
+            breakdown: piDikkum (is liked) + -ā (question)
+      - id: yes-i-like-coffee
+        roman: āmā, kāppi piDikkum
+        script: ஆமா, காப்பி பிடிக்கும்
+        meaning: Yes, I like coffee
+        why: "The answer drops enakku: it's clear who you mean. Thing + piDikkum."
+        register: colloquial
+        status: source_checked
+        sources:
+          - Schiffman
+          - MSU
+        tokens:
+          - word: āmā
+            gloss: yes
+          - word: kāppi
+            gloss: coffee
+          - word: piDikkum
+            gloss: is liked
+      - id: i-dont-like-tea
+        roman: enakku Tī piDikkādu
+        script: எனக்கு டீ பிடிக்காது
+        meaning: I don't like tea
+        why: >-
+          piDikkādu, "isn't liked". The same -ādu as in teriyādu (I don't
+          know) from Level 1: piDikkum / piDikkādu, teriyum / teriyādu.
+        register: colloquial
+        status: source_checked
+        sources:
+          - Schiffman
+          - MSU
+        tokens:
+          - word: enakku
+            gloss: to me
+          - word: Tī
+            gloss: tea
+          - word: piDikkādu
+            gloss: isn't liked
+      - id: i-really-like-milk
+        roman: enakku pāl romba piDikkum
+        script: எனக்கு பால் ரொம்ப பிடிக்கும்
+        meaning: I really like milk
+        why: romba (very) goes just before the word it boosts, as in romba nandri.
+        register: colloquial
+        status: source_checked
+        sources:
+          - Schiffman
+          - MSU
+        tokens:
+          - word: enakku
+            gloss: to me
+          - word: pāl
+            gloss: milk
+          - word: romba
+            gloss: very, a lot
+          - word: piDikkum
+            gloss: is liked
+      - id: do-you-like-this-film
+        roman: ungaLukku inda paDam piDikkudā?
+        script: உங்களுக்கு இந்த படம் பிடிக்குதா?
+        meaning: Are you enjoying this film? (Do you like it?)
+        why: >-
+          piDikkudu is "liking it right now", for something in front of you.
+          piDikkum is "liking it in general". inda is "this" before a noun
+          (idu stands alone).
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: ungaLukku
+            gloss: to you (respectful)
+          - word: inda
+            gloss: this
+          - word: paDam
+            gloss: film
+          - word: piDikkudā
+            gloss: is it liked (now)?
+            breakdown: piDikkudu (is being liked) + -ā (question)

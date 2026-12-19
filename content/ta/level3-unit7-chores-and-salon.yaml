@@ -1,0 +1,221 @@
+# Tamil · Level 3 · Unit 7: Chores and haircuts
+#
+# Spoken Chennai Tamil, written the way it is said (இருக்கு, வேணாம், not the book
+# forms இருக்கிறது, வேண்டாம்). `roman` is what learners read; `script` is used by
+# speech services and to check `roman`. Tamil script does not mark k/g, t/d, T/D,
+# p/b or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   MSU          Mohan and Ranjan, Basic Tamil (openbooks.lib.msu.edu/basictamil,
+#                CC BY-NC 4.0): 6.2 daily activities (பாத்திரம் கழுவு wash dishes, துணி
+#                துவை wash clothes, "காலை ஏழு மணிக்கு"), 2.7 notes on spoken Tamil (-ஆக → -ஆ)
+#   Tanglish     en.wikipedia.org/wiki/Tanglish, colloquial column: "கொழாய தொறந்து உங்க
+#                கைய கழுவுங்க" (kazhuvunga, please wash)
+#   Schiffman    H. Schiffman, A Grammar of Spoken Tamil (ccat.sas.upenn.edu/plc/tamilweb),
+#                ch. 3: polite imperative -nga (vaanga, poonga)
+#   iLearnTamil  ilearntamil.com/survival-phrases-in-spoken-tamil ("ப்ளீஸ் ரூம்-அ க்ளீன்
+#                பண்ணுங்க"); …/conversation-practice-in-tamil-and-english-28 ("ஆறு
+#                மணிக்கு"); …/1500-important-words-list-in-tamil (முடி hair, வெட்டு cut,
+#                தாடி beard, நீளமான long)
+#   UChicago     tamilcourse.uchicago.edu/node/122 (வரணும் = written வர வேண்டும்)
+#   LiveChennai  livechennai.com/detailnews.asp?newsid=83633 (restaurants: "Konjam podunga",
+#                konjam + request) and newsid=82653 (shopping: "Romba costly-aa irukku",
+#                English word + -ā)
+#   Preply       preply.com/en/blog/compliments-in-tamil ("உன் தமிழ் ரொம்ப அழகா இருக்கு")
+
+language: ta
+level: 3
+unit: chores-and-salon
+unit_title: Chores and haircuts
+unit_position: 7
+lessons:
+  - slug: around-the-house
+    title: Around the house
+    sentences:
+      - id: please-wash-the-dishes
+        roman: pāttiram kazhuvunga
+        script: பாத்திரம் கழுவுங்க
+        meaning: Please wash the dishes
+        why: >-
+          pāttiram is the pots, pans and plates; kazhuvunga is "please wash",
+          kazhuvu + -nga, like Level 1's kuDunga.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - MSU
+          - Tanglish
+        tokens:
+          - word: pāttiram
+            gloss: vessels, dishes
+          - word: kazhuvunga
+            gloss: please wash
+            breakdown: kazhuvu (wash) + -nga (polite)
+      - id: please-wash-the-clothes
+        roman: tuNi tuvainga
+        script: துணி துவைங்க
+        meaning: Please wash the clothes
+        why: >-
+          Clothes have their own washing verb, tuvai (wash by beating, scrubbing);
+          kazhuvu is for dishes, hands and floors.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - MSU
+          - Schiffman
+        tokens:
+          - word: tuNi
+            gloss: clothes, cloth
+          - word: tuvainga
+            gloss: please wash (clothes)
+            breakdown: tuvai (wash clothes) + -nga (polite)
+      - id: please-clean-the-room
+        roman: rūma klīn paNNunga
+        script: ரூம க்லீன் பண்ணுங்க
+        meaning: Please clean the room
+        why: >-
+          English words + paNNunga again: klīn paNNunga, "please do clean". rūma
+          is rūm with -a, the thing to be cleaned.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: rūma
+            gloss: the room (object)
+            breakdown: rūm + -a (object)
+          - word: klīn
+            gloss: clean (English word)
+          - word: paNNunga
+            gloss: please do
+      - id: please-come-at-seven
+        roman: ēzhu maNikku vānga
+        script: ஏழு மணிக்கு வாங்க
+        meaning: Please come at seven
+        why: >-
+          Settling the time with a maid or cook: number + maNikku (at … o'clock),
+          then Level 1's vānga.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - MSU
+          - iLearnTamil
+          - Schiffman
+        tokens:
+          - word: ēzhu
+            gloss: seven
+          - word: maNikku
+            gloss: at … o'clock
+            breakdown: maNi (hour) + -kku (at)
+          - word: vānga
+            gloss: please come
+      - id: no-need-to-come-tomorrow
+        roman: nāLaikku vara vēNām
+        script: நாளைக்கு வர வேணாம்
+        meaning: No need to come tomorrow
+        why: >-
+          vara (to come) + vēNām: "coming is not wanted", a polite day off. Swap
+          in vēNum and it becomes "you need to come".
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+          - iLearnTamil
+        tokens:
+          - word: nāLaikku
+            gloss: tomorrow
+          - word: vara
+            gloss: to come
+          - word: vēNām
+            gloss: is not needed
+  - slug: at-the-salon
+    title: At the salon
+    sentences:
+      - id: my-hair-has-got-very-long
+        roman: muDi romba nīLamā irukku
+        script: முடி ரொம்ப நீளமா இருக்கு
+        meaning: My hair has got very long
+        why: >-
+          The describing frame from Unit 1: muDi (hair) + romba + nīLamā (long)
+          + irukku.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - Preply
+          - MSU
+        tokens:
+          - word: muDi
+            gloss: hair
+          - word: romba
+            gloss: very
+          - word: nīLamā
+            gloss: long
+            breakdown: nīLam (length) + -ā
+          - word: irukku
+            gloss: is
+      - id: cut-a-little-off
+        roman: konjam veTTunga
+        script: கொஞ்சம் வெட்டுங்க
+        meaning: Just cut a little, please
+        why: >-
+          veTTu is cut; konjam (a little) in front keeps it a trim.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - LiveChennai
+        tokens:
+          - word: konjam
+            gloss: a little
+          - word: veTTunga
+            gloss: please cut
+            breakdown: veTTu (cut) + -nga (polite)
+      - id: cut-it-short
+        roman: shārTTā veTTunga
+        script: ஷார்ட்டா வெட்டுங்க
+        meaning: Cut it short, please
+        why: >-
+          English "short" + -ā, the way kāsTliyā is made from "costly". Point at
+          a photo if you want something exact.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - LiveChennai
+          - iLearnTamil
+        tokens:
+          - word: shārTTā
+            gloss: short (English word + -ā)
+          - word: veTTunga
+            gloss: please cut
+      - id: trim-the-beard-a-little
+        roman: tāDiya konjam veTTunga
+        script: தாடிய கொஞ்சம் வெட்டுங்க
+        meaning: Trim the beard a little, please
+        why: >-
+          tāDi is beard; tāDiya is tāDi marked as the thing to cut, like rūma
+          and fēna.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - LiveChennai
+        tokens:
+          - word: tāDiya
+            gloss: the beard (object)
+            breakdown: tāDi (beard) + -a (object)
+          - word: konjam
+            gloss: a little
+          - word: veTTunga
+            gloss: please cut

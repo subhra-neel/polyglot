@@ -1,0 +1,202 @@
+# Tamil · Level 2 · Unit 6: Left, right, near, far: directions
+#
+# Spoken Chennai Tamil, written the way it is said (திரும்புங்க, not the book
+# form திரும்புங்கள்). `roman` is what learners read; `script` is used by speech
+# services and to check `roman`. Tamil script does not mark k/g, t/d, T/D, p/b
+# or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   LiveChennai-dir  livechennai.com/detailnews.asp?newsid=85431, "Learn Tamil: 15 Tamil
+#                    Phrases for Asking Directions in Chennai" (J. Sampath): "Neraa ponga",
+#                    "Idathu pakkam thirumbunga", "Valathu pakkam thirumbunga", "Indha
+#                    vazhi sariyaa?", "Evvalavu dhooram?", "Nadandhu pogalama?", "Bus
+#                    stand enga irukku?"
+#   Preply-dir       preply.com/en/blog/directions-in-tamil (இடப்பக்கம், வலப்பக்கம்,
+#                    திரும்புங்கள், "எவ்வளவு தூரம்?", in written Tamil)
+#   Sublearn         sublearn.com/learn/ta/phrases: "ரொம்ப தூரமா?" (is it very far?,
+#                    informal; reply "Pakkathula dhaan"), and sublearn.com/ja/learn/ta/phrases
+#                    பக்கத்தில் (spoken பக்கத்துல; "கடை பக்கத்துல இருக்கு" the shop is nearby)
+
+language: ta
+level: 2
+unit: directions
+unit_title: "Left, right, near, far: directions"
+unit_position: 6
+lessons:
+  - slug: left-right
+    title: Go straight, turn right
+    sentences:
+      - id: go-straight
+        roman: nērā pōnga
+        script: நேரா போங்க
+        meaning: Go straight, please
+        why: >-
+          nērā is "straight" (books: nērāga), and pōnga is the polite "go"
+          from Level 1. The first thing an auto driver needs to hear.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - LiveChennai-dir
+        tokens:
+          - word: nērā
+            gloss: straight
+          - word: pōnga
+            gloss: go (polite)
+      - id: turn-right
+        roman: valadu pakkam tirumbunga
+        script: வலது பக்கம் திரும்புங்க
+        meaning: Turn right, please
+        why: >-
+          valadu is right, iDadu is left, and pakkam means "side". Picture the
+          words as "right-side, turn". tirumbunga is tirumbu (turn) + -nga
+          (polite), like pōnga.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - LiveChennai-dir
+          - Preply-dir
+        tokens:
+          - word: valadu
+            gloss: right
+          - word: pakkam
+            gloss: side
+          - word: tirumbunga
+            gloss: please turn
+            breakdown: tirumbu (turn) + -nga (polite)
+        variants:
+          - relation: alternative
+            sentence: turn-left
+      - id: turn-left
+        roman: iDadu pakkam tirumbunga
+        script: இடது பக்கம் திரும்புங்க
+        meaning: Turn left, please
+        why: iDadu (left) + pakkam (side). Many people simply say lefT and raiT.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - LiveChennai-dir
+          - Preply-dir
+        tokens:
+          - word: iDadu
+            gloss: left
+          - word: pakkam
+            gloss: side
+          - word: tirumbunga
+            gloss: please turn
+      - id: is-this-the-right-way
+        roman: inda vazhi sariyā?
+        script: இந்த வழி சரியா?
+        meaning: Is this the right way?
+        why: >-
+          inda (this) + vazhi (way, road) + sariyā (right?). sari is the "okay"
+          from Level 1, with the question ā.
+        pronunciation: The zh in vazhi is the same curled-back sound as in tamizh.
+        register: colloquial
+        status: source_checked
+        sources:
+          - LiveChennai-dir
+        tokens:
+          - word: inda
+            gloss: this
+          - word: vazhi
+            gloss: way, road
+          - word: sariyā
+            gloss: right?, correct?
+            breakdown: sari (right) + -ā (question)
+  - slug: near-far
+    title: Is it near? Is it far?
+    sentences:
+      - id: the-shop-is-nearby
+        roman: kaDai pakkattula irukku
+        script: கடை பக்கத்துல இருக்கு
+        meaning: The shop is nearby
+        why: >-
+          pakkattula is "at the side", so "nearby". The irukku you know, with a
+          place word: it's near.
+        register: colloquial
+        status: source_checked
+        sources:
+          - Sublearn
+        tokens:
+          - word: kaDai
+            gloss: shop
+          - word: pakkattula
+            gloss: nearby
+            breakdown: pakkam (side) + -la (at)
+          - word: irukku
+            gloss: is
+      - id: is-it-very-far
+        roman: romba dūramā?
+        script: ரொம்ப தூரமா?
+        meaning: Is it very far?
+        why: dūram (far, distance) with romba (very) and the question ā. A typical answer is pakkattuladān (just nearby).
+        register: colloquial
+        status: source_checked
+        sources:
+          - Sublearn
+        tokens:
+          - word: romba
+            gloss: very
+          - word: dūramā
+            gloss: far?
+            breakdown: dūram (far) + -ā (question)
+      - id: how-far-is-it
+        roman: evvaLavu dūram?
+        script: எவ்வளவு தூரம்?
+        meaning: How far is it?
+        why: evvaLavu (how much) from Level 1 also asks distance.
+        register: colloquial
+        status: source_checked
+        sources:
+          - LiveChennai-dir
+          - Preply-dir
+        tokens:
+          - word: evvaLavu
+            gloss: how much
+          - word: dūram
+            gloss: distance, far
+      - id: can-i-walk-there
+        roman: naDandu pōgalāmā?
+        script: நடந்து போகலாமா?
+        meaning: Can I walk there?
+        why: >-
+          naDandu (walking, on foot) + pōgalāmā (may one go?). -lām is "may" or
+          "let's", as in appuram pākkalām; with ā it asks.
+        register: colloquial
+        status: source_checked
+        sources:
+          - LiveChennai-dir
+        tokens:
+          - word: naDandu
+            gloss: on foot, walking
+          - word: pōgalāmā
+            gloss: can one go?
+            breakdown: pōga (go) + -lām (may) + -ā (question)
+      - id: where-is-the-bus-stand
+        roman: bas sTāND enga irukku?
+        script: பஸ் ஸ்டாண்ட் எங்க இருக்கு?
+        meaning: Where is the bus stand?
+        why: >-
+          The place (in English), then enga irukku? from Level 1. Swap in any
+          place: rayilvē sTēshan, hāspiTal.
+        register: colloquial
+        status: source_checked
+        sources:
+          - LiveChennai-dir
+        tokens:
+          - word: bas
+            gloss: bus (English word)
+          - word: sTāND
+            gloss: stand (English word)
+          - word: enga
+            gloss: where
+          - word: irukku
+            gloss: is

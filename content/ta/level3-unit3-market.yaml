@@ -1,0 +1,148 @@
+# Tamil · Level 3 · Unit 3: Per kilo, half a kilo: at the market
+#
+# Spoken Chennai Tamil, written the way it is said (இருக்கு, இருந்துச்சு, not the
+# book forms இருக்கிறது, இருந்தது). `roman` is what learners read; `script` is used
+# by speech services and to check `roman`. Tamil script does not mark k/g, t/d,
+# T/D, p/b or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   Preply       preply.com/en/blog/grocery-shopping-in-tamil ("இது கிலோக்கு எவ்வளவு?",
+#                "அரை கிலோ தக்காளி")
+#   iLearnTamil  ilearntamil.com/conversation-practice-in-tamil-and-english-5 (market:
+#                "கிலோ அறுவது ருவா", "ஒரு அரை கிலோ குடுங்க", "எவ்வளவு ஆச்சுங்க?", "பேலன்ஸ்
+#                (மீதி) … தாங்க"), …-20 (fruit stall: "அரை கிலோ போடுங்க")
+#   UChicago     tamilcourse.uchicago.edu, node/23 ("மொத்தம் எவ்வளவு ஆச்சு?"), node/28
+#                exercises ("எனக்கு ஒரு தோசை போதும்")
+
+language: ta
+level: 3
+unit: market
+unit_title: "Per kilo, half a kilo: at the market"
+unit_position: 3
+lessons:
+  - slug: per-kilo
+    title: How much a kilo?
+    sentences:
+      - id: how-much-a-kilo
+        roman: idu kilōkku evvaLavu?
+        script: இது கிலோக்கு எவ்வளவு?
+        meaning: How much is this per kilo?
+        why: >-
+          kilōkku is "for a kilo": kilō + -kku, the same "to, for" ending as
+          enakku. Vegetables in Chennai are priced by the kilo.
+        register: colloquial
+        status: source_checked
+        sources:
+          - Preply
+        tokens:
+          - word: idu
+            gloss: this
+          - word: kilōkku
+            gloss: per kilo
+            breakdown: kilō + -kku (for)
+          - word: evvaLavu
+            gloss: how much
+      - id: sixty-rupees-a-kilo
+        roman: kilō aruvadu ruvā
+        script: கிலோ அறுவது ருவா
+        meaning: Sixty rupees a kilo
+        why: >-
+          The seller's answer: kilō, then the price. aruvadu is sixty, and ruvā
+          is how rūbāy (rupees) sounds at the market.
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: kilō
+            gloss: a kilo
+          - word: aruvadu
+            gloss: sixty
+          - word: ruvā
+            gloss: rupees
+      - id: give-me-half-a-kilo
+        roman: arai kilō pōDunga
+        script: அரை கிலோ போடுங்க
+        meaning: Give me half a kilo, please
+        why: >-
+          arai is half. At a stall you ask the seller to pōDunga, "please put",
+          into the scale or the bag; kuDunga (please give) also works.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - Preply
+        tokens:
+          - word: arai
+            gloss: half
+          - word: kilō
+            gloss: kilo
+          - word: pōDunga
+            gloss: please put (in)
+            breakdown: pōDu (put) + -nga (polite)
+  - slug: paying
+    title: That's enough. How much?
+    sentences:
+      - id: one-kilo-is-enough-for-me
+        roman: enakku oru kilō pōdum
+        script: எனக்கு ஒரு கிலோ போதும்
+        meaning: One kilo is enough for me
+        why: >-
+          Level 1's pōdum (enough) with enakku: "to me, one kilo is enough".
+          Stops the seller adding more.
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: enakku
+            gloss: to me, for me
+          - word: oru
+            gloss: one
+          - word: kilō
+            gloss: kilo
+          - word: pōdum
+            gloss: is enough
+      - id: how-much-did-it-come-to
+        roman: evvaLavu āchchunga?
+        script: எவ்வளவு ஆச்சுங்க?
+        meaning: How much did it come to?
+        why: >-
+          āchchu (it became) from Level 1's enna āchchu?, here "how much has it
+          become?". The -nga on the end makes it polite.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - UChicago
+        tokens:
+          - word: evvaLavu
+            gloss: how much
+          - word: āchchunga
+            gloss: did it come to (polite)
+            breakdown: āchchu (it became) + -nga (polite)
+      - id: give-me-the-balance
+        roman: bēlans tānga
+        script: பேலன்ஸ் தாங்க
+        meaning: Give me the change, please
+        why: >-
+          Chennai calls change the balance, from English. tānga is another
+          "please give", used for things handed back to you.
+        register: colloquial
+        formality: respectful
+        status: source_checked
+        sources:
+          - iLearnTamil
+        tokens:
+          - word: bēlans
+            gloss: change (English "balance")
+          - word: tānga
+            gloss: please give (me)
+            breakdown: tā (give to me) + -nga (polite)

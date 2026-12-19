@@ -1,0 +1,230 @@
+# Tamil · Level 5 · Unit 1: Chennai street talk
+#
+# Spoken Chennai Tamil, written the way it is said (இருக்கேன், not the book
+# form இருக்கிறேன்). `roman` is what learners read; `script` is used by speech
+# services and to check `roman`. Tamil script does not mark k/g, t/d, T/D, p/b
+# or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   MadrasBashai     en.wikipedia.org/wiki/Madras_Bashai (vocabulary table: Gēttu swagger,
+#                    Mokka/Mokkai lousy, Kalāykkiṟatŭ to tease, Sema superb, Gujjāllŭ
+#                    happiness)
+#   TypeTamil        typetamilonline.com/tamil-slang ("Tamil Slang Words: 111 Tanglish
+#                    Phrases": "மச்சான், எங்க இருக்க?", "மச்சி, இன்னிக்கு படத்துக்கு
+#                    வர்றியா?", "படம் செம்ம!", "படம் செம்ம மொக்க", "உன் சமையல் வேற லெவல்",
+#                    "எல்லாரும் என்னை கலாய்க்கிறாங்க", "ரொம்ப சீன் போடாத")
+#   LBB              lbb.in/chennai/list-of-pakka-tamil-lingo-chennai ("Enna machi, semma
+#                    gujaal ah?", "Gethu machi!", "a mokka joke", "Vera Level")
+#   Bhashafy-Slang   bhashafy.com/blogs/chennai-local-slang-explained-a-beginner-s-guide
+#                    (Machaan / Macha "dude, bro"; "Semma, machaan"; Gethu "swag")
+#   Preply-Slang     preply.com/en/blog/tamil-slang (semma, gethu, vēṟa level, sīn pōdāta,
+#                    macchān)
+#
+# Left out on purpose: lūsu (rude) and anything crude.
+
+language: ta
+level: 5
+unit: chennai-slang
+unit_title: "Chennai street talk"
+unit_position: 1
+lessons:
+  - slug: talking-like-a-local
+    title: Talking like a local
+    sentences:
+      - id: machan-where-are-you
+        roman: machchān, enga irukka?
+        script: மச்சான், எங்க இருக்க?
+        meaning: Bro, where are you?
+        why: >-
+          machchān (brother-in-law) is Chennai's "bro" for a close friend. enga
+          irukka? is the casual "where are you?", the -īnga ending dropped.
+        register: colloquial
+        formality: casual
+        status: source_checked
+        sources:
+          - TypeTamil
+          - Bhashafy-Slang
+          - Preply-Slang
+        tokens:
+          - word: machchān
+            gloss: bro, mate
+          - word: enga
+            gloss: where
+          - word: irukka
+            gloss: are (you, casual)
+      - id: machi-coming-to-the-movie
+        roman: machchi, innikku paDattukku varriyā?
+        script: மச்சி, இன்னிக்கு படத்துக்கு வர்றியா?
+        meaning: Dude, coming to the movie today?
+        why: >-
+          machchi is machchān's shorter twin. paDam is a film, paDattukku "to the
+          film". varriyā? is "are you coming?" to a friend.
+        register: colloquial
+        formality: casual
+        status: source_checked
+        sources:
+          - TypeTamil
+        tokens:
+          - word: machchi
+            gloss: dude, mate
+          - word: innikku
+            gloss: today
+          - word: paDattukku
+            gloss: to the movie
+            breakdown: paDam (film) + -ukku (to)
+          - word: varriyā
+            gloss: are you coming? (casual)
+      - id: enna-machi-semma-gujaal
+        roman: enna machchi, semma gujālā?
+        script: என்ன மச்சி, செம்ம குஜாலா?
+        meaning: What's up, dude, having a great time?
+        why: >-
+          gujāl is pure Madras Bashai for joy. semma (super) makes it big. Ask it
+          when a friend can't stop smiling.
+        register: colloquial
+        formality: casual
+        status: source_checked
+        sources:
+          - LBB
+          - MadrasBashai
+        tokens:
+          - word: enna
+            gloss: what
+          - word: machchi
+            gloss: dude, mate
+          - word: semma
+            gloss: super, really
+          - word: gujālā
+            gloss: happy, having fun?
+            breakdown: gujāl (joy) + -ā (question)
+      - id: gethu-machi
+        roman: gettu machchi!
+        script: கெத்து மச்சி!
+        meaning: So cool, dude!
+        why: >-
+          gettu is swagger, style. Say it when a friend pulls off something
+          cool.
+        register: colloquial
+        formality: casual
+        status: source_checked
+        sources:
+          - LBB
+          - MadrasBashai
+          - Bhashafy-Slang
+        tokens:
+          - word: gettu
+            gloss: swagger, cool
+          - word: machchi
+            gloss: dude, mate
+  - slug: great-lame-teasing
+    title: Great, lame, teasing
+    sentences:
+      - id: the-film-was-awesome
+        roman: paDam semma!
+        script: படம் செம்ம!
+        meaning: The film was awesome!
+        why: >-
+          semma is Chennai's all-purpose "super". No verb needed: just the thing,
+          then semma. Stretch it out, semmmma, for extra feeling.
+        register: colloquial
+        formality: casual
+        status: source_checked
+        sources:
+          - TypeTamil
+          - MadrasBashai
+          - LBB
+        tokens:
+          - word: paDam
+            gloss: film
+          - word: semma
+            gloss: awesome
+      - id: the-film-was-so-lame
+        roman: paDam semma mokka
+        script: படம் செம்ம மொக்க
+        meaning: The film was so lame
+        why: >-
+          mokka is lame, boring. Before another word semma just means "really",
+          so it works for bad things too. A bad joke is a mokka joke.
+        register: colloquial
+        formality: casual
+        status: source_checked
+        sources:
+          - TypeTamil
+          - MadrasBashai
+          - LBB
+        tokens:
+          - word: paDam
+            gloss: film
+          - word: semma
+            gloss: really
+          - word: mokka
+            gloss: lame, boring
+      - id: your-cooking-next-level
+        roman: un samaiyal vēra leval
+        script: உன் சமையல் வேற லெவல்
+        meaning: Your cooking is next level
+        why: >-
+          vēra (other, different) + the English "level": something on another
+          level. The highest praise a friend's cooking can get.
+        register: colloquial
+        formality: casual
+        status: source_checked
+        sources:
+          - TypeTamil
+          - LBB
+          - Preply-Slang
+        tokens:
+          - word: un
+            gloss: your (casual)
+          - word: samaiyal
+            gloss: cooking
+          - word: vēra
+            gloss: other, different
+          - word: leval
+            gloss: level (English word)
+      - id: everyone-is-teasing-me
+        roman: ellārum ennai kalāykkirānga
+        script: எல்லாரும் என்னை கலாய்க்கிறாங்க
+        meaning: Everyone's teasing me
+        why: >-
+          kalāy is to tease, to roast a friend for fun. It's playful, never
+          mean. ellārum is "everyone".
+        register: colloquial
+        formality: casual
+        status: source_checked
+        sources:
+          - TypeTamil
+          - MadrasBashai
+        tokens:
+          - word: ellārum
+            gloss: everyone
+          - word: ennai
+            gloss: me
+          - word: kalāykkirānga
+            gloss: (they) are teasing
+            breakdown: kalāy (tease) + -kkirānga (they are …ing)
+      - id: dont-show-off-so-much
+        roman: romba sīn pōDāda
+        script: ரொம்ப சீன் போடாத
+        meaning: Stop showing off so much
+        why: >-
+          sīn is the English "scene": sīn pōDu is "put on a scene", to show off
+          or make a drama. pōDāda is "don't put".
+        register: colloquial
+        formality: casual
+        status: source_checked
+        sources:
+          - TypeTamil
+          - Preply-Slang
+        tokens:
+          - word: romba
+            gloss: too much
+          - word: sīn
+            gloss: scene, drama (English word)
+          - word: pōDāda
+            gloss: don't put on

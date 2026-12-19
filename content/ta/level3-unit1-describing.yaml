@@ -1,0 +1,226 @@
+# Tamil · Level 3 · Unit 1: Big, new, hot, tasty: describing things
+#
+# Spoken Chennai Tamil, written the way it is said (இருக்கு, இருந்துச்சு, not the
+# book forms இருக்கிறது, இருந்தது). `roman` is what learners read; `script` is used
+# by speech services and to check `roman`. Tamil script does not mark k/g, t/d,
+# T/D, p/b or ch/s, so the check compares those loosely.
+#
+# status
+#   source_checked  the phrase, or its exact pattern, appears in at least one published
+#                   source below
+#   draft           not yet confirmed in a source; hidden from learners
+#
+# Sources
+#   UChicago     tamilcourse.uchicago.edu (spoken Tamil in Tamil script): node/23 restaurant
+#                ("அங்கே டிபன் ரொம்ப நல்லா இருக்கும்"), node/38 stomach ache ("சாப்பாடு
+#                காரமா இருந்துது"), node/122 informal vs formal spelling (past "it" ending
+#                -ச்சு / -து: ஓடுச்சு, போச்சு), node/147 adjectives and adverbs ("இந்த காபி
+#                ருசியா இருக்கு", "பக்கத்து சின்ன கடை", சூடா, "இந்த அறை ரொம்ப குளிருது")
+#   MSU          Mohan and Ranjan, Basic Tamil (openbooks.lib.msu.edu/basictamil,
+#                CC BY-NC 4.0): 2.7 notes on spoken Tamil (-ஆக → -ஆ: அழகா), 7.1 adjectives
+#                (periya பெரிய big, pazhaya பழைய old, nalla நல்ல good)
+#   Preply       preply.com/en/blog/tamil-adjectives ("இந்த பெரிய வீடு", "புது வீடுகள்",
+#                "அந்த சின்ன பூனை"), …/compliments-in-tamil ("உன் தமிழ் ரொம்ப அழகா இருக்கு")
+#   iLearnTamil  ilearntamil.com/survival-phrases-in-spoken-tamil ("சாப்பாடு நல்லா இருக்கு"),
+#                …/conversation-practice-in-tamil-and-english-7 ("சாம்பார் காரமா இருக்கா?")
+
+language: ta
+level: 3
+unit: describing
+unit_title: "Big, new, hot, tasty: describing things"
+unit_position: 1
+lessons:
+  - slug: big-small-new-old
+    title: Big, small, new, nice
+    sentences:
+      - id: this-big-house
+        roman: inda periya vīDu
+        script: இந்த பெரிய வீடு
+        meaning: This big house
+        why: >-
+          Describing words go before the thing, as in English, and never change
+          their ending: periya (big) vīDu (house). inda is "this" in front of a
+          noun; on its own it is idu, as in idu enna? from Level 1.
+        register: colloquial
+        status: source_checked
+        sources:
+          - Preply
+          - MSU
+        tokens:
+          - word: inda
+            gloss: this (before a noun)
+          - word: periya
+            gloss: big
+          - word: vīDu
+            gloss: house
+      - id: the-small-shop-next-door
+        roman: pakkattu chinna kaDai
+        script: பக்கத்து சின்ன கடை
+        meaning: The small shop next door
+        why: >-
+          chinna is small, the everyday word (books: siriya). pakkattu, "of the
+          side", means next door or nearby: you met it in Level 1's romba
+          pakkattulēdān irukku.
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+          - Preply
+        tokens:
+          - word: pakkattu
+            gloss: next door, nearby
+          - word: chinna
+            gloss: small
+          - word: kaDai
+            gloss: shop
+      - id: a-new-house
+        roman: pudu vīDu
+        script: புது வீடு
+        meaning: A new house
+        why: >-
+          pudu is new; its partner is pazhaya (old): pazhaya vīDu, an old house.
+          Books say pudiya, but you will hear pudu everywhere.
+        register: colloquial
+        status: source_checked
+        sources:
+          - Preply
+          - MSU
+        tokens:
+          - word: pudu
+            gloss: new
+          - word: vīDu
+            gloss: house
+      - id: this-is-really-nice
+        roman: idu romba nallā irukku
+        script: இது ரொம்ப நல்லா இருக்கு
+        meaning: This is really nice
+        why: >-
+          The frame for describing anything: thing + romba (very) + describing
+          word with -ā + irukku (is). nallā is nalla (good) with -ā, the same word
+          as in nallā irukkēn (I'm fine). It works for food, clothes, a film
+          or a flat.
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+          - iLearnTamil
+          - Preply
+        tokens:
+          - word: idu
+            gloss: this
+          - word: romba
+            gloss: very
+          - word: nallā
+            gloss: good, well
+            breakdown: nalla (good) + -ā (in a … way)
+          - word: irukku
+            gloss: is
+  - slug: taste-and-temperature
+    title: Tasty, hot, spicy, cold
+    sentences:
+      - id: this-coffee-is-tasty
+        roman: inda kāppi rusiyā irukku
+        script: இந்த காப்பி ருசியா இருக்கு
+        meaning: This coffee is tasty
+        why: >-
+          rusi is taste; rusiyā irukku is "is tasty". The same -ā + irukku frame
+          as nallā irukku.
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: inda
+            gloss: this
+          - word: kāppi
+            gloss: coffee
+          - word: rusiyā
+            gloss: tasty
+            breakdown: rusi (taste) + -ā
+          - word: irukku
+            gloss: is
+      - id: the-coffee-is-very-hot
+        roman: kāppi romba sūDā irukku
+        script: காப்பி ரொம்ப சூடா இருக்கு
+        meaning: The coffee is very hot
+        why: >-
+          sūDu is heat; sūDā irukku, "is hot", for food and drinks. Swap in other
+          words the same way: kāramā (spicy), rusiyā (tasty).
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+          - Preply
+        tokens:
+          - word: kāppi
+            gloss: coffee
+          - word: romba
+            gloss: very
+          - word: sūDā
+            gloss: hot
+            breakdown: sūDu (heat) + -ā
+          - word: irukku
+            gloss: is
+      - id: is-the-sambar-spicy
+        roman: sāmbār kāramā irukkā?
+        script: சாம்பார் காரமா இருக்கா?
+        meaning: Is the sambar spicy?
+        why: >-
+          kāram is the chilli heat; kāramā irukku is "is spicy". Add the question
+          ā to irukku, as in Level 1's taNNi irukkā?
+        register: colloquial
+        status: source_checked
+        sources:
+          - iLearnTamil
+          - UChicago
+        tokens:
+          - word: sāmbār
+            gloss: sambar
+          - word: kāramā
+            gloss: spicy
+            breakdown: kāram (chilli heat) + -ā
+          - word: irukkā
+            gloss: is it?
+            breakdown: irukku + -ā (question)
+      - id: this-room-is-very-cold
+        roman: inda arai romba kuLirudu
+        script: இந்த அறை ரொம்ப குளிருது
+        meaning: This room is very cold
+        why: >-
+          Some describing is done with a verb: kuLirudu, "it is being cold", for
+          a room, the AC or the weather. arai is a room; most people also say the
+          English rūm.
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: inda
+            gloss: this
+          - word: arai
+            gloss: room
+          - word: romba
+            gloss: very
+          - word: kuLirudu
+            gloss: it is cold
+            breakdown: kuLir (be cold) + -udu (it does)
+      - id: the-food-was-spicy
+        roman: sāppāDu kāramā irunduchchu
+        script: சாப்பாடு காரமா இருந்துச்சு
+        meaning: The food was spicy
+        why: >-
+          For the past, irukku becomes irunduchchu, "it was". Chennai says
+          irunduchchu; you will also hear irundudu, and books write irundadu. The
+          -chchu ending is the same one as in enna āchchu? (what happened?).
+        register: colloquial
+        status: source_checked
+        sources:
+          - UChicago
+        tokens:
+          - word: sāppāDu
+            gloss: food, meal
+          - word: kāramā
+            gloss: spicy
+          - word: irunduchchu
+            gloss: it was
+            breakdown: irundu (was) + -chchu (it)
